@@ -5,7 +5,7 @@ Android 音乐播放器框架，实现了常见的列表播放器功能。支持
 本项目共有 3 个模块：
 
 * **`player`**：播放器核心功能
-* **`exo`**：提供了一个基于 `ExoPlayer` 的 `MusicPlayer` 实现：`ExoMusicPlayer`
+* **`exo`**：提供了一个基于 [`ExoPlayer`](https://github.com/google/ExoPlayer) 的 `MusicPlayer` 实现：`ExoMusicPlayer`
 * **`ui`**：音乐播放器 UI 控件（尚未完成...）
 
 ---
