@@ -202,7 +202,7 @@ After the connection is successful, you can call the `PlayerClient` method to co
 
 **Note: Do not set up a playlist that is too large (it is recommended to be less than 1000), because it will take longer to transfer a playlist that is too large.**
 
-For more methods, check the [API Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
+For more methods, Check the [API Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
 
 ## Configure player
 
@@ -214,16 +214,30 @@ The following methods of `PlayerClient` can be called to configure the player:
 * `setAudioEffectEnabled(boolean enabled)`: set whether to enable audio special effects (such as: equalizer, the default value is false).
 * `setAudioEffectConfig(android.os.Bundle config)`: modify the configuration of audio effects.
 
-**Note: "Only Wi-Fi Network", "Sound quality" and "Audio effects" functions require developers to use `PlayerService.ComponentFactory` to cooperate with them. For details, please refer to: [Custom Player Components](https://github.com/jrfeng/snow/wiki/2.%E8%87%AA%E5%AE%9A%E4%B9%89%E6%92%AD%E6%94%BE%E5%99%A8%E7%BB%84%E4%BB%B6)**
+**Note: "Only Wi-Fi Network", "Sound quality" and "Audio effects" functions require developers to use [`PlayerService.ComponentFactory`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.ComponentFactory.html) to cooperate with them. For details, Check the [Custom Player Components](https://github.com/jrfeng/snow/wiki/2.%E8%87%AA%E5%AE%9A%E4%B9%89%E6%92%AD%E6%94%BE%E5%99%A8%E7%BB%84%E4%BB%B6)**
+
+Regarding the audio effects engine, this library will provide an Android native audio effects engine implementation (not completed yet...).
 
 ## Observe player status
 
+TODO
+
 ## PlayerViewModel
+
+TODO
 
 ## Get player status
 
+TODO
+
 ## Disconnect
+
+TODO
 
 ## Shutdown
 
+TODO
+
 ## Forbid seek
+
+TODO
