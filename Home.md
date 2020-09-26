@@ -1,5 +1,7 @@
-* [English](#English)
-* [中文](#中文)
+**Languages:**
+
+* [**English**](#English)
+* [**中文**](#中文)
 
 ---
 
