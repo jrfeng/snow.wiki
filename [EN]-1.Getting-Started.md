@@ -206,6 +206,17 @@ After connected, you can use the following methods of `PlayerClient` to get the 
 * `getPlaylist(PlaylistManager.Callback callback)`
 * `getPlaylistSize()`
 
+**Exmaple:**
+
+```java
+playerClient.getPlaylist(new PlaylistManager.Callback() {
+    @Override
+    public void onFinished(Playlist playlist) {
+        // ...
+    }
+});
+```
+
 ### Edit playlist
 
 ### Observe playlist
