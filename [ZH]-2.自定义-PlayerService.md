@@ -91,6 +91,8 @@ public class MyCustomPlayerService extends PlayerService {
 PlayerClient playerClient = PlayerClient.newInstance(context, MyCustomPlayerService.class/*使用你自己的 PlayerService*/);
 ```
 
+## 自定义动作
+
 ### 添加自定义动作
 
 可以使用 [`addCustomAction(String, PlayerService.CustomAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#addCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) 方法添加自定义动作：
