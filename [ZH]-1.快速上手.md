@@ -207,6 +207,17 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 * `getPlaylist(PlaylistManager.Callback callback)`：获取当前的播放队列。
 * `getPlaylistSize()`：获取播放列表的大小(包含的歌曲的数量)。
 
+**例：**
+
+```java
+playerClient.getPlaylist(new PlaylistManager.Callback() {
+    @Override
+    public void onFinished(Playlist playlist) {
+        // ...
+    }
+});
+```
+
 ### 编辑播放列表
 
 连接成功后，可以调用 `PlayerClient` 的以下方法编辑播放器的播放列表：
