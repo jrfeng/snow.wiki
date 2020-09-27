@@ -434,6 +434,17 @@ mPlayerClient.connect();
 
 ### Sleep Timer
 
+You can set a sleep timer (in milliseconds) and set the actions to be performed when the time is up (pause, stop, or shutdown `PlayerService`).
+
+You can use the following methods of `PlayerClient` to start/cancel the sleep timer:
+
+* `startSleepTimer(long time)`: start the sleep timer, when timeout, the player will be pause.
+* `startSleepTimer(long time, SleepTimer.TimeoutAction action)`: start the sleep timer, when timeout, the `action` will be performed. There are 3 actions:
+    * `SleepTimer.TimeoutAction.PAUSE`: pause when timeout.
+    * `SleepTimer.TimeoutAction.STOP`: stop when timeout.
+    * `SleepTimer.TimeoutAction.SHUTDOWN`: shutdown `PlayerService` when timeout.
+* `cancelSleepTimer()`
+
 ### Max IDLE time
 
 ### Forbid seek action
