@@ -441,7 +441,7 @@ mPlayerClient.connect();
 可以调用 `PlayerClient` 的以下方法启动或停止睡眠定时器：
 
 * `startSleepTimer(long time)`：启动睡眠定时器，当定时时间到时将暂停播放。
-* `startSleepTimer(long time, SleepTimer.TimeoutAction action)`：启动睡眠定时器，当定时时间到时执行由 `action` 参数指定的操作。共有 3 各操作：
+* `startSleepTimer(long time, SleepTimer.TimeoutAction action)`：启动睡眠定时器，当定时时间到时执行由 `action` 参数指定的操作。共有 3 种操作：
     * `SleepTimer.TimeoutAction.PAUSE`：当定时时间到时暂停播放。
     * `SleepTimer.TimeoutAction.STOP`：当定时时间到时停止播放。
     * `SleepTimer.TimeoutAction.SHUTDOWN`：当定时时间到时关闭 `PlayerService`。
