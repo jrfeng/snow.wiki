@@ -286,6 +286,16 @@ For more methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/s
 
 ## Config player
 
+You can use the following methods of `PlayerClient` to config the player:
+
+* `setPlayMode(PlayMode playMode)`: there are three kinds of play mode: `SEQUENTIAL, LOOP, SHUFFLE`
+* `setOnlyWifiNetwork(boolean onlyWifiNetwork)`: set whether music is allowed only on WiFi networks (default is `false`)
+* `setSoundQuality(SoundQuality soundQuality)`: set the preferred sound quality of the player
+* `setAudioEffectEnabled(boolean enabled)`: set whether to enable audio effects (e.g. equalizer, the default is `false`)
+* `setAudioEffectConfig(android.os.Bundle config)`: modify the configuration of audio effects
+
+**Note: The functions of "Only WiFi Network", "Sound Quality" and "Audio Effects" need developers to cooperate with `PlayerService` to realize them by themselves. More details, please check the [Custom PlayerService](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).**
+
 ## Observe player state
 
 ## Get player state
