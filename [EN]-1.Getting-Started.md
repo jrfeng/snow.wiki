@@ -14,7 +14,7 @@
 * [**PlayerViewModel**](#PlayerViewModel)
 * [**Disconnect**](#Disconnect)
 * [**Shutdown PlayerService**](#Shutdown-PlayerService)
-* [**Others**]
+* [**Others**](#Others)
     * [Sleep Timer](#Sleep-Timer)
     * [Max IDLE time](#Max-IDLE-time)
     * [Forbid seek action](#Forbid-seek-action)
