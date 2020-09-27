@@ -153,6 +153,8 @@ playerClient.setPlaylist(playlist, true);
 
 ## Connect to PlayerService
 
+The [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) is the client of player, and the [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) is the server of player. Before using `PlayerClient`, you need to establish a connection with the `PlayerService`.
+
 ## Set playlist
 
 ### Get playlist
