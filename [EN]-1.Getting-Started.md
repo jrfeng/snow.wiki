@@ -369,6 +369,35 @@ For more methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/s
 
 ## PlayerViewModel
 
+It is a very tedious process to observe the player status and update the UI with a listener. To simplify this process, this project provides a [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html).
+
+[`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) is used in the same way as other `ViewModel`. The only difference is that after creating a `PlayerViewModel` object, you need use any of its `init` methods to initialize it (example: [`init(Context, PlayerClient)`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html#init-android.content.Context-snow.player.PlayerClient-)).
+
+**Example:**
+
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    ...
+    PlayerViewModel playerViewModel = new ViewModelProvider(this).get(PlayerViewModel.class);
+
+    // Avoid repeatedly initializing and creating redundant PlayerClient instance
+    if (playerViewModel.isInitialized()) {
+        mPlayerClient = playerViewModel.getPlayerClient();
+        return;
+    }
+
+    // Create a PlayerClient instance
+    mPlayerClient = PlayerClient.newInstance(this, PlayerService.class);
+
+    // Init PlayerViewModel instance
+    playerViewModel.init(this, mPlayerClient);
+
+    // Optional: enable automatically disconnect the PlayerClient when the ViewModel is destroyed
+    playerViewModel.setDisconnectOnCleared(true);
+}
+```
+
 ## Disconnect
 
 ## Shutdown PlayerService
