@@ -23,7 +23,9 @@
 
 6. `onRetrieveMusicItemUri`：如果你的播放器需要支持不同的音质，则可以覆盖该方法来根据不同的 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。
 
-7. `onCreateMediaSessionCallback`：如果你需要对 `MediaSessionCompat.Callback` 进行自定义，则可以覆盖该方法。该方法的返回值类型为 [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，它是 `MediaSessionCompat.Callback` 的子类型。建议在覆盖 `PlayerService.MediaSessionCallback` 的方法时使用 `super.xxx` 回调超类对应的方法，否则本项目的部分功能将无法正常使用。
+7. `onHeadsetHookClicked`：该方法会在耳机按钮被点击时调用，你可以覆盖该方法来自定义耳机按钮的点击行为（线控播放）。
+
+8. `onCreateMediaSessionCallback`：如果你需要对 `MediaSessionCompat.Callback` 进行自定义，则可以覆盖该方法。该方法的返回值类型为 [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，它是 `MediaSessionCompat.Callback` 的子类型。建议在覆盖 `PlayerService.MediaSessionCallback` 的方法时使用 `super.xxx` 回调超类对应的方法，否则本项目的部分功能将无法正常使用。
 
 **例：**
 
