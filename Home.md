@@ -75,8 +75,8 @@ Android 音乐播放器框架。
 **文档：**
 
 * [**快速上手**](./[ZH]-1.快速上手)
-* [**自定义播放器组件**](./[ZH]-2.自定义-PlayerService)
-* [**自定义通知栏控制器**](./[ZH]-3.自定义-NotificationView)
+* [**自定义 PlayerService**](./[ZH]-2.自定义-PlayerService)
+* [**自定义 Notification**](./[ZH]-3.自定义-Notification)
 * [**使用 ExoPlayer**](./[ZH]-4.使用-ExoPlayer)
 
 ---
