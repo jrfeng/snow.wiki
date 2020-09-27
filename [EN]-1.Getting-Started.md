@@ -229,6 +229,27 @@ After connected, you can use the following methods of `PlayerClient` to edit the
 
 ### Observe playlist
 
+If you want to listen for changes in the playlist, you can use the [`addOnPlaylistChangeListener(Player.OnPlaylistChangeListener Listener)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#addOnPlaylistChangeListener-snow.player.Player.OnPlaylistChangeListener-) method of `Playerclient` register a [`Player.OnPlaylistChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html) listener to listen for changes to the play list. When the playlist changes, the [`onPlaylistChanged(PlaylistManager playlistManager, int position)`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html#onPlaylistChanged-snow.player.playlist.PlaylistManager-int-) method of the listener will be called, the parameter [`PlaylistManager`](https://jrfeng.github.io/snow-doc/snow/player/playlist/PlaylistManager.html) can be used to get the latest playlist, and the parameter `position` is the position of the currently playing song in the playlist (counting from 0).
+
+**Example:**
+
+```java
+playerClient.addOnPlaylistChangeListener(new Player.OnPlaylistChangeListener() {
+    @Override
+    public void onPlaylistChanged(PlaylistManager playlistManager, int position) {
+        // get fresh playlist
+        playlistManager.getPlaylist(new PlaylistManager.Callback() {
+            @Override
+            public void onFinished(Playlist playlist) {
+                // ...
+            }
+        });
+        
+        // ...
+    }
+});
+```
+
 ## Control player
 
 ## Config player
