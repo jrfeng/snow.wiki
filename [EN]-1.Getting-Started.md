@@ -575,3 +575,7 @@ This library is base on `MediaSession` framework, and provides compatibility wit
 * You can use the [`setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) method of [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) to set the Flags of `MediaSessionCompat`.
 
 For more methods, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
+
+---
+
+**End**
