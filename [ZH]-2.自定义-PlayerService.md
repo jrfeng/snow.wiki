@@ -13,7 +13,7 @@
 
 1. `onCreateMusicPlayer`：如果默认的 [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) 不能满足你的需求，则可以覆盖该方法并提供一个其他的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现（例如：`ExoMusicPlayer`，参见：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/4.%E4%BD%BF%E7%94%A8-ExoPlayer)）。
 
-2. `onCreateNotificationView`：如果你对播放器默认的通知栏控制器不满意，则可以覆盖该方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现。
+2. `onCreateNotificationView`：如果你对播放器默认的通知栏控制器不满意，则可以覆盖该方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现（参见：[自定义 Notification](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-Notification)）。
 
 3. `onCreateAudioEffectManager`：如果你的播放器需要支持音频特效，则可以覆盖该方法，并返回一个 [`AudioEffectManager`](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html) 实现，该实现用于管理和同步音频特效的配置（另请参加：[`PlayerClient#setAudioEffectConfig(Bundle)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setAudioEffectConfig-android.os.Bundle-)）。
 
