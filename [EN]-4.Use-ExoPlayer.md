@@ -8,7 +8,7 @@ dependencies {
 }
 ```
 
-Enable Java 8 support:
+Enable Java 8:
 
 ```java
 android {
