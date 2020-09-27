@@ -229,7 +229,7 @@ After connected, you can use the following methods of `PlayerClient` to edit the
 
 ### Observe playlist
 
-If you want to listen for changes in the playlist, you can use the [`addOnPlaylistChangeListener(Player.OnPlaylistChangeListener Listener)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#addOnPlaylistChangeListener-snow.player.Player.OnPlaylistChangeListener-) method of `Playerclient` register a [`Player.OnPlaylistChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html) listener to listen for changes to the play list. When the playlist changes, the [`onPlaylistChanged(PlaylistManager playlistManager, int position)`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html#onPlaylistChanged-snow.player.playlist.PlaylistManager-int-) method of the listener will be called, the parameter [`PlaylistManager`](https://jrfeng.github.io/snow-doc/snow/player/playlist/PlaylistManager.html) can be used to get the latest playlist, and the parameter `position` is the position of the currently playing song in the playlist (counting from 0).
+If you want to listen for changes in the playlist, you can use the [`addOnPlaylistChangeListener(Player.OnPlaylistChangeListener Listener)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#addOnPlaylistChangeListener-snow.player.Player.OnPlaylistChangeListener-) method of `Playerclient` register a [`Player.OnPlaylistChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html) listener to listen for changes to the playlist. When the playlist changes, the [`onPlaylistChanged(PlaylistManager playlistManager, int position)`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html#onPlaylistChanged-snow.player.playlist.PlaylistManager-int-) method of the listener will be called, the parameter [`PlaylistManager`](https://jrfeng.github.io/snow-doc/snow/player/playlist/PlaylistManager.html) can be used to get the latest playlist, and the parameter `position` is the position of the currently playing song in the playlist (counting from `0`).
 
 **Example:**
 
@@ -245,6 +245,22 @@ playerClient.addOnPlaylistChangeListener(new Player.OnPlaylistChangeListener() {
             }
         });
         
+        // ...
+    }
+});
+```
+
+Alternatively, you can use [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) to listen and get the latest playlists. The advantage of using [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) is that you don't have to worry about memory leaks, and developers can write less code than they do with listeners.
+
+**Example:**
+
+```java
+PlaylistLiveData playlistLiveData = new PlaylistLiveData();
+playlistLiveData.init(playerClient);
+
+playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
+    @Override
+    public void onChanged(Playlist playlist) {
         // ...
     }
 });
