@@ -29,7 +29,7 @@ android {
 public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory mediaSourceFactory, @NonNull Uri uri)
 ```
 
-**更多内容，请查看：[自定义播放器组件](https://github.com/jrfeng/snow/wiki/2.%E8%87%AA%E5%AE%9A%E4%B9%89%E6%92%AD%E6%94%BE%E5%99%A8%E7%BB%84%E4%BB%B6)**
+**更多内容，请查看：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-2.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
 
 **注意！`exo` 模块仅添加了对 `ExoPlayer` 的 `exoplayer-core, extension-okhttp` 模块的依赖，如您需要使用 `ExoPlayer` 的其他功能，需要自行添加对应模块的依赖，具体请参考 [`ExoPlayer` 官方文档](https://exoplayer.dev/hello-world.html)。**
 
