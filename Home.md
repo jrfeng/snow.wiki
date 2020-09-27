@@ -37,7 +37,7 @@ If you want try this project, you can compile and run the `debug` module.
 **Document:**
 
 * [**Getting Started**](./[EN]-1.Getting-Started)
-* [**Custom Player Component**](./[EN]-2.Custom-Player-Component)
+* [**Custom PlayerService**](./[EN]-2.Custom-PlayerService)
 * [**Custom Notification**](./[EN]-3.Custom-Notification)
 * [**Use ExoPlayer**](./[EN]-4.Use-ExoPlayer)
 
