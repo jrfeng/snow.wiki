@@ -491,7 +491,7 @@ The default max IDLE time is `-1`. When the max IDLE time set is less than or eq
 
 ### Forbid seek action
 
-If your audio source does not support seek operations, such as live streams, you should disable the seek operation when creating `MusicItem` objects.
+If your audio source does not support seek action, such as live streams, you should disable the seek action when creating `MusicItem` instance.
 
 **Example:**
 
