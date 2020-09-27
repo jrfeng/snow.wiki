@@ -6,6 +6,7 @@
 * [`onCreateHistoryRecorder()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateHistoryRecorder--)：自定义历史记录器
 * [`isCached(MusicItem, SoundQuality)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-)：查询具有特定 `SoundQuality` 的 `MusicItem` 是否已缓存
 * [`onRetrieveMusicItemUri(MusicItem, SoundQuality)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-)：获取歌曲的播放链接
+* [`onHeadsetHookClicked(int clickCount)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-)：自定义耳机按钮的点击行为
 * [`onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--)：自定义 `MediaSessionCompat.Callback`
 
 方法说明：
