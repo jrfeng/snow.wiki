@@ -546,7 +546,7 @@ public class MyCustomApplication extends Application {
 
 [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) already provides support for [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html), you can use a [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) instance to initialize [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html).
 
-> **Tips**: `PlayerViewModel` already handles the "borrow/repay" of the `PlayerClientHelper`, so you don't need to worry about it.
+> **Tips**: `PlayerViewModel` already handles the "borrow/repay" of the `PlayerClientHelper`, so you don't need to worry about that.
 
 **Example:**
 
