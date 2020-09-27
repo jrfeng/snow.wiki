@@ -25,4 +25,65 @@ You can customize [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/playe
 
 7. `onHeadsetHookClicked`: This method will be called when the headset is clicked. You can override this method to customize the click behavior of the headset.
 
-8. `onCreateMediaSessionCallback`: If you want to customize `MediaSessionCompat.Callback`, you can override this method. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`. You should to use `super.xxx` invoke the method of `PlayerService.MediaSessionCallback`, otherwise some functions of `PlayerService` will not working.
+8. `onCreateMediaSessionCallback`: If you want to customize `MediaSessionCompat.Callback`, you can override this method. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`. You must to use `super.xxx` invoke the method of `PlayerService.MediaSessionCallback`, otherwise some functions of `PlayerService` will not working.
+
+**Example:**
+
+```java
+public class MyCustomPlayerService extends PlayerService {
+    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
+    private HlsMediaSource.Factory mHlsMediaSourceFactory;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                .followRedirects(true)
+                .followSslRedirects(true)
+                .retryOnConnectionFailure(true)
+                .connectTimeout(10, TimeUnit.SECONDS)
+                .writeTimeout(20, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS);
+
+        OkHttpUtil.enableTls12OnPreLollipop(builder, true);
+
+        OkHttpDataSourceFactory httpDataSourceFactory =
+                new OkHttpDataSourceFactory(builder.build(), Util.getUserAgent(this, this.getPackageName()));
+
+        DefaultDataSourceFactory dataSourceFactory = new DefaultDataSourceFactory(
+                this, httpDataSourceFactory);
+
+        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
+        mHlsMediaSourceFactory = new HlsMediaSource.Factory(dataSourceFactory);
+    }
+
+    // 自定义音乐播放器
+    @NonNull
+    @Override
+    protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
+        String path = uri.getLastPathSegment();
+
+        if (path != null && path.endsWith(".m3u8")) {
+            return new ExoMusicPlayer(context, mHlsMediaSourceFactory, uri);
+        }
+
+        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+    }
+}
+```
+
+**Then, you need to replace the `android:name` of the `<service>` with your own `PlayerService` in `AndroidManifest.xml`:**
+
+```xml
+<service android:name=".MyCustomPlayerService">
+    ...
+</service>
+```
+
+**And when creating `PlayerClient`, you also need to use your own `PlayerService`:**
+
+```java
+PlayerClient playerClient = PlayerClient.newInstance(context, MyCustomPlayerService.class/*Your own PlayerService*/);
+```
+
