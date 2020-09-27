@@ -491,6 +491,24 @@ The default max IDLE time is `-1`. When the max IDLE time set is less than or eq
 
 ### Forbid seek action
 
+If your audio source does not support seek operations, such as live streams, you should disable the seek operation when creating `MusicItem` objects.
+
+**Example:**
+
+```java
+MusicItem liveStream = new MusicItem.Builder()
+            .setTitle("Live Stream")
+            .setArtist("Live Stream")
+            .setDuration(0)    // 或者 Integer.MAX_VALUE
+            .setUri("https://www.example.com/some_live_stream")
+            .setIconUri("https://www.example.com/icon.png")
+
+            // Forbid seek action
+            .setForbidSeek(true)
+
+            .build();
+```
+
 ### PlayerClientHelper
 
 ### MediaSession
