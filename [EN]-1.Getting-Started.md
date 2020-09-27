@@ -400,6 +400,20 @@ protected void onCreate(Bundle savedInstanceState) {
 
 ## Disconnect
 
+At last, when the `PlayerClient` instance is no longer needed, its [`disconnect()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#disconnect--) method can be called to disconnect from the `PlayerService`. The `PlayerService` continues to run in the background and does not terminate because all clients are disconnected. The disconnected `PlayerClient` instance can be reused. You can call its `connect()` method again to re-establish the connection with the `PlayerService`.
+
+**Example:**
+
+```java
+// disconnect
+mPlayerClient.disconnect();
+
+...
+
+// re-establish the connection with the PlayerService
+mPlayerClient.connect();
+```
+
 ## Shutdown PlayerService
 
 ## Others
