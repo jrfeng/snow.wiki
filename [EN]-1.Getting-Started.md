@@ -166,7 +166,7 @@ public static PlayerClient newInstance(
 
 The first param is a `Context` instance, not null. The second param is a `Class` instance, that is the `Class` instance of `PlayerService` which the `PlayerClient` need connect to, not null.
 
-After creating a `PlayerClient` instance, you can call its following methods to connect to the `PlayerService`:
+After creating a `PlayerClient` instance, you can use its following methods to connect to the `PlayerService`:
 
 * `connect()`
 * `connect(PlayerClient.OnConnectCallback callback)`
