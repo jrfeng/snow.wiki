@@ -230,7 +230,7 @@ playerClient.getPlaylist(new PlaylistManager.Callback() {
 
 ### 监听播放列表的改变
 
-如果你需要监听播放列表的改变，可以调用 `PlayerClient` 的 [`addOnPlaylistChangeListener(Player.OnPlaylistChangeListener listener)`]() 注册一个 [`Player.OnPlaylistChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html) 监听器来监听播放列表的改变。当播放列表发生改变时，该监听器的 [`onPlaylistChanged(PlaylistManager playlistManager, int position)`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html#onPlaylistChanged-snow.player.playlist.PlaylistManager-int-) 方法会被调用，其中，[`PlaylistManager`](https://jrfeng.github.io/snow-doc/snow/player/playlist/PlaylistManager.html) 可以用来获取最新的播放列表，参数 `position` 是当前正在播放的歌曲在播放列表中的位置（从 0 开始计数）。
+如果你需要监听播放列表的改变，可以调用 `PlayerClient` 的 [`addOnPlaylistChangeListener(Player.OnPlaylistChangeListener listener)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#addOnPlaylistChangeListener-snow.player.Player.OnPlaylistChangeListener-) 注册一个 [`Player.OnPlaylistChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html) 监听器来监听播放列表的改变。当播放列表发生改变时，该监听器的 [`onPlaylistChanged(PlaylistManager playlistManager, int position)`](https://jrfeng.github.io/snow-doc/snow/player/Player.OnPlaylistChangeListener.html#onPlaylistChanged-snow.player.playlist.PlaylistManager-int-) 方法会被调用，其中，[`PlaylistManager`](https://jrfeng.github.io/snow-doc/snow/player/playlist/PlaylistManager.html) 可以用来获取最新的播放列表，参数 `position` 是当前正在播放的歌曲在播放列表中的位置（从 0 开始计数）。
 
 **例：**
 
