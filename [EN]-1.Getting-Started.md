@@ -155,6 +155,17 @@ playerClient.setPlaylist(playlist, true);
 
 The [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) is the client of player, and the [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) is the server of player. Before using `PlayerClient`, you need to establish a connection with the `PlayerService`.
 
+Before that, you need create a `PlayerClient` instance. You can use static method [`PlayerClient.newInstance(Context, Class<? extends PlayerService>)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#newInstance-android.content.Context-java.lang.Class-) create a `PlayerClient` instance.
+
+```java
+public static PlayerClient newInstance(
+        Context context,                                // Context instance, not null
+        Class<? extends PlayerService> playerService    // The Class instance of PlayerService which the PlayerClient need connect to, not null
+)
+```
+
+The first param is a `Context` instance, not null. The second param is a `Class` instance, that is the `Class` instance of `PlayerService` which the `PlayerClient` need connect to, not null.
+
 ## Set playlist
 
 ### Get playlist
