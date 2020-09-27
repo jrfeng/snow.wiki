@@ -166,6 +166,29 @@ public static PlayerClient newInstance(
 
 The first param is a `Context` instance, not null. The second param is a `Class` instance, that is the `Class` instance of `PlayerService` which the `PlayerClient` need connect to, not null.
 
+After creating a `PlayerClient` instance, you can call its following methods to connect to the `PlayerService`:
+
+* `connect()`
+* `connect(PlayerClient.OnConnectCallback callback)`
+
+The second `connect` method have a `PlayerClient.OnConnectCallback` param, this param is a callback interface. This callback interface is called when the connect succeeds or fails. If you want to know the connect result, you can use this method.
+
+**Example:**
+
+```java
+PlayerClient playerClient = PlayerClient.newInstance(this, PlayerService.class);
+
+playerClient.connect(new PlayerClient.OnConnectCallback() {
+    @Override
+    public void onConnected(boolean success) {
+        // DEBUG
+        Log.d("DEBUG", "connect result: " + success);
+    }
+});
+```
+
+In addition, you can invoke the [`isConnected()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isConnected--) method to check the connect result. If the connection is successful, this method will return `true`. If there is no connection, connection failure, or disconnected, this method will return `false`.
+
 ## Set playlist
 
 ### Get playlist
