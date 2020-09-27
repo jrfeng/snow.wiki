@@ -298,6 +298,32 @@ You can use the following methods of `PlayerClient` to config the player:
 
 ## Observe player state
 
+You can use the following methods of `PlayerClient` to observe the status of player:
+
+* `addOnPlaybackStateChangeListener(PlayerClient.OnPlaybackStateChangeListener listener)`
+* `addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListener listener)`
+* `addOnPrepareListener(Player.OnPrepareListener listener)`
+* `addOnBufferedProgressChangeListener(Player.OnBufferedProgressChangeListener listener)`
+* `addOnAudioSessionChangeListener(PlayerClient.OnAudioSessionChangeListener listener)`
+* `addOnPlayingMusicItemChangeListener(Player.OnPlayingMusicItemChangeListener listener)`
+* `addOnPlaylistChangeListener(Player.OnPlaylistChangeListener listener)`
+* `addOnPlayModeChangeListener(Player.OnPlayModeChangeListener listener)`
+* `addOnSeekCompleteListener(Player.OnSeekCompleteListener listener)`
+* `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`
+* `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`
+
+When you no longer need a listener, you can use the corresponding `removeXxx` method to remove it.
+
+Each of the above methods has an overloaded method that receives a `LifecycleOwner` instance as the first parameter. Listeners added with these overload methods will be automatically remove when the `LifecycleOwner` instance is destroyed to avoid memory leakage.
+
+```java
+public void addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListener listener)
+
+// receives a LifecycleOwner instance as the first parameter
+public void addOnPlaybackStateChangeListener(LifecycleOwner owner,
+                                             Player.OnPlaybackStateChangeListener listener)
+```
+
 ## Get player state
 
 ## PlayerViewModel
