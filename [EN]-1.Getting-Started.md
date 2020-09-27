@@ -219,6 +219,14 @@ playerClient.getPlaylist(new PlaylistManager.Callback() {
 
 ### Edit playlist
 
+After connected, you can use the following methods of `PlayerClient` to edit the player's playlist:
+
+* `setNextPlay(MusicItem musicItem)`: set the next `MusicItem` to play. If the `MusicItem` is already exists in the playlist, it will be moved to the next top play position, otherwise `MusicItem` will be inserted to the next top playback position.
+* `insertMusicItem(int position, MusicItem musicItem)`: Insert a `MusicItem` into the `position` in the playlist. If the `MusicItem` is already exists in the playlist, it will be moved to the `position` of playlist.
+* `appendMusicItem(MusicItem musicItem)`: append a `MusicItem` to the end of the playlist. If the `MusicItem` is already exists in the playlist, it will be moved to the end of the playlist.
+* `moveMusicItem(int fromPosition, int toPosition)`: move the `MusicItem` at `fromPosition` in the playlist to `toPosition`.
+* `removeMusicItem(MusicItem musicItem)`: remove `MusicItem` from playlist. If the `MusicItem` is not contains in the playlist, just ignored.
+
 ### Observe playlist
 
 ## Control player
