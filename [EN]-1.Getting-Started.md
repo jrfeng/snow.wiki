@@ -445,6 +445,24 @@ You can use the following methods of `PlayerClient` to start/cancel the sleep ti
     * `SleepTimer.TimeoutAction.SHUTDOWN`: shutdown `PlayerService` when timeout.
 * `cancelSleepTimer()`
 
+You can use the following methods of `PlayerClient` to get the status of sleep timer:
+
+* `isSleepTimerStarted()`
+* `getSleepTimerTime()`
+* `getSleepTimerStartedTime()`
+* `getSleepTimerElapsedTime()`
+
+You can use the following methods of `PlayerClient` to observe the status of sleep timer:
+
+* `addOnSleepTimerStateChangeListener(SleepTimer.OnStateChangeListener listener)`
+* `addOnSleepTimerStateChangeListener(LifecycleOwner owner, SleepTimer.OnStateChangeListener listener)`
+* `removeOnSleepTimerStateChangeListener(SleepTimer.OnStateChangeListener listener)`
+
+The callback methods of [`SleepTimer.OnStateChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/SleepTimer.OnStateChangeListener.html):
+
+* `onStart(long time, long startTime, SleepTimer.TimeoutAction action)`: This method is called when the sleep timer is started.
+* `onEnd()`: This method is called when the sleep timer is timeout or cancelled.
+
 ### Max IDLE time
 
 ### Forbid seek action
