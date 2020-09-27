@@ -87,3 +87,71 @@ public class MyCustomPlayerService extends PlayerService {
 PlayerClient playerClient = PlayerClient.newInstance(context, MyCustomPlayerService.class/*Your own PlayerService*/);
 ```
 
+## Custom Action
+
+### Add custom action
+
+You can add custom actions using the [`addCustomAction(String, PlayerService.CustomAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#addCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) method:
+
+```java
+addCustomAction(
+        String action,                             // A string conforming to Android's Action naming rules, not null
+        PlayerService.CustomAction customAction    // The task to be executed when action is triggered, not null
+)
+```
+
+The `action` parameter is a string that conforms to Android's Action naming rules (such as `"snow.player.debug.action.HELLO"`); `customAction` is the task to be executed when the action is triggered (both parameters cannot be null).
+
+```java
+// the name of custom action
+public static final String ACTION_HELLO = "snow.player.debug.action.HELLO";
+
+...
+
+// add a custom action
+addCustomAction(ACTION_HELLO, new PlayerService.CustomAction() {
+    @Override
+    public void doAction(Player player, Bundle extras) {
+        // ...
+    }
+});
+```
+
+### Trigger a custom action
+
+There are two ways to trigger a custom action:
+
+* Triggered by the `startService()`. This requires creating an `Intent` object to start your `PlayerService` and setting its Action to the action string of a custom action, and then use this `Intent` instance to start your `PlayerService`. If you need have some extras, you can put them into the `Intent` instance.
+* Triggered by `MediaControllerCompat.TransportControls#sendCustomAction (String action, Bundle args)`
+
+**Example 1:**
+
+```java
+// Create an Intent instance to start your PlayerService
+Intent intent = new Intent(context, PlayerService.class/*Or any subclass of PlayerService*/);
+
+// Set the Action of Intent to the action string of the custom action
+intent.setAction(ACTION_HELLO);
+
+// Use this Intent instance invoke startService()
+context.startService(intent);
+```
+
+`PlayerService` will check the action of the Intent in the `onStartCommand`. If it is a registered custom action, its `PlayerService.CustomAction` will be execute.
+
+**Example 2:**
+
+```java
+// Get a MediaControllerCompat.TransportControls instance by PlayerClient
+MediaControllerCompat.TransportControls controls = playerClient.getMediaController().getTransportControls();
+
+// Extras
+Bundle extras = new Bundle();
+
+// Trigger custom action 
+controls.sendCustomAction(ACTION_HELLO, extras);
+```
+
+---
+
+# End
