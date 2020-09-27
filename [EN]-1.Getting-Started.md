@@ -268,6 +268,22 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 
 ## Control player
 
+You can use the following methods of `PlayerClient` to control the player:
+
+* `play()`
+* `pause()`
+* `playPause()`
+* `playPause(int position)`
+* `stop()`
+* `seekTo(int progress)`
+* `skipToPrevious()`
+* `skipToNext()`
+* `skipToPosition(int position)`
+* `fastForward()`
+* `rewind()`
+
+For more methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
+
 ## Config player
 
 ## Observe player state
