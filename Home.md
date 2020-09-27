@@ -47,7 +47,7 @@ If you want try this project, you can compile and run the `debug` module.
 
 Android 音乐播放器框架。
 
-支持的功能：
+**支持的功能：**
 
 * 自定义播放器（MediaPlayer, ExoPlayer）
 * 自定义通知栏控制器
