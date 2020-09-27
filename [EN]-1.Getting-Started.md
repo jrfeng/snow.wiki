@@ -197,9 +197,14 @@ You can use the following methods of `PlayerClient` to set up a new playlist:
 * `setPlaylist(Playlist playlist, boolean play)`: set a new playlist and whether to play the index `0` music of the playlist.
 * `setPlaylist(Playlist playlist, int position, boolean play)`: set a new playlist and whether to play the index `position` music of the playlist.
 
-**Note: Do not set a huge playlist (max size is 1000), a huge playlist maybe will cause Binder to crash!**
+**Note: Do not set a huge playlist (max size is 1000), a huge playlist maybe will cause `Binder` to crash!**
 
 ### Get playlist
+
+After connected, you can use the following methods of `PlayerClient` to get the player's playlist:
+
+* `getPlaylist(PlaylistManager.Callback callback)`
+* `getPlaylistSize()`
 
 ### Edit playlist
 
