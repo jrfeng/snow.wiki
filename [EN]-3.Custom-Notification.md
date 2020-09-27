@@ -35,16 +35,18 @@ public class MyMediaNotificationView extends PlayerService.MediaNotificationView
 
     @Override
     protected void onBuildMediaStyle(NotificationCompat.MediaStyle mediaStyle) {
+        // This is optional
         super.onBuildMediaStyle(mediaStyle);
 
-        // 配置 NotificationCompat.MediaStyle
+        // Config NotificationCompat.MediaStyle
     }
 
     @Override
     protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
+        // This is optional
         super.onBuildNotification(builder);
 
-        // 配置 NotificationCompat.Builder
+        // Config NotificationCompat.Builder
     }
 }
 ```
