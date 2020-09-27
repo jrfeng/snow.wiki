@@ -33,7 +33,7 @@
 
 ### Edit playlist
 
-### Observe playlist changed
+### Observe playlist
 
 ## Control player
 
