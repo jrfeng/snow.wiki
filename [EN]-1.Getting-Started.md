@@ -499,7 +499,7 @@ If your audio source does not support seek operations, such as live streams, you
 MusicItem liveStream = new MusicItem.Builder()
             .setTitle("Live Stream")
             .setArtist("Live Stream")
-            .setDuration(0)    // 或者 Integer.MAX_VALUE
+            .setDuration(0)    // Or any value
             .setUri("https://www.example.com/some_live_stream")
             .setIconUri("https://www.example.com/icon.png")
 
@@ -510,5 +510,7 @@ MusicItem liveStream = new MusicItem.Builder()
 ```
 
 ### PlayerClientHelper
+
+
 
 ### MediaSession
