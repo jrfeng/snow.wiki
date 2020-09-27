@@ -187,9 +187,17 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 });
 ```
 
-In addition, you can invoke the [`isConnected()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isConnected--) method to check the connect result. If the connection is successful, this method will return `true`. If there is no connection, connection failure, or disconnected, this method will return `false`.
+In addition, you can invoke the [`isConnected()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isConnected--) method to check the connect result. If the connection is successful, this method will return `true`. If there is no connection, connection failure, or already disconnected, this method will return `false`.
 
 ## Set playlist
+
+You can use the following methods of `PlayerClient` to set up a new playlist:
+
+* `setPlaylist(Playlist playlist)`: just set a new playlist.
+* `setPlaylist(Playlist playlist, boolean play)`: set a new playlist and whether to play the index `0` music of the playlist.
+* `setPlaylist(Playlist playlist, int position, boolean play)`: set a new playlist and whether to play the index `position` music of the playlist.
+
+**Note: Do not set a huge playlist (max size is 1000), a huge playlist maybe will cause Binder to crash!**
 
 ### Get playlist
 
