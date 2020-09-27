@@ -300,19 +300,33 @@ You can use the following methods of `PlayerClient` to config the player:
 
 You can use the following methods of `PlayerClient` to observe the status of player:
 
-* `addOnPlaybackStateChangeListener(PlayerClient.OnPlaybackStateChangeListener listener)`
-* `addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListener listener)`
-* `addOnPrepareListener(Player.OnPrepareListener listener)`
-* `addOnBufferedProgressChangeListener(Player.OnBufferedProgressChangeListener listener)`
-* `addOnAudioSessionChangeListener(PlayerClient.OnAudioSessionChangeListener listener)`
-* `addOnPlayingMusicItemChangeListener(Player.OnPlayingMusicItemChangeListener listener)`
-* `addOnPlaylistChangeListener(Player.OnPlaylistChangeListener listener)`
-* `addOnPlayModeChangeListener(Player.OnPlayModeChangeListener listener)`
-* `addOnSeekCompleteListener(Player.OnSeekCompleteListener listener)`
-* `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`
-* `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`
+1. `addOnPlaybackStateChangeListener(PlayerClient.OnPlaybackStateChangeListener listener)`
+2. `addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListener listener)`
+3. `addOnPrepareListener(Player.OnPrepareListener listener)`
+4. `addOnBufferedProgressChangeListener(Player.OnBufferedProgressChangeListener listener)`
+5. `addOnAudioSessionChangeListener(PlayerClient.OnAudioSessionChangeListener listener)`
+6. `addOnPlayingMusicItemChangeListener(Player.OnPlayingMusicItemChangeListener listener)`
+7. `addOnPlaylistChangeListener(Player.OnPlaylistChangeListener listener)`
+8. `addOnPlayModeChangeListener(Player.OnPlayModeChangeListener listener)`
+9. `addOnSeekCompleteListener(Player.OnSeekCompleteListener listener)`
+10. `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`
+11. `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`
 
 When you no longer need a listener, you can use the corresponding `removeXxx` method to remove it.
+
+**Exmaple:**
+
+```java
+Player.OnPlaybackStateChangeListener listener = new Player.OnPlaybackStateChangeListener() {
+    // ...
+};
+
+// add a Player.OnPlaybackStateChangeListener
+playerClient.addOnPlaybackStateChangeListener(listener);
+
+// remove a Player.OnPlaybackStateChangeListener
+playerClient.removeOnPlaybackStateChangeListener(listener);
+```
 
 Each of the above methods has an overloaded method that receives a `LifecycleOwner` instance as the first parameter. Listeners added with these overload methods will be automatically remove when the `LifecycleOwner` instance is destroyed to avoid memory leakage.
 
@@ -322,6 +336,16 @@ public void addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListene
 // receives a LifecycleOwner instance as the first parameter
 public void addOnPlaybackStateChangeListener(LifecycleOwner owner,
                                              Player.OnPlaybackStateChangeListener listener)
+```
+
+**Exmaple:**
+
+```java
+Player.OnPlaybackStateChangeListener listener = new Player.OnPlaybackStateChangeListener() {
+    // ...
+};
+
+playerClient.addOnPlaybackStateChangeListener(lifecycleOwner, listener);
 ```
 
 ## Get player state
