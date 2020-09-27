@@ -1,4 +1,4 @@
-可以通过继承以下类来创建一个自定义的通知栏控制器：
+可以通过继承以下类来创建一个自定义的 Notification：
 
 * [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html)
 * [`PlayerService.MediaNotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html)
