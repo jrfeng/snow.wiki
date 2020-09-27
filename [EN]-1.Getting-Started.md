@@ -460,8 +460,8 @@ You can use the following methods of `PlayerClient` to observe the status of sle
 
 The callback methods of [`SleepTimer.OnStateChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/SleepTimer.OnStateChangeListener.html):
 
-* `onStart(long time, long startTime, SleepTimer.TimeoutAction action)`: This method is called when the sleep timer is started.
-* `onEnd()`: This method is called when the sleep timer is timeout or cancelled.
+* `onStart(long time, long startTime, SleepTimer.TimeoutAction action)`: called when the sleep timer is started.
+* `onEnd()`: called when the sleep timer is timeout or cancelled.
 
 ### Max IDLE time
 
