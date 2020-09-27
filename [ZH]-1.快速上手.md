@@ -314,6 +314,22 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 10. `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`：监听 `PlayerClient` 的连接成功断开连接事件
 11. `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`：监听播放器的 `stalled` 状态。当播放的缓冲区没有足够的数据支持继续播放时，`stalled` 状态为 `true`，否则为 `false`
 
+当你不在需要某个监听器时，可以调用对应的 `removeXxx` 方法将其移除。
+
+**例：**
+
+```java
+Player.OnPlaybackStateChangeListener listener = new Player.OnPlaybackStateChangeListener() {
+    // ...
+};
+
+// 添加监听器：Player.OnPlaybackStateChangeListener
+playerClient.addOnPlaybackStateChangeListener(listener);
+
+// 移除监听器：Player.OnPlaybackStateChangeListener
+playerClient.removeOnPlaybackStateChangeListener(listener);
+```
+
 上面这些方法各自都有 1 个接收 `LifecycleOwner` 作为第 1 个参数的重载方法，使用这些重载方法添加的监听器会在 `LifecycleOwner` 销毁时自动注销以避免内存泄露。
 
 ```java
@@ -322,6 +338,16 @@ public void addOnPlaybackStateChangeListener(Player.OnPlaybackStateChangeListene
 // 接收 LifecycleOwner 作为第一个参数
 public void addOnPlaybackStateChangeListener(LifecycleOwner owner,
                                              Player.OnPlaybackStateChangeListener listener)
+```
+
+**例：**
+
+```java
+Player.OnPlaybackStateChangeListener listener = new Player.OnPlaybackStateChangeListener() {
+    // ...
+};
+
+playerClient.addOnPlaybackStateChangeListener(lifecycleOwner, listener);
 ```
 
 ## 获取播放器状态
