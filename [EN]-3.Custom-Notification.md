@@ -50,3 +50,37 @@ public class MyMediaNotificationView extends PlayerService.MediaNotificationView
     }
 }
 ```
+
+## Extends PlayerService.NotificationView
+
+[`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) is an abstract class, and subclasses need to implement the following abstract methods:
+
+* [`onCreateNotification()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateNotification--): return a [`Notification`](https://developer.android.google.cn/reference/android/app/Notification) instance, not null.
+* [`getNotificationId()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getNotificationId--): Return the id of the `Notification`.
+
+**Example:**
+
+```java
+public class MyCustomNotificationView extends PlayerService.NotificationView {
+    // ...
+
+    @Override
+    public Notification onCreateNotification() {
+        // return a Notification instance, not null
+    }
+
+    @Override
+    public int getNotificationId() {
+        // return the id of Notification
+        return 1;
+    }
+}
+```
+
+**Note: When using [`NotificationCompat.Builder`](https://developer.android.google.cn/reference/androidx/core/app/NotificationCompat.Builder) to create a  [`Notification`](https://developer.android.google.cn/reference/android/app/Notification) instance, its `channelId` should be set to [`PlayerService.NotificationView.CHANNEL_ID`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#CHANNEL_ID).**
+
+**Example:**
+
+```java
+NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext(), PlayerService.NotificationView.CHANNEL_ID);
+```
