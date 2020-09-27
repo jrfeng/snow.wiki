@@ -36,10 +36,10 @@ If you want try this project, you can compile and run the `debug` module.
 
 **Document:**
 
-* [**Getting Started**](https://github.com/jrfeng/snow/wiki/[EN]-1.Getting-Started)
-* [**Custom Player Component**](https://github.com/jrfeng/snow/wiki/[EN]-2.Custom-Player-Component)
-* [**Custom Notification**](https://github.com/jrfeng/snow/wiki/[EN]-3.Custom-Notification)
-* [**Use ExoPlayer**](https://github.com/jrfeng/snow/wiki/[EN]-4.Use-ExoPlayer)
+* [**Getting Started**](./[EN]-1.Getting-Started)
+* [**Custom Player Component**](./[EN]-2.Custom-Player-Component)
+* [**Custom Notification**](./[EN]-3.Custom-Notification)
+* [**Use ExoPlayer**](./[EN]-4.Use-ExoPlayer)
 
 ---
 
