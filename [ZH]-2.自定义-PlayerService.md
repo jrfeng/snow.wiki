@@ -1,4 +1,4 @@
-可以通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖它的以下方法来自定义播放器的部分组件：
+可以通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖它的以下方法来自定义 `PlayerService` 的部分功能：
 
 * [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-)：自定义音乐播放器
 * [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--)：自定义通知栏控制器
