@@ -84,3 +84,92 @@ public class MyCustomNotificationView extends PlayerService.NotificationView {
 ```java
 NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext(), PlayerService.NotificationView.CHANNEL_ID);
 ```
+
+## Add Custom Action
+
+There are two ways to add custom actions:
+
+* Use static method: [`MediaButtonReceiver.buildMediaButtonPendingIntent(Context context, long action)`](https://developer.android.google.cn/reference/androidx/media/session/MediaButtonReceiver#buildMediaButtonPendingIntent(android.content.Context,%20long))
+* Use [`NotificationView#addCustomAction(String, PlayerService.CustomAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#addCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) and [`NotificationView#getCustomActionPendingIntent(String)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getCustomActionPendingIntent-java.lang.String-)
+
+**Example 1:**
+
+```java
+public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
+    ...
+
+    @Override
+    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
+        // Create PendingIntent objects
+        PendingIntent skipToPrevious = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS);
+        PendingIntent playPause = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_PLAY_PAUSE);
+        PendingIntent skipToNext = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_NEXT);
+
+        // add notification actions
+        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
+
+        if (isPlayingState()) {
+            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
+        } else {
+            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
+        }
+
+        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
+    }
+}
+```
+
+**Example 2:**
+
+```java
+public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
+    private static final String ACTION_SKIP_TO_PREVIOUS = "snow.player.action.SKIP_TO_PREVIOUS";
+    private static final String ACTION_PLAY_PAUSE = "snow.player.action.PLAY_PAUSE";
+    private static final String ACTION_SKIP_TO_NEXT = "snow.player.action.SKIP_TO_NEXT";
+
+    ...
+
+    @Override
+    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
+        addCustomAction(ACTION_SKIP_TO_PREVIOUS, new CustomAction() {
+            @Override
+            public void doAction(@NonNull Player player, @Nullable Bundle extras) {
+                player.skipToPrevious();
+            }
+        });
+
+        addCustomAction(ACTION_PLAY_PAUSE, new CustomAction() {
+            @Override
+            public void doAction(@NonNull Player player, @Nullable Bundle extras) {
+                player.playPause();
+            }
+        };
+
+        addCustomAction(ACTION_SKIP_TO_NEXT, new CustomAction() {
+            @Override
+            public void doAction(@NonNull Player player, @Nullable Bundle extras) {
+                player.skipToNext();
+            }
+        };
+
+        // Create PendingIntent objects
+        PendingIntent skipToPrevious = getCustomActionPendingIntent(ACTION_SKIP_TO_PREVIOUS);
+        PendingIntent playPause = getCustomActionPendingIntent(ACTION_PLAY_PAUSE);
+        PendingIntent skipToNext = getCustomActionPendingIntent(ACTION_SKIP_TO_NEXT);
+
+        // add notification actions
+        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
+
+        if (isPlayingState()) {
+            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
+        } else {
+            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
+        }
+
+        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
+    }
+}
+```
+
+## Load Icon
+
