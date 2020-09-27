@@ -58,7 +58,7 @@ public class MyCustomPlayerService extends PlayerService {
         mHlsMediaSourceFactory = new HlsMediaSource.Factory(dataSourceFactory);
     }
 
-    // 自定义音乐播放器
+    // Custom MusicPlayer
     @NonNull
     @Override
     protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
