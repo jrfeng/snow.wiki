@@ -25,11 +25,11 @@ Android music player library.
 
 * **`player`**: music player core module
 * **`exo`**：include a [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) implementation based on [`ExoPlayer`](https://github.com/google/ExoPlayer): `ExoMusicPlayer`
-* **`ui`**：music player UI widgets(developing...)
+* **`ui`**：music player UI widgets (developing...)
 
 **Other Modules:**
 
-* **`app`**: a local music player demo(developing...)
+* **`app`**: a local music player demo (developing...)
 * **`debug`**: for debug
 
 If you want try this project, you can compile and run the `debug` module.
