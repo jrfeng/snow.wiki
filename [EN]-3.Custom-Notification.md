@@ -87,7 +87,7 @@ NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext()
 
 ## Add Notification Action
 
-Use [`buildCustomAction(java.lang.String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) to create a `Notification` action **`PendingIntent`**。
+Use [`buildCustomAction(String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) to create a `Notification` action **`PendingIntent`**。
 
 **Example:**
 
@@ -131,14 +131,17 @@ public static class MediaNotificationView extends NotificationView {
     ...
 
     protected void onBuildNotification(NotificationCompat.Builder builder) {
+        // add skipToPrevious action
         builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", mSkipToPrevious);
 
+        // add playPause action
         if (isPlayingState()) {
             builder.addAction(R.drawable.snow_ic_pause, "pause", mPlayPause);
         } else {
             builder.addAction(R.drawable.snow_ic_play, "play", mPlayPause);
         }
 
+        // add skipToNext action
         builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", mSkipToNext);
     }
 }
