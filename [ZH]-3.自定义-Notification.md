@@ -87,7 +87,7 @@ NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext()
 
 ## 添加 Notification 动作
 
-可以使用 [`buildCustomAction(String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) 方法创建一个 `Notification` 动作要关联到的 `PendingIntent` 对象。
+可以使用 [`buildCustomAction(String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) 方法创建一个要与 `Notification` 动作进行关联的 `PendingIntent` 对象。
 
 **例：**
 
