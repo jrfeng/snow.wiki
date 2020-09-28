@@ -527,6 +527,14 @@ MusicItem liveStream = new MusicItem.Builder()
 * [`PlayerClient#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isIgnoreAudioFocus--)
 * [`PlayerService#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isIgnoreAudioFocus--)
 
+**例：**
+
+```java
+public void toggleIgnoreAudioFocus() {
+    mPlayerClient.setIgnoreAudioFocus(!mPlayerClient.isIgnoreAudioFocus());
+}
+```
+
 ### MediaSession 框架
 
 本项目是基于 `MediaSession` 框架构建的，并提供了对 `MediaSession` 框架的兼容。
