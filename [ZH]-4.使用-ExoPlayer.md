@@ -6,7 +6,7 @@
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:0.1.17'
+    implementation 'com.github.jrfeng.snow:exo:0.1.18'
 }
 ```
 
