@@ -564,6 +564,8 @@ public void initPlayerViewModel(Context context, PlayerViewModel playerViewModel
 }
 ```
 
+More details, please check [PlayerViewModel API Doc](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html)
+
 ### MediaSession
 
 This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
