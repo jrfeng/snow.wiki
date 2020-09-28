@@ -15,10 +15,10 @@
 * [**Disconnect**](#Disconnect)
 * [**Shutdown PlayerService**](#Shutdown-PlayerService)
 * [**Others**](#Others)
-    * [Sleep Timer](#Sleep-Timer)
+    * [Sleep timer](#Sleep-timer)
     * [Max IDLE time](#Max-IDLE-time)
     * [Forbid seek action](#Forbid-seek-action)
-    * [Ignore Audio Focus](#Ignore-Audio-Focus)
+    * [Ignore audio focus](#Ignore-audio-focus)
     * [MediaSession](#MediaSession)
     * [PlayerClientHelper](#PlayerClientHelper)
 
@@ -435,7 +435,7 @@ mPlayerClient.connect();
 
 ## Others
 
-### Sleep Timer
+### Sleep timer
 
 You can set a sleep timer (in milliseconds) and set the actions to be performed when the time is up (pause, stop, or shutdown `PlayerService`).
 
@@ -472,7 +472,7 @@ You can override the `PlayerService#onCreate` method, and use the [`setMaxIDLETi
 
 When the player is not in `PlaybackState.PLAYING`, and both `preparing` and `stalled` are false, `PlayerService` is considered IDLE. When the `PlayerService` is IDLE more than the max IDLE time, the `PlayerService` will automatically shutdown. This can saves system resources and saves battery power.
 
-**例：**
+**Example:**
 
 ```java
 public class MyPlayerService extends PlayerService {
@@ -512,7 +512,7 @@ MusicItem liveStream = new MusicItem.Builder()
             .build();
 ```
 
-### Ignore Audio Focus
+### Ignore audio focus
 
 You can use the following methods to set whether to ignore the audio focus:
 
