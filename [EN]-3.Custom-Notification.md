@@ -93,9 +93,9 @@ Use [`buildCustomAction(java.lang.String actionName, PlayerService.CustomAction 
 
 ```java
 public static class MediaNotificationView extends NotificationView {
-    private static final String ACTION_SKIP_TO_PREVIOUS = "__skip_to_previous";
-    private static final String ACTION_PLAY_PAUSE = "__play_pause";
-    private static final String ACTION_SKIP_TO_NEXT = "__skip_to_next";
+    private static final String ACTION_SKIP_TO_PREVIOUS = "SKIP_TO_PREVIOUS";
+    private static final String ACTION_PLAY_PAUSE = "PLAY_PAUSE";
+    private static final String ACTION_SKIP_TO_NEXT = "SKIP_TO_NEXT";
 
     private PendingIntent mSkipToPrevious;
     private PendingIntent mPlayPause;
