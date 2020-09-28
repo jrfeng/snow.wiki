@@ -127,23 +127,18 @@ addCustomAction(ACTION_HELLO, new PlayerService.CustomAction() {
 
 共有 2 种触发自定义动作的方法：
 
-* 第 1 种：通过 `startService()` 方法触发。这需要创建一个用来启动你的 `PlayerService` 的 `Intent` 对象，并将其 `Action` 设置为自定义动作的 `action` 字符串，然后使用这个 `Intent` 对象启动你的 `PlayerService` 即可。如果由需要携带的额外参数，直接放入 `Intent` 对象中即可。
+* 第 1 种：通过 `sendBroadcast(Intent)` 方法触发。
 * 第 2 种：通过调用 `MediaControllerCompat.TransportControls` 的 `sendCustomAction (String action, Bundle args)` 触发。
 
 **例 1：**
 
 ```java
-// 创建一个用来启动你的 PlayerService 的 Intent 对象
-Intent intent = new Intent(context, PlayerService.class/*或者是 PlayerService 的任意一个子类*/);
+// 创建一个广播 Intent
+Intent broadcastIntent = PlayerService.buildCustomActionIntent(ACTION_HELLO, PlayerService.class/*或者是 PlayerService 的任意一个子类型*/);
 
-// 并将其 Action 设置为自定义动作的 action 字符串
-intent.setAction(ACTION_HELLO);
-
-// 使用这个 Intent 启动 Service。这将触发 action 字符串对应的自定义动作
-context.startService(intent);
+// 触发自定义动作
+context.sendBroadcast(intent);
 ```
-
-`PlayerService` 会在 `onStartCommand` 方法中检查 `Intent` 对象的 `action`，如果是一个已注册的 `action`，则会立即执行其对应的 `PlayerService.CustomAction` 动作。
 
 **例 2：**
 
