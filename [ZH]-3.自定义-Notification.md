@@ -85,89 +85,64 @@ public class MyCustomNotificationView extends PlayerService.NotificationView {
 NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext(), PlayerService.NotificationView.CHANNEL_ID);
 ```
 
-## 添加自定义动作
+## 添加 Notification 动作
 
-共有以下 2 种添加自定义动作的方法：
+可以使用 [`buildCustomAction(String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) 方法创建一个 `Notification` 动作要关联到的 `PendingIntent` 对象。
 
-* 使用静态方法 [`MediaButtonReceiver.buildMediaButtonPendingIntent(Context context, long action)`](https://developer.android.google.cn/reference/androidx/media/session/MediaButtonReceiver#buildMediaButtonPendingIntent(android.content.Context,%20long))
-* 使用 [`NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 的 [`addCustomAction(String, PlayerService.CustomAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#addCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) 方法与 [`getCustomActionPendingIntent(String)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getCustomActionPendingIntent-java.lang.String-) 方法。
-
-**例 1：**
+**例：**
 
 ```java
-public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
-    ...
+public static class MediaNotificationView extends NotificationView {
+    private static final String ACTION_SKIP_TO_PREVIOUS = "SKIP_TO_PREVIOUS";
+    private static final String ACTION_PLAY_PAUSE = "PLAY_PAUSE";
+    private static final String ACTION_SKIP_TO_NEXT = "SKIP_TO_NEXT";
+
+    private PendingIntent mSkipToPrevious;
+    private PendingIntent mPlayPause;
+    private PendingIntent mSkipToNext;
 
     @Override
-    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
-        // 创建用来触发自定义动作的 PendingIntent 对象
-        PendingIntent skipToPrevious = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS);
-        PendingIntent playPause = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_PLAY_PAUSE);
-        PendingIntent skipToNext = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_NEXT);
+    protected void onInit(Context context) {
+        // 创建 “上一曲” PendingIntent
+        mSkipToPrevious = buildCustomAction(ACTION_SKIP_TO_PREVIOUS, new CustomAction() {
+                @Override
+                public void doAction(@NonNull Player player, @Nullable Bundle extras) {
+                    player.skipToPrevious();
+                }
+            });
 
-        // 将 PendingIntent 对象与通知栏控制器的控件进行绑定
-        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
-
-        if (isPlayingState()) {
-            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
-        } else {
-            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
-        }
-
-        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
-    }
-}
-```
-
-**例 2：**
-
-```java
-public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
-    private static final String ACTION_SKIP_TO_PREVIOUS = "snow.player.action.SKIP_TO_PREVIOUS";
-    private static final String ACTION_PLAY_PAUSE = "snow.player.action.PLAY_PAUSE";
-    private static final String ACTION_SKIP_TO_NEXT = "snow.player.action.SKIP_TO_NEXT";
-
-    ...
-
-    @Override
-    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
-        // 创建自定义动作
-        addCustomAction(ACTION_SKIP_TO_PREVIOUS, new CustomAction() {
-            @Override
-            public void doAction(@NonNull Player player, @Nullable Bundle extras) {
-                player.skipToPrevious();
-            }
-        });
-
-        addCustomAction(ACTION_PLAY_PAUSE, new CustomAction() {
+        // 创建 “播放/暂停” PendingIntent
+        mPlayPause = buildCustomAction(ACTION_PLAY_PAUSE, new CustomAction() {
             @Override
             public void doAction(@NonNull Player player, @Nullable Bundle extras) {
                 player.playPause();
             }
-        };
+        });
 
-        addCustomAction(ACTION_SKIP_TO_NEXT, new CustomAction() {
+        // 创建 “下一曲” PendingIntent
+        mSkipToNext = buildCustomAction(ACTION_SKIP_TO_NEXT, new CustomAction() {
             @Override
             public void doAction(@NonNull Player player, @Nullable Bundle extras) {
                 player.skipToNext();
             }
-        };
+        });
+    }
 
-        // 创建用来触发自定义动作的 PendingIntent 对象
-        PendingIntent skipToPrevious = getCustomActionPendingIntent(ACTION_SKIP_TO_PREVIOUS);
-        PendingIntent playPause = getCustomActionPendingIntent(ACTION_PLAY_PAUSE);
-        PendingIntent skipToNext = getCustomActionPendingIntent(ACTION_SKIP_TO_NEXT);
+    ...
 
-        // 将 PendingIntent 对象与通知栏控制器的控件进行绑定
-        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
+    protected void onBuildNotification(NotificationCompat.Builder builder) {
+        // 添加 “上一曲” 动作
+        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", mSkipToPrevious);
 
+        // 添加 “播放/暂停” 动作
         if (isPlayingState()) {
-            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
+            builder.addAction(R.drawable.snow_ic_pause, "pause", mPlayPause);
         } else {
-            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
+            builder.addAction(R.drawable.snow_ic_play, "play", mPlayPause);
         }
 
-        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
+        // 添加 “下一曲” 动作
+        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", mSkipToNext);
     }
 }
 ```
