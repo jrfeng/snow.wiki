@@ -525,7 +525,7 @@ For more details, please check the [PlayerService Doc](https://jrfeng.github.io/
 
 ### PlayerClientHelper
 
-**Note: Experimental content, not recommended in a production environment.**
+**Note: Experimental, not recommended in production environment.**
 
 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) is a [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) reference counter used to share the same [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance among multiple owners.
 
