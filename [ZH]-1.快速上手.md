@@ -18,6 +18,7 @@
     * [睡眠定时器](#睡眠定时器)
     * [最大空闲时间](#最大空闲时间)
     * [禁用 seek 操作](#禁用-seek-操作)
+    * [忽略音频焦点](#忽略音频焦点)
     * [MediaSession 框架](#MediaSession-框架)
     * [PlayerClientHelper](#PlayerClientHelper)
 
@@ -513,6 +514,18 @@ MusicItem liveStream = new MusicItem.Builder()
 
             .build();
 ```
+
+### 忽略音频焦点
+
+你可以调用以下方法来设置是否忽略音频焦点：
+
+* [`PlayerClient#setIgnoreAudioFocus(boolean ignoreAudioFocus)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setIgnoreAudioFocus-boolean-)
+* [`PlayerService#setIgnoreAudioFocus(boolean ignoreAudioFocus)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setIgnoreAudioFocus-boolean-)
+
+还可以使用以下方法判断是否忽略音频焦点：
+
+* [`PlayerClient#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isIgnoreAudioFocus--)
+* [`PlayerService#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isIgnoreAudioFocus--)
 
 ### MediaSession 框架
 
