@@ -18,6 +18,7 @@
     * [Sleep Timer](#Sleep-Timer)
     * [Max IDLE time](#Max-IDLE-time)
     * [Forbid seek action](#Forbid-seek-action)
+    * [Ignore Audio Focus](#Ignore-Audio-Focus)
     * [MediaSession](#MediaSession)
     * [PlayerClientHelper](#PlayerClientHelper)
 
@@ -510,6 +511,18 @@ MusicItem liveStream = new MusicItem.Builder()
 
             .build();
 ```
+
+### Ignore Audio Focus
+
+You can use the following methods to set whether to ignore the audio focus:
+
+* [`PlayerClient#setIgnoreAudioFocus(boolean ignoreAudioFocus)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setIgnoreAudioFocus-boolean-)
+* [`PlayerService#setIgnoreAudioFocus(boolean ignoreAudioFocus)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setIgnoreAudioFocus-boolean-)
+
+You can use the following methods to determine whether to ignore the audio focus:
+
+* [`PlayerClient#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isIgnoreAudioFocus--)
+* [`PlayerService#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isIgnoreAudioFocus--)
 
 ### MediaSession
 
