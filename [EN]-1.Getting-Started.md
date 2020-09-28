@@ -511,7 +511,21 @@ MusicItem liveStream = new MusicItem.Builder()
             .build();
 ```
 
-### PlayerClientHelper
+### MediaSession
+
+This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
+
+**Key Point:**
+
+* The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) extends the `MediaBrowserServiceCompat` class, so you can use the `PlayerService` class like `MediaBrowserServiceCompat`.
+* You can override [`PlayerService#onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) to provide your own `MediaSessionCompat.Callback`. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`.
+* You can use [`PlayerService#setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) to set the Flags of `MediaSessionCompat`.
+
+For more details, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
+
+### PlayerClientHelper (Experimental)
+
+**Note: Experimental content, not recommended in a production environment.**
 
 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) is a [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) reference counter used to share the same [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance among multiple owners.
 
@@ -565,18 +579,6 @@ public void initPlayerViewModel(Context context, PlayerViewModel playerViewModel
     playerViewModel.init(context, playerClientHelper);
 }
 ```
-
-### MediaSession
-
-This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
-
-**Key Point:**
-
-* The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) extends the `MediaBrowserServiceCompat` class, so you can use the `PlayerService` class like `MediaBrowserServiceCompat`.
-* You can override [`PlayerService#onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) to provide your own `MediaSessionCompat.Callback`. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`.
-* You can use [`PlayerService#setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) to set the Flags of `MediaSessionCompat`.
-
-For more details, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
 
 ---
 
