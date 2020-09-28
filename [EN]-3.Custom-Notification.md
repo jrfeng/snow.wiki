@@ -87,86 +87,59 @@ NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext()
 
 ## Add Custom Action
 
-There are two ways to add custom actions:
+Use [`buildCustomAction(java.lang.String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) to create a custom action **`PendingIntent`**。
 
-* Use static method: [`MediaButtonReceiver.buildMediaButtonPendingIntent(Context context, long action)`](https://developer.android.google.cn/reference/androidx/media/session/MediaButtonReceiver#buildMediaButtonPendingIntent(android.content.Context,%20long))
-* Use [`NotificationView#addCustomAction(String, PlayerService.CustomAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#addCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) and [`NotificationView#getCustomActionPendingIntent(String)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getCustomActionPendingIntent-java.lang.String-)
-
-**Example 1:**
+**Example:**
 
 ```java
-public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
-    ...
+public static class MediaNotificationView extends NotificationView {
+    private static final String ACTION_SKIP_TO_PREVIOUS = "__skip_to_previous";
+    private static final String ACTION_PLAY_PAUSE = "__play_pause";
+    private static final String ACTION_SKIP_TO_NEXT = "__skip_to_next";
+
+    private PendingIntent mSkipToPrevious;
+    private PendingIntent mPlayPause;
+    private PendingIntent mSkipToNext;
 
     @Override
-    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
-        // Create PendingIntent objects
-        PendingIntent skipToPrevious = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS);
-        PendingIntent playPause = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_PLAY_PAUSE);
-        PendingIntent skipToNext = MediaButtonReceiver.buildMediaButtonPendingIntent(getContext(), PlaybackStateCompat.ACTION_SKIP_TO_NEXT);
+    protected void onInit(Context context) {
+        // build skip to previous PendingIntent
+        mSkipToPrevious = buildCustomAction(ACTION_SKIP_TO_PREVIOUS, new CustomAction() {
+                @Override
+                public void doAction(@NonNull Player player, @Nullable Bundle extras) {
+                    player.skipToPrevious();
+                }
+            });
 
-        // add notification actions
-        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
-
-        if (isPlayingState()) {
-            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
-        } else {
-            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
-        }
-
-        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
-    }
-}
-```
-
-**Example 2:**
-
-```java
-public class MyMediaNotificationView extends PlayerService.MediaNotificationView {
-    private static final String ACTION_SKIP_TO_PREVIOUS = "snow.player.action.SKIP_TO_PREVIOUS";
-    private static final String ACTION_PLAY_PAUSE = "snow.player.action.PLAY_PAUSE";
-    private static final String ACTION_SKIP_TO_NEXT = "snow.player.action.SKIP_TO_NEXT";
-
-    ...
-
-    @Override
-    protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
-        addCustomAction(ACTION_SKIP_TO_PREVIOUS, new CustomAction() {
-            @Override
-            public void doAction(@NonNull Player player, @Nullable Bundle extras) {
-                player.skipToPrevious();
-            }
-        });
-
-        addCustomAction(ACTION_PLAY_PAUSE, new CustomAction() {
+        // build play pause PendingIntent
+        mPlayPause = buildCustomAction(ACTION_PLAY_PAUSE, new CustomAction() {
             @Override
             public void doAction(@NonNull Player player, @Nullable Bundle extras) {
                 player.playPause();
             }
-        };
+        });
 
-        addCustomAction(ACTION_SKIP_TO_NEXT, new CustomAction() {
+        // build skip to next PendingIntent
+        mSkipToNext = buildCustomAction(ACTION_SKIP_TO_NEXT, new CustomAction() {
             @Override
             public void doAction(@NonNull Player player, @Nullable Bundle extras) {
                 player.skipToNext();
             }
-        };
+        });
+    }
 
-        // Create PendingIntent objects
-        PendingIntent skipToPrevious = getCustomActionPendingIntent(ACTION_SKIP_TO_PREVIOUS);
-        PendingIntent playPause = getCustomActionPendingIntent(ACTION_PLAY_PAUSE);
-        PendingIntent skipToNext = getCustomActionPendingIntent(ACTION_SKIP_TO_NEXT);
+    ...
 
-        // add notification actions
-        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", skipToPrevious);
+    protected void onBuildNotification(NotificationCompat.Builder builder) {
+        builder.addAction(R.drawable.snow_ic_skip_previous, "skip_to_previous", mSkipToPrevious);
 
         if (isPlayingState()) {
-            builder.addAction(R.drawable.snow_ic_pause, "pause", playPause);
+            builder.addAction(R.drawable.snow_ic_pause, "pause", mPlayPause);
         } else {
-            builder.addAction(R.drawable.snow_ic_play, "play", playPause);
+            builder.addAction(R.drawable.snow_ic_play, "play", mPlayPause);
         }
 
-        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", skipToNext);
+        builder.addAction(R.drawable.snow_ic_skip_next, "skip_to_next", mSkipToNext);
     }
 }
 ```
