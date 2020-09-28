@@ -18,8 +18,9 @@
     * [睡眠定时器](#睡眠定时器)
     * [最大空闲时间](#最大空闲时间)
     * [禁用 seek 操作](#禁用-seek-操作)
-    * [PlayerClientHelper](#PlayerClientHelper)
     * [MediaSession 框架](#MediaSession-框架)
+    * [PlayerClientHelper](#PlayerClientHelper)
+
 ## 项目配置
 
 1. 将以下代码添加到项目根目录中的 `build.gradle` 中：
@@ -513,7 +514,21 @@ MusicItem liveStream = new MusicItem.Builder()
             .build();
 ```
 
+### MediaSession 框架
+
+本项目是基于 `MediaSession` 框架构建的，并提供了对 `MediaSession` 框架的兼容。
+
+**要点：**
+
+* [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 继承了 `MediaBrowserServiceCompat` 类，因此可以像使用 `MediaBrowserServiceCompat` 那样使用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 类。
+* 可以覆盖 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) 来提供你自己的 `MediaSessionCompat.Callback` 实现。该方法的返回值类型是 [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，该类型是 `MediaSessionCompat.Callback` 的子类型。
+* 可以调用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) 方法设置 `MediaSessionCompat` 的 `Flags`。
+
+更多内容，请查看 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
+
 ### PlayerClientHelper
+
+**注意！实验性内容，不建议在生产环境中使用。**
 
 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 是一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 引用计数器（Reference Counter），用于在多个所有者之间共享同一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象。
 
@@ -569,18 +584,6 @@ public void initPlayerViewModel(Context context, PlayerViewModel playerViewModel
 ```
 
 关于 `PlayerClientHelper` 的更多内容，请参考 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html)
-
-### MediaSession 框架
-
-本项目是基于 `MediaSession` 框架构建的，并提供了对 `MediaSession` 框架的兼容。
-
-**要点：**
-
-* [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 继承了 `MediaBrowserServiceCompat` 类，因此可以像使用 `MediaBrowserServiceCompat` 那样使用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 类。
-* 可以覆盖 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) 来提供你自己的 `MediaSessionCompat.Callback` 实现。该方法的返回值类型是 [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，该类型是 `MediaSessionCompat.Callback` 的子类型。
-* 可以调用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) 方法设置 `MediaSessionCompat` 的 `Flags`。
-
-更多内容，请查看 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
 
 ---
 
