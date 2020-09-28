@@ -18,8 +18,8 @@
     * [Sleep Timer](#Sleep-Timer)
     * [Max IDLE time](#Max-IDLE-time)
     * [Forbid seek action](#Forbid-seek-action)
-    * [PlayerClientHelper](#PlayerClientHelper)
     * [MediaSession](#MediaSession)
+    * [PlayerClientHelper](#PlayerClientHelper)
 
 ## Add dependency
 
@@ -523,7 +523,7 @@ This library is base on `MediaSession` framework, and provides compatibility wit
 
 For more details, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
 
-### PlayerClientHelper (Experimental)
+### PlayerClientHelper
 
 **Note: Experimental content, not recommended in a production environment.**
 
