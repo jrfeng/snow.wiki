@@ -524,6 +524,14 @@ You can use the following methods to determine whether to ignore the audio focus
 * [`PlayerClient#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isIgnoreAudioFocus--)
 * [`PlayerService#isIgnoreAudioFocus()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isIgnoreAudioFocus--)
 
+**Example:**
+
+```java
+public void toggleIgnoreAudioFocus() {
+    mPlayerClient.setIgnoreAudioFocus(!mPlayerClient.isIgnoreAudioFocus());
+}
+```
+
 ### MediaSession
 
 This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
