@@ -356,8 +356,8 @@ You can use the following methods of [`PlayerClient`](https://jrfeng.github.io/s
 * `getPlayingMusicItem()`
 * `getPlaybackState()`
 * `getPlayPosition()`
-* `getPlayProgress()`: milliseconds.
-* `getPlayProgressUpdateTime()`: it's the `SystemClock.elapsedRealtime()` time, milliseconds.
+* `getPlayProgress()` (milliseconds)
+* `getPlayProgressUpdateTime()`: it's the `SystemClock.elapsedRealtime()` (milliseconds).
 * `getPlayMode()`
 * `getErrorCode()`
 * `getErrorMessage()`
