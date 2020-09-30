@@ -39,7 +39,7 @@ allprojects {
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:player:0.1.18'
+    implementation 'com.github.jrfeng.snow:player:0.1.19'
 }
 ```
 
@@ -464,8 +464,8 @@ mPlayerClient.connect();
 
 [`SleepTimer.OnStateChangeListener`](https://jrfeng.github.io/snow-doc/snow/player/SleepTimer.OnStateChangeListener.html) 监听器的回调方法：
 
-* `onStart(long time, long startTime, SleepTimer.TimeoutAction action)`：当启动睡眠定时器时会调用该方法。
-* `onEnd()`：当睡眠定时器正常终止（定时时间到）或者被取消时会调用该方法。
+* `onTimerStart(long time, long startTime, SleepTimer.TimeoutAction action)`：当启动睡眠定时器时会调用该方法。
+* `onTimerEnd()`：当睡眠定时器正常终止（定时时间到）或者被取消时会调用该方法。
 
 ### 最大空闲时间
 
