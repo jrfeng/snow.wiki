@@ -20,7 +20,6 @@
     * [Forbid seek action](#Forbid-seek-action)
     * [Ignore audio focus](#Ignore-audio-focus)
     * [MediaSession](#MediaSession)
-    * [PlayerClientHelper](#PlayerClientHelper)
 
 ## Add dependency
 
@@ -544,63 +543,6 @@ This library is base on `MediaSession` framework, and provides compatibility wit
 * You can use [`PlayerService#setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) to set the Flags of `MediaSessionCompat`.
 
 For more details, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
-
-### PlayerClientHelper
-
-**Note: Experimental, not recommended in production environment.**
-
-[`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) is a [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) reference counter used to share the one [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance among multiple owners.
-
-This helper class maintains a reference counter and a [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance. Whenever the [`getPlayerClient()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#getPlayerClient--) method is called, the counter will be `+1`; whenever the [`replay()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#repay--) method is called, the counter will be `-1`. When the counter is less than or equal to `0`, the internal [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) is automatically disconnected and released.
-
-**Borrow and repay**: after calling the [`getPlayerClient()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#getPlayerClient--) to "borrow" the [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance, when you no longer need this [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance, please call the [`replay()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#repay--) method to "repay" it.
-
-You can add a [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) field to your `Application` class. Other parts of the program can share the same [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance through this [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) field. In this way, only one [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) instance can be used globally.
-
-**Example:**
-
-```java
-public class MyCustomApplication extends Application {
-    private static MyCustomApplication mInstance;
-    private PlayerClientHelper mPlayerClientHelper;
-
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        mInstance = this;
-        mPlayerClientHelper = new PlayerClientHelper(this, PlayerService.class);
-    }
-
-    public static MyCustomApplication getInstance() {
-        return mInstance;
-    }
-
-    public PlayerClientHelper getPlayerClientHelper() {
-        return mPlayerClientHelper;
-    }
-}
-```
-
-[`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) already provides support for [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html), you can use a [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) instance to initialize [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html).
-
-> **Tips**: `PlayerViewModel` already handles the "borrow/repay" of the `PlayerClientHelper`, so you don't need to worry about that.
-
-**Example:**
-
-```java
-public void initPlayerViewModel(Context context, PlayerViewModel playerViewModel) {
-    if (playerViewModel.isInitialized()) {
-        return;
-    }
-
-    // get PlayerClientHelper instance
-    PlayerClientHelper playerClientHelper = MyCustomApplication.getInstance().getPlayerClientHelper();
-
-    // use PlayerClientHelper instance initialize the PlayerViewModel
-    playerViewModel.init(context, playerClientHelper);
-}
-```
 
 ---
 
