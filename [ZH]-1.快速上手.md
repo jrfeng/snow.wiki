@@ -20,7 +20,6 @@
     * [禁用 seek 操作](#禁用-seek-操作)
     * [忽略音频焦点](#忽略音频焦点)
     * [MediaSession 框架](#MediaSession-框架)
-    * [PlayerClientHelper](#PlayerClientHelper)
 
 ## 项目配置
 
@@ -546,65 +545,6 @@ public void toggleIgnoreAudioFocus() {
 * 可以调用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) 方法设置 `MediaSessionCompat` 的 `Flags`。
 
 更多内容，请查看 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
-
-### PlayerClientHelper
-
-**注意！实验性内容，不建议在生产环境中使用。**
-
-[`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 是一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 引用计数器（Reference Counter），用于在多个所有者之间共享同一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象。
-
-该帮助类内部维护了一个引用计数器和一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象，每当调用一次 [`getPlayerClient()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#getPlayerClient--) 方法时，计数器会 `+1`；每当调用一次 [`repay()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#repay--) 方法时，计数器会 `-1`。当计数器小于等于 `0` 时，会自动断开内部的 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 的连接，并释放内部的 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象。这样就可以在多个所有者之间共享同一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象。
-
-**有借有还**：调用 [`getPlayerClient()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#getPlayerClient--) 方法 “借到” [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象后，当你不再需要这个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象时，请一定要调用 [`repay()`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html#repay--) 方法将其 “归还”。
-
-可以为你的 `Application` 类增加一个 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 成员，程序的其他部分可以通过这个 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 成员共享同一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象，这样的话全局只需使用一个 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象即可。
-
-**例：**
-
-```java
-public class MyCustomApplication extends Application {
-    private static MyCustomApplication mInstance;
-    private PlayerClientHelper mPlayerClientHelper;
-
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        mInstance = this;
-        mPlayerClientHelper = new PlayerClientHelper(this, PlayerService.class);
-    }
-
-    public static MyCustomApplication getInstance() {
-        return mInstance;
-    }
-
-    public PlayerClientHelper getPlayerClientHelper() {
-        return mPlayerClientHelper;
-    }
-}
-```
-
-[`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) 对 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 提供了支持，你可以使用一个 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 对象来初始化 [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html)。
-
-> **提示**：[`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) 对 [`PlayerClientHelper`](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html) 内部的 [`PlayerClient`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html) 对象的 “借/还” 问题进行了处理，你无需对此担心。
-
-**例：**
-
-```java
-public void initPlayerViewModel(Context context, PlayerViewModel playerViewModel) {
-    if (playerViewModel.isInitialized()) {
-        return;
-    }
-
-    // 获取 PlayerClientHelper 对象
-    PlayerClientHelper playerClientHelper = MyCustomApplication.getInstance().getPlayerClientHelper();
-
-    // 使用 PlayerClientHelper 对象初始化 PlayerViewModel
-    playerViewModel.init(context, playerClientHelper);
-}
-```
-
-关于 `PlayerClientHelper` 的更多内容，请参考 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/helper/PlayerClientHelper.html)
 
 ---
 
