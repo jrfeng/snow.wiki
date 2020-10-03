@@ -191,7 +191,7 @@ In addition, you can invoke the [`isConnected()`](https://jrfeng.github.io/snow-
 
 ## Set playlist
 
-You can use the following methods of `PlayerClient` to set up a new playlist:
+Use the following methods of `PlayerClient` to set up a new playlist:
 
 * `setPlaylist(Playlist playlist)`: just set a new playlist.
 * `setPlaylist(Playlist playlist, boolean play)`: set a new playlist and whether to play the index `0` music of the playlist.
@@ -268,7 +268,7 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 
 ## Control player
 
-You can use the following methods of `PlayerClient` to control the player:
+Use the following methods of `PlayerClient` to control the player:
 
 * `play()`
 * `pause()`
@@ -282,7 +282,7 @@ You can use the following methods of `PlayerClient` to control the player:
 * `fastForward()`
 * `rewind()`
 
-For more methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
+More methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
 
 ## Config player
 
