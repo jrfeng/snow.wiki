@@ -312,7 +312,7 @@ You can use the following methods of `PlayerClient` to observe the status of pla
 10. `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`
 11. `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`
 
-When you no longer need a listener, you can use the corresponding `removeXxx` method to remove it.
+When you no longer need a listener, you must use the corresponding `removeXxx` method to remove it.
 
 **Exmaple:**
 
