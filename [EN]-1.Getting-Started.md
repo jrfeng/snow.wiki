@@ -536,8 +536,6 @@ public void toggleIgnoreAudioFocus() {
 
 This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
 
-**Key Point:**
-
 * The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) extends the `MediaBrowserServiceCompat` class, so you can use the `PlayerService` class like `MediaBrowserServiceCompat`.
 * You can override [`PlayerService#onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) to provide your own `MediaSessionCompat.Callback`. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`.
 * You can use [`PlayerService#setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) to set the Flags of `MediaSessionCompat`.
