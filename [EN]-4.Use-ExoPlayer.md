@@ -1,6 +1,6 @@
 The `exo` module provides an implementation of [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/media/MusicPlayer.html) based on [`ExoPlayer`](https://github.com/google/ExoPlayer): **`ExoMusicPlayer`**.
 
-Add a dependency on the `exo` module:
+Add dependency on `exo` module:
 
 ```java
 dependencies {
