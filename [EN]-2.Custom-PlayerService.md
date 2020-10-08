@@ -145,12 +145,14 @@ context.sendBroadcast(intent);
 MediaControllerCompat.TransportControls controls = playerClient.getMediaController().getTransportControls();
 
 // Optional: put some extras
-Bundle extras = new Bundle();
+// Bundle extras = new Bundle();
 // extras.putString(xxx, xxx);
 // ...
 
 // Trigger custom action
-controls.sendCustomAction(ACTION_HELLO, extras);
+controls.sendCustomAction(ACTION_HELLO, null);
+// Or put some extras
+// controls.sendCustomAction(ACTION_HELLO, extras);
 ```
 
 ---
