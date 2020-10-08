@@ -130,6 +130,10 @@ There are two ways to trigger a custom action:
 // Create an broadcast Intent
 Intent broadcastIntent = PlayerService.buildCustomActionIntent(ACTION_HELLO, PlayerService.class/*Or any subclass of PlayerService*/);
 
+// Optional: put some extras
+// broadcastIntent.putExtra(xxx, xxx);
+// ...
+
 // Trigger custom action
 context.sendBroadcast(intent);
 ```
@@ -140,8 +144,10 @@ context.sendBroadcast(intent);
 // Get a MediaControllerCompat.TransportControls instance by PlayerClient
 MediaControllerCompat.TransportControls controls = playerClient.getMediaController().getTransportControls();
 
-// Extras
+// Optional: put some extras
 Bundle extras = new Bundle();
+// extras.putString(xxx, xxx);
+// ...
 
 // Trigger custom action
 controls.sendCustomAction(ACTION_HELLO, extras);
