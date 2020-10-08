@@ -121,7 +121,7 @@ addCustomAction(ACTION_HELLO, new PlayerService.CustomAction() {
 
 There are two ways to trigger a custom action:
 
-* Triggered by the `Context#sendBroadcast(Intent)`
+* Triggered by `Context#sendBroadcast(Intent)`
 * Triggered by `MediaControllerCompat.TransportControls#sendCustomAction (String action, Bundle args)`
 
 **Example 1:**
