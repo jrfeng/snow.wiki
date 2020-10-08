@@ -149,9 +149,9 @@ MediaControllerCompat.TransportControls controls = playerClient.getMediaControll
 // extras.putString(xxx, xxx);
 // ...
 
-// Trigger custom action
+// Trigger custom action (no extras)
 controls.sendCustomAction(ACTION_HELLO, null);
-// Or put some extras
+// Or put some extras:
 // controls.sendCustomAction(ACTION_HELLO, extras);
 ```
 
