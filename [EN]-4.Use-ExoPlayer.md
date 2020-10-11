@@ -27,9 +27,31 @@ android {
 public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory mediaSourceFactory, @NonNull Uri uri)
 ```
 
-More details, see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService)
-
 **Note**: The `exo` module only adds dependencies on ExoPlayer's `exoplayer-core` and `extension-okhttp` modules. If you want to use other functions of `ExoPlayer`, you need to add dependencies on the corresponding modules yourself. For details, please check the [`ExoPlayer Doc`](https://exoplayer.dev/hello-world.html).
+
+## Apply ExoMusicPlayer
+
+The custom `MusicPlayer` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer--) method.
+
+```java
+public class MyCustomPlayerService extends PlayerService {
+    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
+    ...
+    @Override
+    public void onCreate() {
+        ...
+        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
+    }
+
+    @NonNull
+    @Override
+    protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
+        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+    }
+}
+```
+
+More details, see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).
 
 ## Common Problem
 
