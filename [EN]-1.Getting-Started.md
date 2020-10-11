@@ -370,7 +370,7 @@ More methods, please check the [API Doc](https://jrfeng.github.io/snow-doc/snow/
 
 ## PlayerViewModel
 
-It is a very tedious process to observe the player status and update the UI with a listener. To simplify this process, this project provides a [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html).
+It's a very tedious process to observe the player status and update the UI with a listener. To simplify this process, this library provides a [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html).
 
 [`PlayerViewModel`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html) is used in the same way as other `ViewModel`. The only difference is that after creating a `PlayerViewModel` object, you need use any of its `init` methods to initialize it (example: [`init(Context, PlayerClient)`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlayerViewModel.html#init-android.content.Context-snow.player.PlayerClient-)).
 
