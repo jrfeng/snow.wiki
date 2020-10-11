@@ -33,7 +33,7 @@ public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory medi
 
 ## 应用 ExoMusicPlayer
 
-需要通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖其 [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer--) 方法来应用自定义 `MusicPlayer`。
+需要通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖其 [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) 方法来应用自定义 `MusicPlayer`。
 
 **例：**
 
