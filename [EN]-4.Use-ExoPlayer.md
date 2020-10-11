@@ -31,7 +31,7 @@ public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory medi
 
 ## Apply ExoMusicPlayer
 
-The custom `MusicPlayer` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer--) method.
+The custom `MusicPlayer` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) method.
 
 ```java
 public class MyCustomPlayerService extends PlayerService {
