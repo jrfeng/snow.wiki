@@ -188,7 +188,7 @@ public class MyCustomPlayerService extends PlayerService {
 }
 ```
 
-More details, , see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).
+More details, see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).
 
 ## Hide Notification
 
