@@ -173,7 +173,7 @@ You can override the [`reloadIcon()`](https://jrfeng.github.io/snow-doc/snow/pla
 
 ## Apply NotificationView
 
-The custom `NotificationView` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) method, see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).
+The custom `NotificationView` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) method.
 
 ```java
 public class MyCustomPlayerService extends PlayerService {
@@ -187,6 +187,8 @@ public class MyCustomPlayerService extends PlayerService {
     }
 }
 ```
+
+More details, , see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).
 
 ## Hide Notification
 
