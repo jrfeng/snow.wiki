@@ -3,7 +3,8 @@
 * [**Add dependency**](#Add-dependency)
 * [**Getting started**](#Getting-started)
 * [**Connect to PlayerService**](#Connect-to-PlayerService)
-* [**Set playlist**](#Set-playlist)
+* [**Playlist**](#Playlist)
+    * [Set playlist](#Set-playlist)
     * [Get playlist](#Get-playlist)
     * [Edit playlist](#Edit-playlist)
     * [Observe playlist](#Observe-playlist)
@@ -189,7 +190,9 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 
 In addition, you can invoke the [`isConnected()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isConnected--) method to check the connect result. If the connection is successful, this method will return `true`. If there is no connection, connection failure, or already disconnected, this method will return `false`.
 
-## Set playlist
+## Playlist
+
+### Set playlist
 
 Use the following methods of `PlayerClient` to set up a new playlist:
 
