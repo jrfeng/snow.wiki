@@ -24,7 +24,7 @@
 
 ## 项目配置
 
-1. 将以下代码添加到项目根目录中的 `build.gradle` 中：
+1. 将以下代码添加到项目根目录中的 `build.gradle` 文件中：
 
 ```gradle
 allprojects {
@@ -283,6 +283,7 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 * `seekTo(int progress)`：调整播放位置
 * `skipToPrevious()`：上一曲
 * `skipToNext()`：下一曲
+* `skipToPosition(int position)`：播放列表中 position 处的音乐，如果正在播放，则忽略本次调用
 * `fastForward()`：快进
 * `rewind()`：快退
 
