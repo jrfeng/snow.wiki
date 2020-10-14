@@ -472,7 +472,7 @@ mPlayerClient.connect();
 
 ### 最大空闲时间
 
-你可以覆盖 `PlayerService` 并在其 `onCreate` 方法中调用 [`setMaxIDLETimer(int minutes)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMaxIDLETime-int-) 方法设置当前 `PlayerService` 的最大空闲时间。
+你可以覆盖 `PlayerService` 并在其 `onCreate` 方法中调用 [`setMaxIDLETime(int minutes)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMaxIDLETime-int-) 方法设置当前 `PlayerService` 的最大空闲时间。
 
 当播放器 **没有** 处于 `PlaybackState.PLAYING` 状态且 `preparing` 与 `stalled` 都为 `false` 时，就将 `PlayerService` 视为处于空闲状态。当 `PlayerService` 处于空闲状态的时间超过使用 [`setMaxIDLETimer(int minutes)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMaxIDLETime-int-) 方法设置的最长时间时，`PlayerService` 将自动终止。这可以节省系统资源，并节约电池电量。
 
