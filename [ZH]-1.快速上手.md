@@ -3,7 +3,8 @@
 * [**项目配置**](#项目配置)
 * [**简单使用**](#简单使用)
 * [**建立连接**](#建立连接)
-* [**设置播放列表**](#设置播放列表)
+* [**播放列表**](#播放列表)
+    * [设置播放列表](#设置播放列表)
     * [获取播放列表](#获取播放列表)
     * [编辑播放列表](#编辑播放列表)
     * [监听播放列表的改变](#监听播放列表的改变)
@@ -191,7 +192,9 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 
 此外，还可以使用 `PlayerClient` 的 [`isConnected()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#isConnected--) 来检查连接结果，如果已经连接成功，则该方法会返回 `true`，如果没有连接、连接失败或者已断开连接，则该方法会返回 `false`。
 
-## 设置播放列表
+## 播放列表
+
+### 设置播放列表
 
 可以调用 `PlayerClient` 的以下方法来设置一个新的播放列表：
 
