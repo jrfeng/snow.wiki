@@ -471,7 +471,7 @@ The callback methods of [`SleepTimer.OnStateChangeListener`](https://jrfeng.gith
 
 ### Max IDLE time
 
-You can override the `PlayerService#onCreate` method, and use the [`setMaxIDLETimer(int minutes)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMaxIDLETime-int-) set the max IDLE time in `onCreate` method.
+You can override the `PlayerService#onCreate` method, and use the [`setMaxIDLETime(int minutes)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMaxIDLETime-int-) set the max IDLE time in `onCreate` method.
 
 When the player is not in `PlaybackState.PLAYING`, and both `preparing` and `stalled` are false, `PlayerService` is considered IDLE. When the `PlayerService` is IDLE more than the max IDLE time, the `PlayerService` will automatically shutdown. This can saves system resources and saves battery power.
 
