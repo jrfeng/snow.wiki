@@ -32,7 +32,7 @@ Android music player library.
 * **`app`**: a local music player demo (developing...)
 * **`debug`**: for debug
 
-If you want try this project, you can compile and run the `debug` module.
+If you want try this library, you can compile and run the `debug` module.
 
 **Document:**
 
