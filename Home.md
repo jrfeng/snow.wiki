@@ -32,7 +32,7 @@ Android music player library.
 * **`app`**: a local music player demo (developing...)
 * **`debug`**: for debug
 
-If you want try this library, you can compile and run the `debug` module.
+If you want try this library, you can compile and run the `app` or `debug` module.
 
 **Document:**
 
@@ -55,7 +55,7 @@ Android 音乐播放器框架。
 * 线控播放
 * 睡眠定时器
 * 记录播放历史
-* 播放器状态自动恢复。
+* 播放器状态持久化
 
 ## 项目简介
 
@@ -70,7 +70,7 @@ Android 音乐播放器框架。
 * **`app`**：本地音乐播放器 demo（开发中...）
 * **`debug`**：调试用
 
-如您想要试用本项目，可以编译并运行 `debug` 模块。
+如您想要试用本项目，可以编译并运行 `app` 或者 `debug` 模块。
 
 **文档：**
 
