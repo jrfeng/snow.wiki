@@ -17,7 +17,7 @@ Android music player library.
 * Headset clicks
 * Sleep timer
 * Playback history
-* Player status automatic recovery on restart
+* Player state persistence
 
 ## Introduction
 
