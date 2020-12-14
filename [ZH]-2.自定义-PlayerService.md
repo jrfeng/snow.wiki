@@ -21,7 +21,7 @@
 
 5. `isCached`：该方法用于判断具有特定 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 的 [`MusicItem`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicItem.html) 是否已缓存。如果你打算播放来自网络的音乐，并且打算支持 **“仅 Wifi 网络播放”** 功能，那么请务必覆盖该方法，因为 **“仅 Wifi 网络播放”** 功能需要使用该方法来判断歌曲是否已缓存。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问本地数据库。
 
-6. `onRetrieveMusicItemUri`：如果你的播放器需要支持不同的音质，则可以覆盖该方法来根据不同的 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。
+6. `onRetrieveMusicItemUri`：如果你的播放器需要支持不同的音质或者动态 URL，则可以覆盖该方法来根据不同的 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
 
 7. `onHeadsetHookClicked`：该方法会在耳机按钮被点击时调用，你可以覆盖该方法来自定义耳机按钮的点击行为（线控播放）。
 
