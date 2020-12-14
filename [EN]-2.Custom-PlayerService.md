@@ -21,7 +21,7 @@ You can customize [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/playe
 
 5. `isCached`: This method is used to determine whether the `MusicItem` with a specific `SoundQuality` has been cached. If you plan to play music from the Internet and you want to support the **"Only WiFi Network"**, then you must override this method, because the **"Only WiFi Network"** requires this method to determine whether the song is cached. This method will be executed in an asynchronous thread, so you can perform some I/O operations in this method, such as access database.
 
-6. `onRetrieveMusicItemUri`: If your player want to support different sound quality or dynamic URL, you can override this method to return the corresponding sound quality playback URL of the song according to different [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
+6. `onRetrieveMusicItemUri`: If your player want to support different sound quality or dynamic URL, you can override this method to return the corresponding sound quality URL of the song according to different [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
 
 7. `onHeadsetHookClicked`: This method will be called when the headset is clicked. You can override this method to customize the click behavior of the headset.
 
