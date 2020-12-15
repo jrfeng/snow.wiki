@@ -36,3 +36,7 @@ EqualizerActivity.start(context, playerServiceClazz);
 ```
 
 **Note! You must use the static method `EqualizerActivity.start(Context, Class<? extends PlayerService>)` to start `EqualizerActivity` instead of using `Intent#startActivity()` directly.**
+
+---
+
+**End**
