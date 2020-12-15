@@ -14,7 +14,7 @@ dependencies {
 * 低音增强
 * 环绕音
 
-要使用该音频特效，需要覆盖 `PlayerService` 的 [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 `AndroidAudioEffectManager` 对象。AndroidAudioEffectManager 类用于与  `EqualizerActivity` 配合使用，共同实现音频特效功能。
+要使用该音频特效，需要覆盖 `PlayerService` 的 [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 `AndroidAudioEffectManager` 对象。`AndroidAudioEffectManager` 类用于与  `EqualizerActivity` 配合使用，共同实现音频特效功能。
 
 **例：**
 
