@@ -1,3 +1,7 @@
+EqualizerActivity Preview:
+
+![EqualizerActivity Preview](https://github.com/jrfeng/snow/blob/master/picture/screenshot-equalizer.png)
+
 Add dependency:
 
 ```gradle
