@@ -63,10 +63,24 @@ dependencies {
 
 **注意！从 `Android 6.0(API Level 23)` 开始，需要在运行时动态申请存储器访问权限：`"android.permission.READ_EXTERNAL_STORAGE"`。**
 
-4. 配置播放器
+4. 创建 PlayerService
+
+创建一个类并让其继承 `snow.player.PlayerService` 类，并且使用 `@PersistenceId` 注解对其进行标注。你不需要重写这个类的任何方法。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+}
+```
+
+`@PersistenceId` 注解用于为当前 `PlayerService` 设置一个持久化 `ID`，该 `ID` 将用于 `PlayerService` 状态的持久化。如果你没有使用 `@PersistenceId` 注解设置持久化 `ID`，则持久化 `ID` 默认为你的 `PlayerService` 的完整类名（例如 `snow.demo.MyPlayerService`）。
+
+5. 注册 PlayerService
 
 ```xml
-<service android:name="snow.player.PlayerService">
+<service android:name="snow.demo.MyPlayerService">
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
     </intent-filter>
@@ -85,7 +99,7 @@ dependencies {
 
 ```java
 // 创建一个 PlayerClient 对象
-PlayerClient playerClient = PlayerClient.newInstance(context, PlayerService.class);
+PlayerClient playerClient = PlayerClient.newInstance(context, MyPlayerService.class);
 
 // 连接到 PlayerService
 playerClient.connect(new PlayerClient.OnConnectCallback() {
