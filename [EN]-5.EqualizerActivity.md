@@ -1,3 +1,7 @@
+EqualizerActivity Preview:
+
+![EqualizerActivity Preview](https://github.com/jrfeng/snow/blob/master/picture/screenshot-equalizer_en.png)
+
 Add dependency:
 
 ```gradle
@@ -7,8 +11,6 @@ dependencies {
 ```
 
 The `ui` module provides an `EqualizerActivity` to configure the audio effects of the player.
-
-[EqualizerActivity Preview](https://github.com/jrfeng/snow/blob/master/picture/screenshot-equalizer.png)
 
 The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
 
