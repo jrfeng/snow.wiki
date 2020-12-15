@@ -575,7 +575,7 @@ When the player state changes, an [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng
 </receiver>
 ```
 
-You can use the static method [AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) in the `onUpdate` method of `AppWidgetProvider` to get the latest player state.
+You can use the static method [`AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) in the `onUpdate` method of `AppWidgetProvider` to get the latest player state.
 
 ```java
 public static AppWidgetPlayerState getPlayerState(
