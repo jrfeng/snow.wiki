@@ -75,7 +75,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-`@PersistenceId` 注解用于为当前 `PlayerService` 设置一个持久化 `ID`，该 `ID` 将用于 `PlayerService` 状态的持久化。如果你没有使用 `@PersistenceId` 注解设置持久化 `ID`，则持久化 `ID` 默认为你的 `PlayerService` 的完整类名（例如 `snow.demo.MyPlayerService`）。
+`@PersistenceId` 注解用于为当前 `PlayerService` 设置一个持久化 `ID`，该 `ID` 将用于 `PlayerService` 状态的持久化。如果你没有使用 `@PersistenceId` 注解设置持久化 `ID`，则持久化 `ID` 默认为你的 `PlayerService` 的完整类名（例如 `snow.demo.MyPlayerService`）。建议为你的 `PlayerService` 设置一个持久化 `ID`，这样即使重命名 `PlayerService` 也不会导致状态丢失。
 
 5. 注册 PlayerService
 
