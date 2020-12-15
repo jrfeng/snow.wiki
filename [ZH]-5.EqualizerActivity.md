@@ -8,11 +8,11 @@ dependencies {
 
 `ui` 模块提供了一个 `EqualizerActivity`，用于配置播放器的音频特效。
 
-该 `Activity` 提供了以下 `3` 种音频特效：
+该 `Activity` 提供了以下 `3` 种 `Android` 原生音频特效：
 
-* 均衡器
-* 低音增强
-* 环绕音
+* [**`Equalizer`**](https://developer.android.google.cn/reference/android/media/audiofx/Equalizer)
+* [**`BassBoost`**](https://developer.android.google.cn/reference/android/media/audiofx/BassBoost)
+* [**`Virtualizer`**](https://developer.android.google.cn/reference/android/media/audiofx/Virtualizer)
 
 要使用该音频特效，需要覆盖 `PlayerService` 的 [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 `AndroidAudioEffectManager` 对象。`AndroidAudioEffectManager` 类用于与  `EqualizerActivity` 配合使用，共同实现音频特效功能。
 
