@@ -598,7 +598,7 @@ public static AppWidgetPlayerState getPlayerState(
 
 **返回值类型：**
 
-* `AppWidgetPlayerState`：该类型提供了一系列获取播放器状态的 `getter` 方法，通过该类型即可获取到最新的播放器状态。
+* [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html)：该类型提供了一系列获取播放器状态的 `getter` 方法，通过该类型即可获取到最新的播放器状态。
 
 ---
 
