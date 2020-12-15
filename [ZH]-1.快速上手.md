@@ -584,6 +584,22 @@ public void toggleIgnoreAudioFocus() {
 
 可以在 `AppWidgetProvider` 的 `onUpdate` 方法中使用静态方法 [`AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) 或者到最新的播放器状态。
 
+```java
+public static AppWidgetPlayerState getPlayerState(
+        Context context, 
+        Class<? extends PlayerService> playerService
+)
+```
+
+**参数说明：**
+
+* `context`：`Context` 对象，不能为 `null`
+* `playerService`：你的 `PlayerService` 的 Class 对象，不能为 null
+
+**返回值类型：**
+
+* `AppWidgetPlayerState`：该类型提供了一系列获取播放器状态的 `getter` 方法，通过该类型即可获取到最新的播放器状态。
+
 ---
 
 **End**
