@@ -10,9 +10,9 @@ The `ui` module provides an `EqualizerActivity` to configure the audio effects o
 
 The `EqualizerActivity` provides the following 3 audio effects:
 
-* Equalizer
-* BassBoost
-* Virtualizer
+* [**`Equalizer`**](https://developer.android.com/reference/android/media/audiofx/Equalizer)
+* [**`BassBoost`**](https://developer.android.com/reference/android/media/audiofx/BassBoost)
+* [**`Virtualizer`**](https://developer.android.com/reference/android/media/audiofx/Virtualizer)
 
 To use audio effects, you need to override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) method of `PlayerService` and return an `AndroidAudioEffectManager` instance. 
 
