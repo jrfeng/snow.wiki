@@ -1,3 +1,7 @@
+EqualizerActivity 预览图:
+
+![EqualizerActivity Preview](https://github.com/jrfeng/snow/blob/master/picture/screenshot-equalizer_zh.png)
+
 添加对 `ui` 模块的依赖：
 
 ```gradle
