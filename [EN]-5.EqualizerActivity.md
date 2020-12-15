@@ -8,7 +8,7 @@ dependencies {
 
 The `ui` module provides an `EqualizerActivity` to configure the audio effects of the player.
 
-The `EqualizerActivity` provides the following 3 audio effects:
+The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
 
 * [**`Equalizer`**](https://developer.android.com/reference/android/media/audiofx/Equalizer)
 * [**`BassBoost`**](https://developer.android.com/reference/android/media/audiofx/BassBoost)
