@@ -584,7 +584,7 @@ public static AppWidgetPlayerState getPlayerState(
 )
 ```
 
-**Params:**
+**Param:**
 
 * `context`: Context object, can't be null.
 * `playerService`: The Class object of your PlayerService, can't be null.
