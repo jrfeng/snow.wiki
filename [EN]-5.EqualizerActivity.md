@@ -1,0 +1,38 @@
+Add dependency:
+
+```gradle
+dependencies {
+    implementation 'com.github.jrfeng.snow:ui:1.0'
+}
+```
+
+The `ui` module provides an `EqualizerActivity` to configure the audio effects of the player.
+
+The `EqualizerActivity` provides the following 3 audio effects:
+
+* Equalizer
+* BassBoost
+* Virtualizer
+
+To use audio effects, you need to override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) method of `PlayerService` and return an `AndroidAudioEffectManager` instance. 
+
+**Example:**
+
+```java
+public class MyPlayerService extends PlayerService {
+    ...
+    @Nullable
+    @Override
+    protected AudioEffectManager onCreateAudioEffectManager() {
+        return new AndroidAudioEffectManager();
+    }
+}
+```
+
+**Start `EqualizerActivity`:**
+
+```java
+EqualizerActivity.start(context, playerServiceClazz);
+```
+
+**Note! You must use the static method `EqualizerActivity.start(Context, Class<? extends PlayerService>)` to start `EqualizerActivity` instead of using `Intent#startActivity()` directly.**
