@@ -25,7 +25,7 @@ Android music player library.
 
 * **`player`**: music player core module
 * **`exo`**：include a [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) implementation based on [`ExoPlayer`](https://github.com/google/ExoPlayer): `ExoMusicPlayer`
-* **`ui`**：music player UI widgets (developing...)
+* **`ui`**：some music player UI widgets
 
 **Other Modules:**
 
@@ -40,6 +40,7 @@ If you want try this library, you can compile and run the `app` or `debug` modul
 * [**Custom PlayerService**](./[EN]-2.Custom-PlayerService)
 * [**Custom Notification**](./[EN]-3.Custom-Notification)
 * [**Use ExoPlayer**](./[EN]-4.Use-ExoPlayer)
+* [**EqualizerActivity**](./[EN]-5.EqualizerActivity)
 
 ---
 
@@ -63,7 +64,7 @@ Android 音乐播放器框架。
 
 * **`player`**：播放器核心功能
 * **`exo`**：提供了一个基于 [`ExoPlayer`](https://github.com/google/ExoPlayer) 的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现：`ExoMusicPlayer`
-* **`ui`**：音乐播放器 UI 控件（开发中...）
+* **`ui`**：音乐播放器 UI 控件
 
 **其他模块：**
 
@@ -78,6 +79,7 @@ Android 音乐播放器框架。
 * [**自定义 PlayerService**](./[ZH]-2.自定义-PlayerService)
 * [**自定义 Notification**](./[ZH]-3.自定义-Notification)
 * [**使用 ExoPlayer**](./[ZH]-4.使用-ExoPlayer)
+* [**EqualizerActivity**](./[ZH]-5.EqualizerActivity)
 
 ---
 
