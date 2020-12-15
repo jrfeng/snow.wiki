@@ -63,10 +63,22 @@ dependencies {
 
 **Note: Android 6.0 (API level 23) need request `android.permission.READ_EXTERNAL_STORAGE` permission at runtime.**
 
-4. Config PlayerService.
+4. Create 'PlayerService`
+
+Create a class and let it extends the `snow.player.PlayerService`, and annotate it with `@PersistenceId` annotation. You don't need to override any methods of this class.
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+}
+```
+
+The `@PersistenceId` annotation is used to set a persistent ID for the current `PlayerService`, which will be used for the persistence of the `PlayerService` state. If you do not use the `@PersistenceId` annotation to set the persistent ID, the persistent ID defaults to the full class name of your `PlayerService` (e.g. `snow.demo.MyPlayerService`). It is recommended to set a persistent ID for your `PlayerService` so that even if the `PlayerService` is renamed, the state will not be lost.
+
+5. Register `PlayerService` on `AndroidManifest.xml`.
 
 ```xml
-<service android:name="snow.player.PlayerService">
+<service android:name="snow.demo.MyPlayerService">
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
     </intent-filter>
