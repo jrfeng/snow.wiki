@@ -21,6 +21,7 @@
     * [禁用 seek 操作](#禁用-seek-操作)
     * [忽略音频焦点](#忽略音频焦点)
     * [MediaSession 框架](#MediaSession-框架)
+    * [AppWidget](#AppWidget)
 
 ## 项目配置
 
@@ -562,6 +563,24 @@ public void toggleIgnoreAudioFocus() {
 * 可以调用 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) 方法设置 `MediaSessionCompat` 的 `Flags`。
 
 更多内容，请查看 [API 文档](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
+
+### AppWidget
+
+该项目提供了对 `AppWidget` 的支持，开发者可以在 `AppWidgetProvider` 中使用 [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) 类来获取播放器状态。
+
+当播放器状态改变时，会发送一个 [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) 广播（`"snow.player.appwidget.action.PLAYER_STATE_CHANGED"`），该广播的 `Category` 是你的 `PlayerService` 的完整类名（如 `snow.demo.MyPlayerService`）。可以为你的 `AppWidgetProvider` 添加一个监听该广播的 `<intent-filter>`，并在接收到该广播时更新你的 `AppWidget`。
+
+**例：**
+
+```xml
+<receiver android:name=".MyAppWidgetProvider">
+    ...
+    <intent-filter>
+        <action android:name="snow.player.appwidget.action.PLAYER_STATE_CHANGED" />
+        <category android:name="snow.demo.MyPlayerService"/>
+    </intent-filter>
+</receiver>
+```
 
 ---
 
