@@ -39,7 +39,7 @@ public class MyPlayerService extends PlayerService {
 EqualizerActivity.start(context, playerServiceClazz);
 ```
 
-**注意！必须使用静态方法 `EqualizerActivity.start(Context, Class<? extends PlayerService>)` 启动 `EqualizerActivity`，而不是直接使用 `Intent#startActivity()`。**
+**注意！必须使用静态方法 `EqualizerActivity.start(Context, Class<? extends PlayerService>)` 启动 `EqualizerActivity`，而不是直接使用 `Context#startActivity()`。**
 
 ---
 
