@@ -4,7 +4,7 @@ Add dependency:
 
 ```java
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:0.1.20'
+    implementation 'com.github.jrfeng.snow:exo:1.0'
 }
 ```
 
