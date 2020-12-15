@@ -21,6 +21,7 @@
     * [Forbid seek action](#Forbid-seek-action)
     * [Ignore audio focus](#Ignore-audio-focus)
     * [MediaSession](#MediaSession)
+    * [AppWidget](#AppWidget)
 
 ## Add dependency
 
@@ -73,7 +74,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-The `@PersistenceId` annotation is used to set a persistent ID for the current `PlayerService`, which will be used for the persistence of the `PlayerService` state. If you do not use the `@PersistenceId` annotation to set the persistent ID, the persistent ID defaults to the full class name of your `PlayerService` (e.g. `snow.demo.MyPlayerService`). It is recommended to set a persistent ID for your `PlayerService` so that even if the `PlayerService` is renamed, the state will not be lost.
+The `@PersistenceId` annotation is used to set a persistent ID for the current `PlayerService`, which will be used for the persistence of the `PlayerService` state. If you do not use the `@PersistenceId` annotation to set the persistent ID, the persistent ID defaults to the full class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). It is recommended to set a persistent ID for your `PlayerService` so that even if the `PlayerService` is renamed, the state will not be lost.
 
 5. Register `PlayerService` on `AndroidManifest.xml`.
 
@@ -555,6 +556,42 @@ This library is base on `MediaSession` framework, and provides compatibility wit
 * You can use [`PlayerService#setMediaSessionFlags(int flags)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#setMediaSessionFlags-int-) to set the Flags of `MediaSessionCompat`.
 
 More details, please check the [PlayerService Doc](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html)
+
+### AppWidget
+
+The library provides support for AppWidget. You can use the [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) in `AppWidgetProvider` to get the player state.
+
+When the player state changes, an [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) ("snow.player.appwidget.action.PLAYER_STATE_CHANGED") broadcast will be sent. The Category of the broadcast is the complete class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). You can add an `<intent-filter>` for your `AppWidgetProvider`, and update your `AppWidget` when the broadcast is received.
+
+**Example:**
+
+```xml
+<receiver android:name=".MyAppWidgetProvider">
+    ...
+    <intent-filter>
+        <action android:name="snow.player.appwidget.action.PLAYER_STATE_CHANGED" />
+        <category android:name="snow.demo.MyPlayerService"/>
+    </intent-filter>
+</receiver>
+```
+
+You can use the static method [AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) in the `onUpdate` method of `AppWidgetProvider` to get the latest player state.
+
+```java
+public static AppWidgetPlayerState getPlayerState(
+        Context context, 
+        Class<? extends PlayerService> playerService
+)
+```
+
+**Params:**
+
+* `context`: Context object, can't be null.
+* `playerService`: The Class object of your PlayerService, can't be null.
+
+**Reture type:**
+
+* [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html): This type have some getter methods to get the status of the player.
 
 ---
 
