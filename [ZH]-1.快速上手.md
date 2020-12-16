@@ -332,6 +332,7 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 9. `addOnSeekCompleteListener(Player.OnSeekCompleteListener listener)`：监听播放器播放进度调整完成事件
 10. `addOnConnectStateChangeListener(PlayerClient.OnConnectStateChangeListener listener)`：监听 `PlayerClient` 的连接成功断开连接事件
 11. `addOnStalledChangeListener(Player.OnStalledChangeListener listener)`：监听播放器的 `stalled` 状态。当播放的缓冲区没有足够的数据支持继续播放时，`stalled` 状态为 `true`，否则为 `false`
+12. `addOnRepeatListener(Player.OnRepeatListener listener)`：当将播放模式设置为循环播放（`PlayMode.LOOP`）时，会在歌曲播放完，准备再次循环播放时调用该方法
 
 当你不再需要某个监听器时，可以调用对应的 `removeXxx` 方法将其移除。
 
