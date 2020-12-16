@@ -155,21 +155,12 @@ You can call the following methods to configure Icon loading function:
 
 * [`setIconSize(int size)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconSize-int-): Set the size of the Icon (default: `96dp). This will scale the Icon proportionally to save memory.
 * [`setIconSize(int width, int height)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconSize-int-int-): Set the width and height of the Icon.
-* [`setIconCornerRadius(int radius)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconCornerRadius-int-): Set the corner radius of Icon (default: `0`)
-* [`setIconCornerRadius(int topLeft, int topRight, int bottomRight, int bottomLeft)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconCornerRadius-int-int-int-int-): Set the fillet radius of the 4 corners of Icon respectively.
 
 You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) method, and configure Icon loading in this method.
 
 ### Custom Icon Load
 
-You can override the [`reloadIcon()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#reloadIcon--) method to implement your own Icon loading logic.
-
-**The key point of override `reloadIcon()`:**
-
-* After the Icon is loaded successfully, you need to call the [`setIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIcon-android.graphics.Bitmap-) to replace the old Icon loaded last time;
-* After calling the `setIcon(Bitmap)` method, a `Notification` update will be triggered, and the newly loaded Icon can be applied in this update;
-* You can use the [`getIcon()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getIcon--) to get the icon loaded last time;
-* If you have some resources that need to be released, you can override the [`onRelease()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onRelease--) method, which will be called when the Service is destroyed.
+You can override the [`onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) method and return a [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) instance to implement your own Icon loading logic.
 
 ## Apply NotificationView
 
