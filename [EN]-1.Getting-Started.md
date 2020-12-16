@@ -548,6 +548,8 @@ public void toggleIgnoreAudioFocus() {
 }
 ```
 
+If ignore audio focus, the music playback won't be paused by other audio apps.
+
 ### MediaSession
 
 This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
