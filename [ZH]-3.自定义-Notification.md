@@ -162,14 +162,7 @@ public static class MediaNotificationView extends NotificationView {
 
 ### 自定义 Icon 加载
 
-可以覆盖 [`reloadIcon()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#reloadIcon--) 方法来实现自定义的 Icon 加载功能。
-
-**覆盖 `reloadIcon()` 方法的要点：**
-
-* 在 Icon 加载成功后，需要调用 [`setIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIcon-android.graphics.Bitmap-) 方法以替换掉上次加载的旧 Icon；
-* 调用 `setIcon(Bitmap)` 方法后，会触发一次 `Notification` 更新，可以在这次更新中应用新加载的 Icon；
-* 可以调用 [`getIcon()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#getIcon--) 方法获取上次使用 [`setIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIcon-android.graphics.Bitmap-) 方法设置的 Icon；
-* 如果你有一些资源需要释放，可以覆盖 [`onRelease()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onRelease--) 方法，该方法会在 Service 销毁时调用。
+可以覆盖 `NotificationView` 的 [`onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) 方法并返回一个自定义的 [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) 来自定义 Icon 加载。
 
 ## 应用自定义通知栏控制器
 
