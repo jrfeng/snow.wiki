@@ -553,6 +553,8 @@ public void toggleIgnoreAudioFocus() {
 }
 ```
 
+如果忽略了音频焦点，则在其他音频应用开始播放音频时不会自动暂停播放。
+
 ### MediaSession 框架
 
 本项目是基于 `MediaSession` 框架构建的，并提供了对 `MediaSession` 框架的兼容。
