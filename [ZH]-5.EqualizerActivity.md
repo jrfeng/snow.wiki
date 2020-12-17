@@ -22,7 +22,7 @@ dependencies {
     android:theme="@style/EqualizerTheme" />
 ```
 
-`EqualizerActivity` 提供了以下 `3` 种 `Android` 原生音频特效：
+`EqualizerActivity` 提供了以下 `3` 种 `Android` 音频特效：
 
 * [**`Equalizer`**](https://developer.android.google.cn/reference/android/media/audiofx/Equalizer)
 * [**`BassBoost`**](https://developer.android.google.cn/reference/android/media/audiofx/BassBoost)
