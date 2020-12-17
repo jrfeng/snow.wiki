@@ -64,7 +64,7 @@ Android 音乐播放器框架。
 
 **主要模块：**
 
-* **`player`**：播放器核心功能
+* **`player`**：播放器核心模块
 * **`exo`**：提供了一个基于 [`ExoPlayer`](https://github.com/google/ExoPlayer) 的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现：`ExoMusicPlayer`
 * **`ui`**：音乐播放器 UI 控件
 
