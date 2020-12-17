@@ -50,7 +50,7 @@ public class MyPlayerService extends PlayerService {
 **Example:**
 
 ```java
-EqualizerActivity.start(context, playerServiceClazz);
+EqualizerActivity.start(context, MyPlayerService.class);
 ```
 
 ---
