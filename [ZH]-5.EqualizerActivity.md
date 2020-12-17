@@ -43,7 +43,7 @@ public class MyPlayerService extends PlayerService {
 }
 ```
 
-### 启动 `EqualizerActivity`
+## 启动 `EqualizerActivity`
 
 **需要使用静态方法 `EqualizerActivity.start(Context, Class<? extends PlayerService>)` 启动 `EqualizerActivity`，而不是使用 `Context#startActivity()`。**
 
