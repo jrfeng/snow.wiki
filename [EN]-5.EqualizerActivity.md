@@ -12,6 +12,16 @@ dependencies {
 
 The `ui` module provides an `EqualizerActivity` to configure the audio effects of the player.
 
+**Register `EqualizerActivity` on your `AndroidManifest.xml` file:**
+
+```xml
+<activity
+        android:name="snow.player.ui.equalizer.EqualizerActivity"
+        android:launchMode="singleTask"
+        android:screenOrientation="portrait"
+        android:theme="@style/EqualizerTheme" />
+```
+
 The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
 
 * [**`Equalizer`**](https://developer.android.com/reference/android/media/audiofx/Equalizer)
