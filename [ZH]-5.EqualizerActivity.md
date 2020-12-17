@@ -10,9 +10,11 @@ dependencies {
 }
 ```
 
-`ui` 模块提供了一个 `EqualizerActivity`，用于配置播放器的音频特效。
+`ui` 模块提供了一个 `EqualizerActivity` 与一个 `AndroidAudioEffectManager` 类型，两者配合实现音频特效功能。其中，`EqualizerActivity` 用于为用户提供一个编辑音频特效的 UI 界面，`AndroidAudioEffectManager` 则用于保证在退出 `EqualizerActivity` 后音频特效依然有效。
 
-**在你的 `AndroidManifest.xml` 文件中注册 `EqualizerActivity`：**
+## 开始使用
+
+**首先，需要在你的 `AndroidManifest.xml` 文件中注册 `EqualizerActivity`：**
 
 ```xml
 <activity
@@ -28,9 +30,7 @@ dependencies {
 * [**`BassBoost`**](https://developer.android.google.cn/reference/android/media/audiofx/BassBoost)
 * [**`Virtualizer`**](https://developer.android.google.cn/reference/android/media/audiofx/Virtualizer)
 
-然后，还需要覆盖 `PlayerService` 的 [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 `AndroidAudioEffectManager` 对象。`AndroidAudioEffectManager` 类用于与  `EqualizerActivity` 配合使用，共同实现音频特效功能。
-
-**例：**
+**然后，需要覆盖 `PlayerService` 的 [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 `AndroidAudioEffectManager` 对象。**
 
 ```java
 public class MyPlayerService extends PlayerService {
@@ -43,13 +43,15 @@ public class MyPlayerService extends PlayerService {
 }
 ```
 
-**启动 `EqualizerActivity`：**
+### 启动 `EqualizerActivity`
+
+**需要使用静态方法 `EqualizerActivity.start(Context, Class<? extends PlayerService>)` 启动 `EqualizerActivity`，而不是使用 `Context#startActivity()`。**
+
+**例：**
 
 ```java
 EqualizerActivity.start(context, playerServiceClazz);
 ```
-
-**注意！必须使用静态方法 `EqualizerActivity.start(Context, Class<? extends PlayerService>)` 启动 `EqualizerActivity`，而不是直接使用 `Context#startActivity()`。**
 
 ---
 
