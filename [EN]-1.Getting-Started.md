@@ -311,6 +311,8 @@ You can use the following methods of `PlayerClient` to config the player:
 
 **Note: The functions of "Only WiFi Network", "Sound Quality" and "Audio Effects" need cooperate with `PlayerService` to realize. More details, please check the [Custom PlayerService](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).**
 
+About audio effects, see: [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-5.EqualizerActivity)
+
 ## Observe player state
 
 You can use the following methods of `PlayerClient` to observe the status of player:
