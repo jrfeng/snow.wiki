@@ -16,10 +16,10 @@ The `ui` module provides an `EqualizerActivity` to configure the audio effects o
 
 ```xml
 <activity
-        android:name="snow.player.ui.equalizer.EqualizerActivity"
-        android:launchMode="singleTask"
-        android:screenOrientation="portrait"
-        android:theme="@style/EqualizerTheme" />
+    android:name="snow.player.ui.equalizer.EqualizerActivity"
+    android:launchMode="singleTask"
+    android:screenOrientation="portrait"
+    android:theme="@style/EqualizerTheme" />
 ```
 
 The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
