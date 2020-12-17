@@ -73,8 +73,6 @@ Android 音乐播放器框架。
 * **`app`**：本地音乐播放器 demo --- [**下载**](https://github.com/jrfeng/snow/releases/tag/1.0)
 * **`debug`**：调试用
 
-如您想要试用本项目，可以编译并运行 `app` 或者 `debug` 模块。
-
 **文档：**
 
 * [**快速上手**](./[ZH]-1.快速上手)
