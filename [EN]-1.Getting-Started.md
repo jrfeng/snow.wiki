@@ -562,7 +562,7 @@ More details, please check the [PlayerService Doc](https://jrfeng.github.io/snow
 
 ### AppWidget
 
-The library provides support for AppWidget. You can use the [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) in `AppWidgetProvider` to get the player state.
+This library provides support for AppWidget. You can use the [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) in `AppWidgetProvider` to get the player state.
 
 When the player state changes, an [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) ("snow.player.appwidget.action.PLAYER_STATE_CHANGED") broadcast will be sent. The Category of the broadcast is the complete class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). You can add an `<intent-filter>` for your `AppWidgetProvider`, and update your `AppWidget` when the broadcast is received.
 
