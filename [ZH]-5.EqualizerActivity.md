@@ -12,7 +12,17 @@ dependencies {
 
 `ui` 模块提供了一个 `EqualizerActivity`，用于配置播放器的音频特效。
 
-该 `Activity` 提供了以下 `3` 种 `Android` 原生音频特效：
+**在你的 `AndroidManifest.xml` 文件中注册 `EqualizerActivity`：**
+
+```xml
+<activity
+    android:name="snow.player.ui.equalizer.EqualizerActivity"
+    android:launchMode="singleTask"
+    android:screenOrientation="portrait"
+    android:theme="@style/EqualizerTheme" />
+```
+
+`EqualizerActivity` 提供了以下 `3` 种 `Android` 原生音频特效：
 
 * [**`Equalizer`**](https://developer.android.google.cn/reference/android/media/audiofx/Equalizer)
 * [**`BassBoost`**](https://developer.android.google.cn/reference/android/media/audiofx/BassBoost)
