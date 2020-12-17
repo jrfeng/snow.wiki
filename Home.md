@@ -34,7 +34,7 @@ Android music player library.
 * **`app`**: a local music player demo
 * **`debug`**: for debug
 
-If you want try this library, you can compile and run the `app` or `debug` module.
+[**Download sample App**](https://github.com/jrfeng/snow/releases/tag/1.0)
 
 **Document:**
 
