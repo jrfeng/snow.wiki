@@ -10,7 +10,7 @@ dependencies {
 }
 ```
 
-The ui module provides an `EqualizerActivity` and an `AndroidAudioEffectManager` type, which cooperate to implement audio effects.  `EqualizerActivity` is used to provide users with a UI interface for editing audio effects, and `AndroidAudioEffectManager` is used to ensure that audio effects are still valid after exiting `EqualizerActivity` and switching songs.
+The ui module provides an **`EqualizerActivity`** and an **`AndroidAudioEffectManager`** type, which cooperate to implement audio effects.  `EqualizerActivity` is used to provide users with a UI interface for editing audio effects, and `AndroidAudioEffectManager` is used to ensure that audio effects are still valid after exiting `EqualizerActivity` and switching songs.
 
 The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
 
