@@ -10,9 +10,17 @@ dependencies {
 }
 ```
 
-The `ui` module provides an `EqualizerActivity` to configure the audio effects of the player.
+The ui module provides an `EqualizerActivity` and an `AndroidAudioEffectManager` type, which cooperate to implement audio effects.  `EqualizerActivity` is used to provide users with a UI interface for editing audio effects, and `AndroidAudioEffectManager` is used to ensure that audio effects are still valid after exiting `EqualizerActivity` and switching songs.
 
-**Register `EqualizerActivity` on your `AndroidManifest.xml` file:**
+The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
+
+* [**`Equalizer`**](https://developer.android.com/reference/android/media/audiofx/Equalizer)
+* [**`BassBoost`**](https://developer.android.com/reference/android/media/audiofx/BassBoost)
+* [**`Virtualizer`**](https://developer.android.com/reference/android/media/audiofx/Virtualizer)
+
+## Getting Start
+
+**Step 1. Register `EqualizerActivity` on your `AndroidManifest.xml` file:**
 
 ```xml
 <activity
@@ -22,15 +30,7 @@ The `ui` module provides an `EqualizerActivity` to configure the audio effects o
     android:theme="@style/EqualizerTheme" />
 ```
 
-The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
-
-* [**`Equalizer`**](https://developer.android.com/reference/android/media/audiofx/Equalizer)
-* [**`BassBoost`**](https://developer.android.com/reference/android/media/audiofx/BassBoost)
-* [**`Virtualizer`**](https://developer.android.com/reference/android/media/audiofx/Virtualizer)
-
-To use audio effects, you need to override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) method of `PlayerService` and return an `AndroidAudioEffectManager` instance. 
-
-**Example:**
+**Step 2. Override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) method of `PlayerService` and return an `AndroidAudioEffectManager` instance.**
 
 ```java
 public class MyPlayerService extends PlayerService {
@@ -43,13 +43,15 @@ public class MyPlayerService extends PlayerService {
 }
 ```
 
-**Start `EqualizerActivity`:**
+## Start `EqualizerActivity`
+
+**You need use the static method `EqualizerActivity.start(Context, Class<? extends PlayerService>)` to start `EqualizerActivity` instead of using `Context#startActivity()`.**
+
+**Example:**
 
 ```java
 EqualizerActivity.start(context, playerServiceClazz);
 ```
-
-**Note! You must use the static method `EqualizerActivity.start(Context, Class<? extends PlayerService>)` to start `EqualizerActivity` instead of using `Context#startActivity()`.**
 
 ---
 
