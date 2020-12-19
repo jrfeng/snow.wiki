@@ -2,7 +2,7 @@ EqualizerActivity Preview:
 
 ![EqualizerActivity Preview](https://github.com/jrfeng/snow/blob/master/picture/screenshot-equalizer_en.png)
 
-Add dependency:
+Add dependency: [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
 ```gradle
 dependencies {
