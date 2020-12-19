@@ -36,11 +36,11 @@ allprojects {
 }
 ```
 
-2. 将以下代码添加到模块的依赖中 --- [最新版本](https://github.com/jrfeng/snow/releases)：
+2. 将以下代码添加到模块的依赖中 [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:player:1.0'
+    implementation 'com.github.jrfeng.snow:player:1.0.1'
 }
 ```
 
