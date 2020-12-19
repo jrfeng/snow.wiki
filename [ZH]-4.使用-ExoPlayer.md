@@ -2,11 +2,11 @@
 
 **需要开发者对 [`ExoPlayer`](https://github.com/google/ExoPlayer) 有一定的了解。**
 
-添加对 `exo` 模块的依赖：
+添加对 `exo` 模块的依赖：[![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:1.0'
+    implementation 'com.github.jrfeng.snow:exo:1.0.1'
 }
 ```
 
