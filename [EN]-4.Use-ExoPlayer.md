@@ -1,10 +1,10 @@
 The `exo` module provides an implementation of [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/media/MusicPlayer.html) based on [`ExoPlayer`](https://github.com/google/ExoPlayer): **`ExoMusicPlayer`**.
 
-Add dependency:
+Add dependency: [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
 ```java
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:1.0'
+    implementation 'com.github.jrfeng.snow:exo:1.0.1'
 }
 ```
 
