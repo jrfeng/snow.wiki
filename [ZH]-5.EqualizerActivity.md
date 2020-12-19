@@ -6,7 +6,7 @@ EqualizerActivity 预览图:
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:ui:1.0'
+    implementation 'com.github.jrfeng.snow:ui:1.0.1'
 }
 ```
 
