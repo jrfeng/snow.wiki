@@ -12,7 +12,6 @@
 可以覆盖 [`PlayerService.MediaNotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html) 的以下方法对其进行自定义：
 
 * [`getSmallIconId()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html#getSmallIconId--)：返回自定义的 `smallIcon` 的资源 `ID`
-* [`getDefaultIcon()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html#getDefaultIcon--)：返回通知的默认图标（将作为通知默认的 `LargeIcon`）。
 * [`onBuildMediaStyle(NotificationCompat.MediaStyle)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html#onBuildMediaStyle-androidx.media.app.NotificationCompat.MediaStyle-)
 ：对 [`NotificationCompat.MediaStyle`](https://developer.android.google.cn/reference/androidx/media/app/NotificationCompat.MediaStyle?hl=en) 进行配置。
 * [`onBuildNotification(NotificationCompat.Builder)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaNotificationView.html#onBuildNotification-androidx.core.app.NotificationCompat.Builder-)：对 [`NotificationCompat.Builder`](https://developer.android.google.cn/reference/androidx/core/app/NotificationCompat.Builder?hl=en) 进行配置。
@@ -155,6 +154,7 @@ public static class MediaNotificationView extends NotificationView {
 
 * [`setIconSize(int size)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconSize-int-)：设置 Icon 的大小（默认为 `96dp`）。这会对 Icon 进行等比缩放，以节约内存。
 * [`setIconSize(int width, int height)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconSize-int-int-)：分别设置 Icon 的宽和高。
+* [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-)：设置通知的默认图标，该图标会在图片加载失败时展示。
 
 可以覆盖 [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) 方法，并在该方法中完成以上设置。
 
