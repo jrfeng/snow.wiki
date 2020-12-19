@@ -36,11 +36,11 @@ allprojects {
 }
 ```
 
-2. Add a dependency in the `build.gradle` file of your app module --- [latest version](https://github.com/jrfeng/snow/releases).
+2. Add a dependency in the `build.gradle` file of your app module [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:player:0.1.20'
+    implementation 'com.github.jrfeng.snow:player:1.0.1'
 }
 ```
 
