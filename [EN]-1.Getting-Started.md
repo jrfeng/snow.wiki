@@ -455,7 +455,7 @@ mPlayerClient.connect();
 
 ### Sleep timer
 
-You can set a sleep timer (in milliseconds) and set the actions to be performed when the time is up (pause, stop, or shutdown `PlayerService`).
+You can set a sleep timer (in milliseconds) and set the action to be performed when the time is up (pause, stop, or shutdown `PlayerService`).
 
 You can use the following methods of `PlayerClient` to start/cancel the sleep timer:
 
