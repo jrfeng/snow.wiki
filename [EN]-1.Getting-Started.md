@@ -469,9 +469,9 @@ You can use the following methods of `PlayerClient` to start/cancel the sleep ti
 You can use the following methods of `PlayerClient` to get the status of sleep timer:
 
 * `isSleepTimerStarted()`
-* `getSleepTimerTime()`
-* `getSleepTimerStartedTime()`: base on `System.currentTimeMillis()`
-* `getSleepTimerElapsedTime()`
+* `getSleepTimerTime()` (milliseconds)
+* `getSleepTimerStartedTime()` (milliseconds, It's the `System.currentTimeMillis()`)
+* `getSleepTimerElapsedTime()` (milliseconds)
 
 You can use the following methods of `PlayerClient` to observe the status of sleep timer:
 
