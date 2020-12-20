@@ -470,7 +470,7 @@ You can use the following methods of `PlayerClient` to get the status of sleep t
 
 * `isSleepTimerStarted()`
 * `getSleepTimerTime()` (milliseconds)
-* `getSleepTimerStartedTime()` (milliseconds, It's the `System.currentTimeMillis()`)
+* `getSleepTimerStartedTime()` (milliseconds, It's the `SystemClock.elapsedRealtime()`)
 * `getSleepTimerElapsedTime()` (milliseconds)
 
 You can use the following methods of `PlayerClient` to observe the status of sleep timer:
