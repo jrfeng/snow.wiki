@@ -193,7 +193,7 @@ public static PlayerClient newInstance(
 **例：**
 
 ```java
-PlayerClient playerClient = PlayerClient.newInstance(this, PlayerService.class);
+PlayerClient playerClient = PlayerClient.newInstance(this, MyPlayerService.class);
 
 playerClient.connect(new PlayerClient.OnConnectCallback() {
     @Override
@@ -410,7 +410,7 @@ protected void onCreate(Bundle savedInstanceState) {
     }
 
     // 创建 PlayerClient 对象
-    mPlayerClient = PlayerClient.newInstance(this, PlayerService.class);
+    mPlayerClient = PlayerClient.newInstance(this, MyPlayerService.class);
 
     // 初始化 PlayerViewModel 对象
     playerViewModel.init(this, mPlayerClient);
