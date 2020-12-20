@@ -471,7 +471,7 @@ mPlayerClient.connect();
 
 * `isSleepTimerStarted()`：查询睡眠定时器是否已启动，如果已经启动，则返回 `true`，否则返回 `false`
 * `getSleepTimerTime()`：获取睡眠定时器的定时时间（单位：毫秒）。该方法的返回值只在睡眠定时器已启动时才有意义。
-* `getSleepTimerStartedTime()`：获取睡眠定时器的启动时间（单位：毫秒, 基于 `System.currentTimeMillis()`）。该方法的返回值只在睡眠定时器已启动时才有意义。
+* `getSleepTimerStartedTime()`：获取睡眠定时器的启动时间（单位：毫秒, 基于 `SystemClock.elapsedRealtime()`）。该方法的返回值只在睡眠定时器已启动时才有意义。
 * `getSleepTimerElapsedTime()`：获取睡眠定时器已经走过的时间（单位：毫秒）。该方法的返回值只在睡眠定时器已启动时才有意义。
 
 此外，还可以调用 `PlayerClient` 的以下方法注册一个监听器来监听睡眠定时器的状态：
