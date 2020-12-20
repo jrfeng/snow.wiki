@@ -437,7 +437,7 @@ mPlayerClient.connect();
 
 ## Shutdown PlayerService
 
-If you need to shutdown `PlayerService`, you can call the `shutdown()` method of `PlayerClient`. After calling this method, `PlayerService` will be shutdown and all clients will be disconnected automatically. If you want to run the `PlayerService` again, you need to call the `connect()` method again to connect, because the `PlayerService` has been shutdown, calling the `connect()` method can restart it.
+If you need to shutdown `PlayerService`, you can call the `shutdown()` method of `PlayerClient`. After calling this method, `PlayerService` will be shutdown and all clients will be disconnected automatically. If you want to run the `PlayerService` again, you need to invoke the `connect()` method again to connect, because the `PlayerService` has been shutdown, invoke the `connect()` method can restart it.
 
 **Example:**
 
