@@ -189,7 +189,7 @@ The second `connect` method have a `PlayerClient.OnConnectCallback` param, this 
 **Example:**
 
 ```java
-PlayerClient playerClient = PlayerClient.newInstance(this, MyPlayerService.class);
+PlayerClient playerClient = PlayerClient.newInstance(context, MyPlayerService.class);
 
 playerClient.connect(new PlayerClient.OnConnectCallback() {
     @Override
