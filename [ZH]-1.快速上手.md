@@ -410,7 +410,7 @@ protected void onCreate(Bundle savedInstanceState) {
     }
 
     // 创建 PlayerClient 对象
-    mPlayerClient = PlayerClient.newInstance(context, MyPlayerService.class);
+    mPlayerClient = PlayerClient.newInstance(this, MyPlayerService.class);
 
     // 初始化 PlayerViewModel 对象
     playerViewModel.init(this, mPlayerClient);
