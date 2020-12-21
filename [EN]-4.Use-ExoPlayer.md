@@ -24,6 +24,10 @@ android {
 **The constructor of `ExoMusicPlayer`:**
 
 ```java
+public ExoMusicPlayer(@NonNull Context context, @NonNull Uri uri)
+
+public ExoMusicPlayer(@NonNull Context context, @NonNull MediaItem mediaItem)
+
 public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory mediaSourceFactory, @NonNull Uri uri)
 ```
 
