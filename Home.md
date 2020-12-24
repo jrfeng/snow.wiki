@@ -35,7 +35,7 @@ Android music player library.
 
 **Other Modules:**
 
-* **`app`**: a local music player demo --- [**Download**](https://github.com/jrfeng/snow/releases/tag/1.0)
+* **`app`**: a local music player demo --- [**Download**](https://github.com/jrfeng/snow/releases/tag/1.0.4)
 * **`debug`**: for debug
 
 **Document:**
@@ -74,7 +74,7 @@ Android 音乐播放器框架。
 
 **其他模块：**
 
-* **`app`**：本地音乐播放器 demo --- [**下载**](https://github.com/jrfeng/snow/releases/tag/1.0)
+* **`app`**：本地音乐播放器 demo --- [**下载**](https://github.com/jrfeng/snow/releases/tag/1.0.4)
 * **`debug`**：调试用
 
 **文档：**
