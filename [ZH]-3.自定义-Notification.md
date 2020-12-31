@@ -35,6 +35,7 @@ public class MyMediaNotificationView extends PlayerService.MediaNotificationView
 
     @Override
     protected void onBuildMediaStyle(NotificationCompat.MediaStyle mediaStyle) {
+        // 下面这行代码是可选的
         super.onBuildMediaStyle(mediaStyle);
 
         // 配置 NotificationCompat.MediaStyle
@@ -42,6 +43,7 @@ public class MyMediaNotificationView extends PlayerService.MediaNotificationView
 
     @Override
     protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
+        // 下面这行代码是可选的
         super.onBuildNotification(builder);
 
         // 配置 NotificationCompat.Builder
