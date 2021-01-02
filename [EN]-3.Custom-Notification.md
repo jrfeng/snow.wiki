@@ -183,7 +183,7 @@ public class MyIconLoader extends PlayerService.NotificationView.IconLoader {
 
     @Override
     public void cancel() {
-        // cancel load icon and release resources
+        // cancel and release resources
     }
 }
 
