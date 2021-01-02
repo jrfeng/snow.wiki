@@ -164,6 +164,43 @@ public static class MediaNotificationView extends NotificationView {
 
 可以覆盖 `NotificationView` 的 [`onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) 方法并返回一个自定义的 [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) 来自定义 Icon 加载。
 
+```java
+// 自定义 IconLoader
+public class MyIconLoader extends PlayerService.NotificationView.IconLoader {
+    
+    public MyIconLoader(@NonNull Bitmap defaultIcon) {
+        super(defaultIcon);
+    }
+
+    @Override
+    public void loadIcon(@NonNull MusicItem musicItem, @NonNull Callback callback) {
+        // load icon
+        
+        if (success) {
+            callback.onIconLoaded(loadedIcon);
+        } else {
+            callback.onIconLoaded(getDefaultIcon());
+        }
+    }
+
+    @Override
+    public void cancel() {
+        // cancel and release resources
+    }
+}
+
+// 使用自定义 IconLoader
+public class MyNotificationView extends PlayerService.MediaNotificationView {
+    ...
+
+    @NonNull
+    @Override
+    protected IconLoader onCreateIconLoader(@NonNull Context context) {
+        return new MyIconLoader(defaultIcon);
+    }
+}
+```
+
 ## 应用自定义通知栏控制器
 
 需要通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖其 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法来应用自定义的通知栏控制器。详情请参考：[自定义播放器组件](https://github.com/jrfeng/snow/wiki/2.%E8%87%AA%E5%AE%9A%E4%B9%89%E6%92%AD%E6%94%BE%E5%99%A8%E7%BB%84%E4%BB%B6)
