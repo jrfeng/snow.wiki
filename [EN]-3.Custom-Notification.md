@@ -158,7 +158,7 @@ You can use the following methods to configure icon loading function:
 
 You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) method, and configure Icon loading in this method.
 
-### Custom Icon Loading
+### Custom IconLoader
 
 You can override the [`NotificationView#onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) and return a [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) instance to implement your own Icon loading logic.
 
