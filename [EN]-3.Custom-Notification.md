@@ -158,9 +158,46 @@ You can use the following methods to configure icon loading function:
 
 You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) method, and configure Icon loading in this method.
 
-### Custom Icon Load
+### Custom Icon Loading
 
-You can override the [`onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) method and return a [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) instance to implement your own Icon loading logic.
+You can override the [`NotificationView#onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) and return a [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) instance to implement your own Icon loading logic.
+
+```java
+// Custom IconLoader
+public class MyIconLoader extends PlayerService.NotificationView.IconLoader {
+    
+    public MyIconLoader(@NonNull Bitmap defaultIcon) {
+        super(defaultIcon);
+    }
+
+    @Override
+    public void loadIcon(@NonNull MusicItem musicItem, @NonNull Callback callback) {
+        // load icon
+        
+        if (success) {
+            callback.onIconLoaded(loadedIcon);
+        } else {
+            callback.onIconLoaded(getDefaultIcon());
+        }
+    }
+
+    @Override
+    public void cancel() {
+        // cancel load icon and release resources
+    }
+}
+
+// Use custom IconLoader
+public class MyNotificationView extends PlayerService.MediaNotificationView {
+    ...
+
+    @NonNull
+    @Override
+    protected IconLoader onCreateIconLoader(@NonNull Context context) {
+        return new MyIconLoader(defaultIcon);
+    }
+}
+```
 
 ## Apply NotificationView
 
