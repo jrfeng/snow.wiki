@@ -508,7 +508,7 @@ public class MyPlayerService extends PlayerService {
 }
 ```
 
-The default max IDLE time is `-1`. When the max IDLE time set is less than or equal to `0`, the function will be turned off, that is, it is not enabled by default.
+The default max IDLE time is `-1`. When the max IDLE time set is less than or equal to `0`, this function will be turned off, that is, it is not enabled by default.
 
 ### Forbid seek action
 
