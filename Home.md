@@ -11,7 +11,7 @@
 
 ## English
 
-Android music player library. 
+Android music player framework. 
 
 **Support:**
 
