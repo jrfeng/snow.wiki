@@ -421,7 +421,7 @@ More details, please check the [PlayerViewModel Doc](https://jrfeng.github.io/sn
 
 ## Disconnect
 
-When the `PlayerClient` instance is no longer needed, its [`disconnect()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#disconnect--) method must be called to disconnect from the `PlayerService`. The `PlayerService` keep running in the background and does not terminate because all clients are disconnected. The disconnected `PlayerClient` instance can be reused. You can call its `connect()` method again to re-establish the connection with the `PlayerService`.
+When the `PlayerClient` instance is no longer needed, its [`disconnect()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#disconnect--) method must be called to disconnect from the `PlayerService`. The `PlayerService` keep running in the background and does not terminate even if all clients are disconnected. The disconnected `PlayerClient` instance can be reused. You can call its `connect()` method again to re-establish the connection with the `PlayerService`.
 
 **Example:**
 
