@@ -30,7 +30,7 @@ The `EqualizerActivity` provides the following 3 kinds of Android audio effects:
     android:theme="@style/EqualizerTheme" />
 ```
 
-**Step 2. Override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) method of `PlayerService` and return an `AndroidAudioEffectManager` instance.**
+**Step 2. Override the [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) of `PlayerService` and return an `AndroidAudioEffectManager` instance.**
 
 ```java
 public class MyPlayerService extends PlayerService {
