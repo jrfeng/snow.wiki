@@ -41,10 +41,11 @@ Android music player framework.
 **Document:**
 
 * [**Getting Started**](./[EN]-1.Getting-Started)
-* [**Custom PlayerService**](./[EN]-2.Custom-PlayerService)
-* [**Custom Notification**](./[EN]-3.Custom-Notification)
-* [**Use ExoPlayer**](./[EN]-4.Use-ExoPlayer)
-* [**EqualizerActivity**](./[EN]-5.EqualizerActivity)
+* [**PlayerService**](./[EN]-2.PlayerService)
+* [**Custom PlayerService**](./[EN]-3.Custom-PlayerService)
+* [**Custom Notification**](./[EN]-4.Custom-Notification)
+* [**Use ExoPlayer**](./[EN]-5.Use-ExoPlayer)
+* [**EqualizerActivity**](./[EN]-6.EqualizerActivity)
 
 ---
 
@@ -80,10 +81,11 @@ Android 音乐播放器框架。
 **文档：**
 
 * [**快速上手**](./[ZH]-1.快速上手)
-* [**自定义 PlayerService**](./[ZH]-2.自定义-PlayerService)
-* [**自定义 Notification**](./[ZH]-3.自定义-Notification)
-* [**使用 ExoPlayer**](./[ZH]-4.使用-ExoPlayer)
-* [**EqualizerActivity**](./[ZH]-5.EqualizerActivity)
+* [**PlayerService**](./[ZH]-2.PlayerService)
+* [**自定义 PlayerService**](./[ZH]-3.自定义-PlayerService)
+* [**自定义 Notification**](./[ZH]-4.自定义-Notification)
+* [**使用 ExoPlayer**](./[ZH]-5.使用-ExoPlayer)
+* [**EqualizerActivity**](./[ZH]-6.EqualizerActivity)
 
 ---
 
