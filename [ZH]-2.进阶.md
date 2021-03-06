@@ -99,7 +99,7 @@ playerClient.getPlaylist(new PlaylistManager.Callback() {
 * `insertMusicItem(int position, MusicItem musicItem)`：将一首歌曲插入到播放列表的指定位置。如果播放列表中已包含指定歌曲，则会将它移动到 `position` 位置。
 * `appendMusicItem(MusicItem musicItem)`：将一首歌曲追加到播放列表的末尾。如果播放列表中已包含指定歌曲，则会将它移动到播放列表的末尾。
 * `moveMusicItem(int fromPosition, int toPosition)`：将播放列表中 `fromPosition` 位置处的歌曲移动到 `toPosition` 位置。
-* `removeMusicItem(MusicItem musicItem)`：从播放列表中移除了指定歌曲。如果播放列表中不包含该歌曲，则忽略本次调用。
+* `removeMusicItem(MusicItem musicItem)`：从播放列表中移除指定歌曲。如果播放列表中不包含该歌曲，则忽略本次调用。
 
 ### 监听播放列表的改变
 
