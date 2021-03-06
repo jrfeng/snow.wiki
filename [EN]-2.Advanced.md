@@ -122,7 +122,7 @@ playerClient.addOnPlaylistChangeListener(new Player.OnPlaylistChangeListener() {
 });
 ```
 
-Alternatively, you can use [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) to listen and get the latest playlists. The advantage of using [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) is that you don't have to worry about memory leaks, and developers can write less code than they do with listeners.
+If you want to get the latest playlist when playlist changed, you can use [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html). The advantage of using [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) is that you don't have to worry about memory leaks, and developers can write less code than they do with listeners.
 
 **Example:**
 
