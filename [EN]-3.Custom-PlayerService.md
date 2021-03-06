@@ -1,93 +1,185 @@
 You can customize [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) by extends `PlayerService` and overriding the following methods:
 
-* `onCreateMusicPlayer(Context, MusicItem, Uri)`: Custom [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html)
-* `onCreateNotificationView()`: Custom [`NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html)
-* `onCreateAudioEffectManager()`: Custom [`AudioEffectManager`](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html)
-* `onCreateHistoryRecorder()`: Custom [`HistoryRecorder`](https://jrfeng.github.io/snow-doc/snow/player/HistoryRecorder.html)
-* `isCached(MusicItem, SoundQuality)`: Query whether the `MusicItem` with a specified `SoundQuality` is cached
-* `onRetrieveMusicItemUri(MusicItem, SoundQuality)`: Get URL of `MusicItem` with a specified `SoundQuality`
-* `onHeadsetHookClicked(int clickCount)`: Custom Headset clicked
-* `onCreateMediaSessionCallback()`: Custom [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html) (`MediaSessionCompat.Callback`)
+The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) is designed to be extensible. You can implement the following functions by overriding its corresponding methods:
 
-**Methods Description:**
+1. Custom MusicPlayer
+2. Custom Notification Controller
+3. Custom Audio Effect
+4. Record playback history
+5. Sound quality/dynamic URL
+6. Only WiFi network
+7. Headset clicks
+8. Custom MediaSessionCompat.Callback
 
-1. `onCreateMusicPlayer`: If the default [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) cannot meet your needs, you can override this method and provide an alternative [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) (for example: `ExoMusicPlayer`, see: [Using ExoPlayer](https://github.com/jrfeng/snow/wiki/%5BEN%5D-4.Use-ExoPlayer)).
+[Other]()
 
-2. `onCreateNotificationView`: If you are not satisfied with the player's default `Notification`, you can override this method and provide another [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) (see: [Custom Notification](https://github.com/jrfeng/snow/wiki/%5BEN%5D-3.Custom-Notification)).
+**Note: `PlayerService` is not thread-safe, please do not call its methods in an asynchronous thread, otherwise the result will be unknown.**
 
-3. `onCreateAudioEffectManager`: If your player needs to support audio effects, you can override this method and return an [`AudioEffectManager`](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html), which is used to manage and synchronize the configuration of audio effects (see: [`PlayerClient#setAudioEffectConfig(Bundle)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setAudioEffectConfig-android.os.Bundle-)).
+## 1. Custom MusicPlayer
 
-4. `onCreateHistoryRecorder`: If you need to record the playback history of the player, you can override this method and return a [`HistoryRecorder`](https://jrfeng.github.io/snow-doc/snow/player/HistoryRecorder.html).
-
-5. `isCached`: This method is used to determine whether the `MusicItem` with a specific `SoundQuality` has been cached. If you plan to play music from the Internet and you want to support the **"Only WiFi Network"**, then you must override this method, because the **"Only WiFi Network"** requires this method to determine whether the song is cached. This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access database.
-
-6. `onRetrieveMusicItemUri`: If your player want to support different sound quality or dynamic URL, you can override this method to return the corresponding sound quality URL of the song according to different [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
-
-7. `onHeadsetHookClicked`: This method will be called when the headset is clicked. You can override this method to customize the click behavior of the headset.
-
-8. `onCreateMediaSessionCallback`: If you want to customize `MediaSessionCompat.Callback`, you can override this method. The return type of this method is [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of `MediaSessionCompat.Callback`. You must to use `super.xxx` invoke the method of `PlayerService.MediaSessionCallback`, otherwise some functions of `PlayerService` will not working.
+If the default [**`MediaMusicPlayer`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) cannot meet your needs, you can override [**`onCreateMusicPlayer(Context, MusicItem, Uri)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) and provide an alternative [**`MusicPlayer`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html)(e.g. **`ExoMusicPlayer`**, see: [**Using ExoPlayer**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-5.Use-ExoPlayer)).
 
 **Example:**
 
 ```java
-public class MyCustomPlayerService extends PlayerService {
-    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
-    private HlsMediaSource.Factory mHlsMediaSourceFactory;
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
 
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .followRedirects(true)
-                .followSslRedirects(true)
-                .retryOnConnectionFailure(true)
-                .connectTimeout(10, TimeUnit.SECONDS)
-                .writeTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(20, TimeUnit.SECONDS);
-
-        OkHttpUtil.enableTls12OnPreLollipop(builder, true);
-
-        OkHttpDataSourceFactory httpDataSourceFactory =
-                new OkHttpDataSourceFactory(builder.build(), Util.getUserAgent(this, this.getPackageName()));
-
-        DefaultDataSourceFactory dataSourceFactory = new DefaultDataSourceFactory(
-                this, httpDataSourceFactory);
-
-        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
-        mHlsMediaSourceFactory = new HlsMediaSource.Factory(dataSourceFactory);
-    }
-
-    // Use other MusicPlayer
     @NonNull
     @Override
     protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
-        String path = uri.getLastPathSegment();
-
-        if (path != null && path.endsWith(".m3u8")) {
-            return new ExoMusicPlayer(context, mHlsMediaSourceFactory, uri);
-        }
-
-        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+        return new ExoMusicPlayer(context, uri);
     }
 }
 ```
 
-**Then, you need to replace the `android:name` of the `<service>` with your own `PlayerService` in `AndroidManifest.xml`:**
+## 2. Custom Notification Controller
 
-```xml
-<service android:name=".MyCustomPlayerService">
-    ...
-</service>
-```
+If you are not satisfied with the player's default notification controller, you can override [**`onCreateNotificationView()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) and provide another [**`PlayerService.NotificationView`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html).
 
-**And when creating `PlayerClient`, you also need to use your own `PlayerService`:**
+**About how to implement a custom `NotificationView`, see: [Custom Notification](https://github.com/jrfeng/snow/wiki/%5BEN%5D-4.Custom-Notification)**
+
+**Example:**
 
 ```java
-PlayerClient playerClient = PlayerClient.newInstance(context, MyCustomPlayerService.class/*Your own PlayerService*/);
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected NotificationView onCreateNotificationView() {
+        return new MyCustomNotificationView();
+    }
+}
 ```
 
-## Custom Action
+## 3. Custom Audio Effect
+
+If your player needs to support audio effects, you can override [**`onCreateAudioEffectManager()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) and return an [**`AudioEffectManager`**](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html), which is used to manage and synchronize the configuration of audio effects (see: [`PlayerClient#setAudioEffectConfig(Bundle)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setAudioEffectConfig-android.os.Bundle-)).
+
+**This library has provided an implementation of `AudioEffectManager`, see: [EqualizerActivity](https://github.com/jrfeng/snow/wiki/%5BZH%5D-6.EqualizerActivity)**
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected AudioEffectManager onCreateAudioEffectManager() {
+        return new AndroidAudioEffectManager();
+    }
+}
+```
+
+## 4. Record playback history
+
+If you need to record the playback history of the player, you can override [**`onCreateHistoryRecorder()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateHistoryRecorder--) and return a [**`HistoryRecorder`**](https://jrfeng.github.io/snow-doc/snow/player/HistoryRecorder.html) instance.
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected HistoryRecorder onCreateHistoryRecorder() {
+        return new HistoryRecorder() {
+            void recordHistory(MusicItem musicItem) {
+                // ...Record playback history
+                // This method will called in the main thread. 
+                // If you need to access the network, database or local file,
+                // please execute it in the background thread.
+            };
+    }
+}
+```
+
+## 5. Sound quality/dynamic URL
+
+If your player want to support different sound quality or dynamic URL, you can override [**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) to return the corresponding sound quality URL of the song according to different [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @Override
+    protected Uri onRetrieveMusicItemUri(@NonNull MusicItem musicItem, @NonNull SoundQuality soundQuality) throws Exception {
+        // ...Access the server to get the URL
+    }
+}
+```
+
+## 6. Only WiFi network
+
+The [**`isCached()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-) method is used to determine whether the `MusicItem` with a specific `SoundQuality` has been cached, this method return `false` by default. **If you plan to play music from the Internet and you want to support the "Only WiFi Network", then you must override this method, because the "Only WiFi Network" requires this method to determine whether the song is cached.** This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access database.
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Override
+    protected boolean isCached(MusicItem musicItem, SoundQuality soundQuality) {
+        // ...Queries whether musictItem with specified soundQuality is cached
+    }
+}
+```
+
+## 7. Headset clicks
+
+The [**`onHeadsetHookClicked()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) method will be called when the headset is clicked, the **`clickCount`** parameter of this method is the number of consecutive clicks. **By default, one click is "`play/pause`"; two clicks is "`skip to next`"; three clicks is "`skip to previous`"**. If you are not satisfied with the default behavior, you can override this method to customize the click behavior of the headset.
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @Override
+    protected void onHeadsetHookClicked(int clickCount) {
+        // ...custom headset clicks
+    }
+}
+```
+
+## 8. Custom MediaSessionCompat.Callback
+
+If you want to customize **`MediaSessionCompat.Callback`**, you can override [**`onCreateMediaSessionCallback()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--). The return type of this method is [**`PlayerService.MediaSessionCallback`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html), which is a subtype of **`MediaSessionCompat.Callback`**. You must to use **`super.xxx`** invoke the method of **`PlayerService.MediaSessionCallback`**, otherwise some functions of **`PlayerService`** will not working.
+
+**Example:**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @NonNull
+    @Override
+    protected MediaSessionCallback onCreateMediaSessionCallback() {
+        // Return your custom MediaSessionCallback
+        return new MyMediaSessionCallback();
+    }
+
+    private static class MyMediaSessionCallback extends MediaSessionCallback {
+        // ...
+    }
+}
+```
+
+## Other
 
 ### Add custom action
 
