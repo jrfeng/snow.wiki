@@ -166,6 +166,10 @@ public MyPlayerService extends PlayerService {
         // 返回自定义的 MediaSessionCallback
         return new MyMediaSessionCallback();
     }
+
+    private static class MyMediaSessionCallback extends MediaSessionCallback {
+        // ...
+    }
 }
 ```
 
