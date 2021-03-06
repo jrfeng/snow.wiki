@@ -203,7 +203,7 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 
 ## 应用自定义通知栏控制器
 
-需要通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖其 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法来应用自定义的通知栏控制器。
+通过覆盖 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法来应用自定义的通知栏控制器。
 
 **例：**
 
@@ -227,7 +227,8 @@ public MyPlayerService extends PlayerService {
 **例：**
 
 ```java
-public class MyCustomPlayerService extends PlayerService{
+@PersistenId("MyPlayerService")
+public class MyPlayerService extends PlayerService{
     ...
     
     @Nullable
