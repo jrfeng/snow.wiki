@@ -90,9 +90,11 @@ public MyPlayerService extends PlayerService {
     @Nullable
     @Override
     protected HistoryRecorder onCreateHistoryRecorder() {
-        return musicItem -> Single.create(emitter -> mMusicStore.addHistory(MusicUtil.asMusic(musicItem)))
-                .subscribeOn(Schedulers.io())
-                .subscribe();
+        return new HistoryRecorder() {
+            void recordHistory(MusicItem musicItem) {
+                // ...记录播放历史
+                // 该方法会在主线程中调用，如果你需要访问数据库或者本地文件，请在后台线程中执行
+            };
     }
 }
 ```
