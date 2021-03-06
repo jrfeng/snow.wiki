@@ -1,97 +1,173 @@
-可以通过继承 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 并覆盖它的以下方法来自定义 `PlayerService` 的部分功能：
+**[`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 类被设计成可扩展的，你可以通过覆盖它的对应方法来实现以下功能：**
 
-* [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-)：自定义音乐播放器
-* [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--)：自定义通知栏控制器
-* [`onCreateAudioEffectManager()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--)：自定义音频特效引擎管理器
-* [`onCreateHistoryRecorder()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateHistoryRecorder--)：自定义历史记录器
-* [`isCached(MusicItem, SoundQuality)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-)：查询具有特定 `SoundQuality` 的 `MusicItem` 是否已缓存
-* [`onRetrieveMusicItemUri(MusicItem, SoundQuality)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-)：获取歌曲的播放链接
-* [`onHeadsetHookClicked(int clickCount)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-)：自定义耳机按钮的点击行为
-* [`onCreateMediaSessionCallback()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--)：自定义 `MediaSessionCompat.Callback`
+1. 自定义音乐播放器
+2. 自定义通知栏控制器
+3. 自定义音频特效引擎
+4. 记录播放历史
+5. 音质/动态 URL
+6. 仅 Wifi 网络播放
+7. 线控播放
+8. 自定义 `MediaSessionCompat.Callback`
 
-方法说明：
+**注意！`PlayerService` 不是线程安全的，请不要在异步线程中调用它的方法，否则结果是未知的。**
 
-1. `onCreateMusicPlayer`：如果默认的 [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) 不能满足你的需求，则可以覆盖该方法并提供一个其他的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现（例如：`ExoMusicPlayer`，参见：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/4.%E4%BD%BF%E7%94%A8-ExoPlayer)）。
+## 1. 自定义音乐播放器
 
-2. `onCreateNotificationView`：如果你对播放器默认的通知栏控制器不满意，则可以覆盖该方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现（参见：[自定义 Notification](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-Notification)）。
-
-3. `onCreateAudioEffectManager`：如果你的播放器需要支持音频特效，则可以覆盖该方法，并返回一个 [`AudioEffectManager`](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html) 实现，该实现用于管理和同步音频特效的配置（另请参加：[`PlayerClient#setAudioEffectConfig(Bundle)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setAudioEffectConfig-android.os.Bundle-)）。
-
-4. `onCreateHistoryRecorder`：如果你需要记录播放器的播放历史，则可以覆盖该方法并返回一个 [`HistoryRecorder`](https://jrfeng.github.io/snow-doc/snow/player/HistoryRecorder.html) 实现。
-
-5. `isCached`：该方法用于判断具有特定 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 的 [`MusicItem`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicItem.html) 是否已缓存。如果你打算播放来自网络的音乐，并且打算支持 **“仅 Wifi 网络播放”** 功能，那么请务必覆盖该方法，因为 **“仅 Wifi 网络播放”** 功能需要使用该方法来判断歌曲是否已缓存。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问本地数据库。
-
-6. `onRetrieveMusicItemUri`：如果你的播放器需要支持不同的音质或者动态 URL，则可以覆盖该方法来根据不同的 [`SoundQuality`](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
-
-7. `onHeadsetHookClicked`：该方法会在耳机按钮被点击时调用，你可以覆盖该方法来自定义耳机按钮的点击行为（线控播放）。
-
-8. `onCreateMediaSessionCallback`：如果你需要对 `MediaSessionCompat.Callback` 进行自定义，则可以覆盖该方法。该方法的返回值类型为 [`PlayerService.MediaSessionCallback`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，它是 `MediaSessionCompat.Callback` 的子类型。建议在覆盖 `PlayerService.MediaSessionCallback` 的方法时使用 `super.xxx` 回调超类对应的方法，否则本项目的部分功能将无法正常使用。
+如果默认的 [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) 不能满足你的需求，则可以覆盖 [**`onCreateMusicPlayer(Context, MusicItem, Uri)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) 方法并提供一个其他的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现（例如：`ExoMusicPlayer`，参见：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/[ZH]%205.%E4%BD%BF%E7%94%A8-ExoPlayer)）。
 
 **例：**
 
 ```java
-public class MyCustomPlayerService extends PlayerService {
-    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
-    private HlsMediaSource.Factory mHlsMediaSourceFactory;
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
 
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .followRedirects(true)
-                .followSslRedirects(true)
-                .retryOnConnectionFailure(true)
-                .connectTimeout(10, TimeUnit.SECONDS)
-                .writeTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(20, TimeUnit.SECONDS);
-
-        OkHttpUtil.enableTls12OnPreLollipop(builder, true);
-
-        OkHttpDataSourceFactory httpDataSourceFactory =
-                new OkHttpDataSourceFactory(builder.build(), Util.getUserAgent(this, this.getPackageName()));
-
-        DefaultDataSourceFactory dataSourceFactory = new DefaultDataSourceFactory(
-                this, httpDataSourceFactory);
-
-        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
-        mHlsMediaSourceFactory = new HlsMediaSource.Factory(dataSourceFactory);
-    }
-
-    // 自定义音乐播放器
     @NonNull
     @Override
     protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
-        String path = uri.getLastPathSegment();
-
-        if (path != null && path.endsWith(".m3u8")) {
-            return new ExoMusicPlayer(context, mHlsMediaSourceFactory, uri);
-        }
-
-        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+        return new ExoMusicPlayer(context, uri);
     }
 }
 ```
 
-**然后，需要在 `AndroidManifest.xml` 中将 `<service>` 标签的 `android:name` 属性替换为你自己的 `PlayerService`。**
+## 2. 自定义通知栏控制器
 
-**例：**
-
-```xml
-<service android:name=".MyCustomPlayerService">
-    ...
-</service>
-```
-
-**并且在创建 `PlayerClient` 时，同样需要使用你自己的 `PlayerService`。**
+如果你对播放器默认的通知栏控制器不满意，则可以覆盖 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现（参见：[自定义 Notification](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-Notification)）。
 
 **例：**
 
 ```java
-PlayerClient playerClient = PlayerClient.newInstance(context, MyCustomPlayerService.class/*使用你自己的 PlayerService*/);
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected NotificationView onCreateNotificationView() {
+        return new MyCustomNotificationView();
+    }
+}
 ```
 
-## 自定义动作
+
+
+## 3. 自定义音频特效引擎
+
+如果你的播放器需要支持自定义的音频特效（例如，均衡器），则可以覆盖 [**`onCreateAudioEffectManager()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateAudioEffectManager--) 方法，并返回一个 [**`AudioEffectManager`**](https://jrfeng.github.io/snow-doc/snow/player/effect/AudioEffectManager.html) 实现，该实现用于管理和同步音频特效的配置（另请参见：[**`PlayerClient#setAudioEffectConfig(Bundle)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html#setAudioEffectConfig-android.os.Bundle-)）。
+
+**本项目已经提供了一个音频特效引擎实现，具体请查看：[EqualizerActivity](https://github.com/jrfeng/snow/wiki/%5BZH%5D-6.EqualizerActivity)**
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected AudioEffectManager onCreateAudioEffectManager() {
+        return new AndroidAudioEffectManager();
+    }
+}
+```
+
+## 4. 记录播放历史
+
+如果你需要记录播放器的播放历史，则可以覆盖 [**`onCreateHistoryRecorder()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateHistoryRecorder--) 方法并返回一个 [**`HistoryRecorder`**](https://jrfeng.github.io/snow-doc/snow/player/HistoryRecorder.html) 实现。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected HistoryRecorder onCreateHistoryRecorder() {
+        return musicItem -> Single.create(emitter -> mMusicStore.addHistory(MusicUtil.asMusic(musicItem)))
+                .subscribeOn(Schedulers.io())
+                .subscribe();
+    }
+}
+```
+
+## 5. 音质/动态 URL
+
+默认情况下，[**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法仅仅只是调用 `Uri.parse(String)` 方法将 `musicItem.getUri()` 方法的返回值转换成一个 `Uri` 对象。如果你的播放器需要支持不同的音质或者动态 `URL`，则可以覆盖 [**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法来根据不同的 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @Override
+    protected Uri onRetrieveMusicItemUri(@NonNull MusicItem musicItem, @NonNull SoundQuality soundQuality) throws Exception {
+        // ...访问服务器获取 URL
+    }
+}
+```
+
+## 6. 仅 Wifi 网络播放
+
+[**`isCached(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法用于判断具有特定 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 的 [**`MusicItem`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicItem.html) 是否已缓存，该方法默认情况返回 `false`。如果你打算播放来自网络的音乐，并且打算支持 **“仅 Wifi 网络播放”** 功能，那么请务必覆盖该方法，因为 **“仅 Wifi 网络播放”** 功能需要使用该方法来判断歌曲是否已缓存。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问本地数据库。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Override
+    protected boolean isCached(MusicItem musicItem, SoundQuality soundQuality) {
+        // ...查询具有指定 soundQuality 的 musicItem 是否已缓存
+    }
+}
+```
+
+## 7. 线控播放
+
+[**`onHeadsetHookClicked(int clickCount)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) 方法会在耳机按钮被点击时调用，用来实现线控播放，该方法的 **`clickCount`** 参数是连续点击的次数。默认情况下，点击 `1` 次是 “播放/暂停”；点击 `2` 次是 “下一曲”；点击 `3` 下是 “上一曲” 。如果你对默认行为不满意，则可以覆盖该方法来自定义耳机按钮的点击行为。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @Override
+    protected void onHeadsetHookClicked(int clickCount) {
+        // ...自定义线控播放
+    }
+}
+```
+
+## 8. 自定义 MediaSessionCompat.Callback
+
+如果你需要对 **`MediaSessionCompat.Callback`** 进行自定义，则可以覆盖 [**`onCreateMediaSessionCallback()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMediaSessionCallback--) 方法。该方法的返回值类型为 [**`PlayerService.MediaSessionCallback`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.MediaSessionCallback.html)，它是 **`MediaSessionCompat.Callback`** 的子类型。建议在覆盖 **`PlayerService.MediaSessionCallback`** 的方法时使用 `super.xxx` 回调超类对应的方法，否则本项目的部分功能将无法正常使用。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+
+    @NonNull
+    @Override
+    protected MediaSessionCallback onCreateMediaSessionCallback() {
+        // 返回自定义的 MediaSessionCallback
+        return new MyMediaSessionCallback();
+    }
+}
+```
+
+## 其他
 
 ### 添加自定义动作
 
