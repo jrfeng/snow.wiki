@@ -41,7 +41,7 @@ Android music player framework.
 **Document:**
 
 * [**Getting Started**](./[EN]-1.Getting-Started)
-* [**PlayerService**](./[EN]-2.PlayerService)
+* [**Advanced**](./[EN]-2.Advanced)
 * [**Custom PlayerService**](./[EN]-3.Custom-PlayerService)
 * [**Custom Notification**](./[EN]-4.Custom-Notification)
 * [**Use ExoPlayer**](./[EN]-5.Use-ExoPlayer)
@@ -81,7 +81,7 @@ Android 音乐播放器框架。
 **文档：**
 
 * [**快速上手**](./[ZH]-1.快速上手)
-* [**PlayerService**](./[ZH]-2.PlayerService)
+* [**进阶**](./[ZH]-2.进阶)
 * [**自定义 PlayerService**](./[ZH]-3.自定义-PlayerService)
 * [**自定义 Notification**](./[ZH]-4.自定义-Notification)
 * [**使用 ExoPlayer**](./[ZH]-5.使用-ExoPlayer)
