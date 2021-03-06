@@ -11,7 +11,7 @@ The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerServic
 
 [Other](#other)
 
-**Note: `PlayerService` is not thread-safe, please do not call its methods in an asynchronous thread, otherwise the result will be unknown.**
+**Note: `PlayerService` is not thread-safe, please do not call its methods in an asynchronous thread, otherwise the result is unknown.**
 
 ## 1. Custom MusicPlayer
 
