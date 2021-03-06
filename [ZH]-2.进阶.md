@@ -124,7 +124,7 @@ playerClient.addOnPlaylistChangeListener(new Player.OnPlaylistChangeListener() {
 });
 ```
 
-或者，你也可以使用 [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) 来监听并获取最新的播放列表。使用 `PlaylistLiveData` 的好处是无需担心会发生内存泄露，而且与使用监听器相比，开发者可以编写更少的代码。
+如果你需要在监听到播放列表改变时，获取最新的播放列表，可以使用 [`PlaylistLiveData`](https://jrfeng.github.io/snow-doc/snow/player/lifecycle/PlaylistLiveData.html) 来监听并获取最新的播放列表。使用 `PlaylistLiveData` 的好处是无需担心会发生内存泄露，而且与使用监听器相比，开发者可以编写更少的代码。
 
 **例：**
 
