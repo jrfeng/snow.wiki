@@ -83,7 +83,7 @@ DefaultDataSourceFactory dataSourceFactory =
 
 本项目基于以上解决方案在 `exo` 模块中提供了一个工具类：`OkHttpUtil`
 
-只需将你的 `OkHttpClient.Builder` 对象传递给静态方法 `OkHttpUtil.enableTls12OnPreLollipop()` 即可。
+只需将你的 `OkHttpClient.Builder` 对象传递给静态方法 `OkHttpUtil.enableTls12OnPreLollipop(OkHttpClient.Builder builder)` 即可。
 
 **例：**
 
