@@ -1,6 +1,6 @@
 `exo` 模块提供了一个基于 [`ExoPlayer`](https://github.com/google/ExoPlayer) 的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/media/MusicPlayer.html) 实现：**`ExoMusicPlayer`**。
 
-**需要开发者对 [`ExoPlayer`](https://github.com/google/ExoPlayer) 有一定的了解。**
+**要使用 `ExoMusicPlayer`，需要开发者对 [`ExoPlayer`](https://github.com/google/ExoPlayer) 有一定的了解。**
 
 添加对 `exo` 模块的依赖：[![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
