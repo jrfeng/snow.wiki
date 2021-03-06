@@ -166,9 +166,9 @@ You can use the following methods of `PlayerClient` to config the player:
 * `setAudioEffectEnabled(boolean enabled)`: set whether to enable audio effects (e.g. equalizer, the default is `false`)
 * `setAudioEffectConfig(android.os.Bundle config)`: modify the configuration of audio effects
 
-**Note: The functions of "Only WiFi Network", "Sound Quality" and "Audio Effects" need cooperate with `PlayerService` to realize. More details, please check the [Custom PlayerService](https://github.com/jrfeng/snow/wiki/%5BEN%5D-2.Custom-PlayerService).**
+**Note: The functions of "Only WiFi Network", "Sound Quality" and "Audio Effects" need cooperate with `PlayerService` to realize. More details, please check the [Custom PlayerService](https://github.com/jrfeng/snow/wiki/%5BEN%5D-3.Custom-PlayerService).**
 
-About audio effects, see: [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-5.EqualizerActivity)
+About audio effects, see: [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-6.EqualizerActivity)
 
 ## Observe player state
 
