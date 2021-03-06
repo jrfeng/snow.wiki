@@ -133,7 +133,7 @@ public MyPlayerService extends PlayerService {
 
 ## 7. 线控播放
 
-[**`onHeadsetHookClicked(int clickCount)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) 方法会在耳机按钮被点击时调用，用来实现线控播放，该方法的 **`clickCount`** 参数是连续点击的次数。默认情况下，点击 `1` 次是 “播放/暂停”；点击 `2` 次是 “下一曲”；点击 `3` 下是 “上一曲” 。如果你对默认行为不满意，则可以覆盖该方法来自定义耳机按钮的点击行为。
+[**`onHeadsetHookClicked(int clickCount)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) 方法会在耳机按钮被点击时调用，用来实现线控播放，该方法的 **`clickCount`** 参数是连续点击的次数。**默认情况下，点击 `1` 次是 “播放/暂停”；点击 `2` 次是 “下一曲”；点击 `3` 下是 “上一曲”**。如果你对默认行为不满意，则可以覆盖该方法来自定义耳机按钮的点击行为。
 
 **例：**
 
