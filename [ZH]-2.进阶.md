@@ -166,9 +166,9 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 * `setOnlyWifiNetwork(boolean onlyWifiNetwork)`：设置是否只允许在 WiFi 网络下播放音乐（默认为 `false`）
 * `setSoundQuality(SoundQuality soundQuality)`：设置播放器的首选音质
 * `setAudioEffectEnabled(boolean enabled)`：设置是否启用音频特效（如：均衡器，默认为 `false`）
-* `setAudioEffectConfig(android.os.Bundle config)`：修改音频特效的配置
+* `setAudioEffectConfig(Bundle config)`：修改音频特效的配置
 
-**注意！“仅 WiFi 网络播放”、“播放器的首选音质” 与 “音频特效” 功能需要开发者配合 `PlayerService` 自行实现，具体请参考：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-2.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
+**注意！“仅 WiFi 网络播放”、“播放器的首选音质” 与 “音频特效” 功能需要开发者配合 `PlayerService` 自行实现，具体请参考：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
 
 关于音频特效，请查看 [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BZH%5D-5.EqualizerActivity)
 
@@ -240,7 +240,7 @@ playerClient.addOnPlaybackStateChangeListener(lifecycleOwner, listener);
 * `getAudioSessionId()`：获取正在播放的歌曲的 audio session id。如果没有播放任何歌曲，则返回 `0`。
 * `getBufferedProgress()`：获取当前的缓存进度。
 
-> **提示**：这些用于获取播放器状态的方法并不是 “实时” 的。例如，如果你在调用了 `skipToNext()` 方法后立即去调用 `getPlayingMusicItem()` 方法，那么有很大概率获取到的并不是当前正在播放的歌曲，这是因为像 `skipToNext()` 这类用来控制播放器的方法仅仅只是在发出一条命令后立即返回，并不会等到命令执行完毕后再返回，因此如果你在 `skipToNext()` 方法返回后立即调用上面这些方法获取播放器状态，由于此时命令可能还没有执行完毕（或者根本没有执行），因此获取到的状态可能并不是你所期望的。如果你需要准确的获取播放器的状态，则应该使用上一节介绍的监听器，这些监听器会在播放器的状态改变时立即被调用。
+> **提示**：这些用于获取播放器状态的方法并不是 “实时” 的。例如，如果你在调用了 `skipToNext()` 方法后立即去调用 `getPlayingMusicItem()` 方法，那么有很大概率获取到的并不是当前正在播放的歌曲，这是因为像 `skipToNext()` 这类用来控制播放器的方法仅仅只是在发出一条命令后立即返回，并不会等到命令执行完毕后再返回。因此，如果你在 `skipToNext()` 方法返回后立即调用上面这些方法获取播放器状态，由于此时命令可能还没有执行完毕（或者根本没有执行），因此获取到的状态可能并不是你所期望的。如果你需要准确的获取播放器的状态，则应该使用上一节介绍的监听器，这些监听器会在播放器的状态改变时立即被调用。
 
 更多方法，请查看 [**API 文档**](https://jrfeng.github.io/snow-doc/snow/player/PlayerClient.html)
 
