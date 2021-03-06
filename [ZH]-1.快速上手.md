@@ -87,7 +87,7 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 });
 ```
 
-3. 创建一个播放列表
+2. 创建一个播放列表
 
 ```java
 private Playlist createPlaylist() {
@@ -131,7 +131,7 @@ private Playlist createPlaylist() {
 }
 ```
 
-4. 设置播放列表并播放音乐
+3. 设置播放列表并播放音乐
 
 ```java
 // 创建播放列表
