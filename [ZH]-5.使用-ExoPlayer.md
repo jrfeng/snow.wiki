@@ -42,19 +42,14 @@ public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory medi
 **例：**
 
 ```java
-public class MyCustomPlayerService extends PlayerService {
-    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
     ...
-    @Override
-    public void onCreate() {
-        ...
-        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
-    }
 
     @NonNull
     @Override
     protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
-        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+        return new ExoMusicPlayer(context, uri);
     }
 }
 ```
