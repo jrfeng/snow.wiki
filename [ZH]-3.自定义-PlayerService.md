@@ -32,7 +32,9 @@ public MyPlayerService extends PlayerService {
 
 ## 2. 自定义通知栏控制器
 
-如果你对播放器默认的通知栏控制器不满意，则可以覆盖 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现（参见：[自定义 Notification](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-Notification)）。
+如果你对播放器默认的通知栏控制器不满意，则可以覆盖 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法并提供一个其他的 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现。
+
+**关于如何实现一个自定义的 `NotificationView`，参见：[自定义 Notification](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-Notification)**
 
 **例：**
 
