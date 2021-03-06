@@ -32,6 +32,8 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
+> **提示**：如果你对 **`MediaMusicPlayer`** 与 **`ExoMusicPlayer`** 都不满意，则你完全可以通过实现 [**`MusicPlayer`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 接口来创建一个完全自定义的音乐播放器实现。
+
 ## 2. 自定义通知栏控制器
 
 如果你对播放器默认的通知栏控制器不满意，则可以覆盖 [**`onCreateNotificationView()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法并提供一个其他的 [**`PlayerService.NotificationView`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现。
