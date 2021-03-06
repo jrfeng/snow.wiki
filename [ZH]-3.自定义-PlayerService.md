@@ -1,13 +1,13 @@
 **[`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 类被设计成可扩展的，你可以通过覆盖它的对应方法来实现以下功能：**
 
-1. 自定义音乐播放器
-2. 自定义通知栏控制器
-3. 自定义音频特效引擎
-4. 记录播放历史
-5. 音质/动态 URL
-6. 仅 Wifi 网络播放
-7. 线控播放
-8. 自定义 `MediaSessionCompat.Callback`
+1. [自定义音乐播放器](#1-自定义音乐播放器)
+2. [自定义通知栏控制器](#2-自定义通知栏控制器)
+3. [自定义音频特效引擎](#3-自定义音频特效引擎)
+4. [记录播放历史](#4-记录播放历史)
+5. [音质/动态 URL](#5-音质/动态%20URL)
+6. [仅 Wifi 网络播放](#6-仅%20Wifi%20网络播放)
+7. [线控播放](#7-线控播放)
+8. [自定义 `MediaSessionCompat.Callback`](#8-自定义%20MediaSessionCompat.Callback)
 
 **注意！`PlayerService` 不是线程安全的，请不要在异步线程中调用它的方法，否则结果是未知的。**
 
