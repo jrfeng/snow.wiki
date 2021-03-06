@@ -69,7 +69,7 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 
 * `setPlaylist(Playlist playlist)`：设置一个新的播放列表。
 * `setPlaylist(Playlist playlist, boolean play)`：设置一个新的播放列表，并决定是否立即播放列表中的第 0 首音乐。
-* `setPlaylist(Playlist playlist, int position, boolean play)`：设置一个新的播放列表，同时使用 `position` 参数指定要播放的歌曲的位置，并决定是否立即播放第 `position` 首音乐（`position` 是歌曲在播放列表中的索引值，从 `0` 开始计算）。
+* `setPlaylist(Playlist playlist, int position, boolean play)`：设置一个新的播放列表，同时使用 `position` 参数指定要播放的歌曲的位置，并决定是否立即播放第 `position` 首音乐（`position` 是歌曲在播放列表中的索引，从 `0` 开始计算）。
 
 **注意！不要设置过大的播放列表（建议在 1000 以内），过大的播放列表会导致 `Binder` 崩溃！**
 
