@@ -1,5 +1,3 @@
-You can customize [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) by extends `PlayerService` and overriding the following methods:
-
 The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) is designed to be extensible. You can implement the following functions by overriding its corresponding methods:
 
 1. [Custom MusicPlayer](#1-Custom-MusicPlayer)
