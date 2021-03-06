@@ -38,19 +38,14 @@ public ExoMusicPlayer(@NonNull Context context, @NonNull MediaSourceFactory medi
 The custom `MusicPlayer` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateMusicPlayer(Context, MusicItem, Uri)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) method.
 
 ```java
-public class MyCustomPlayerService extends PlayerService {
-    private ProgressiveMediaSource.Factory mProgressiveMediaSourceFactory;
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
     ...
-    @Override
-    public void onCreate() {
-        ...
-        mProgressiveMediaSourceFactory = new ProgressiveMediaSource.Factory(dataSourceFactory);
-    }
 
     @NonNull
     @Override
     protected MusicPlayer onCreateMusicPlayer(@NonNull Context context, @NonNull MusicItem musicItem, @NonNull Uri uri) {
-        return new ExoMusicPlayer(context, mProgressiveMediaSourceFactory, uri);
+        return new ExoMusicPlayer(context, uri);
     }
 }
 ```
@@ -82,7 +77,7 @@ DefaultDataSourceFactory dataSourceFactory =
 
 This is because below API level 20 do not enable `TLS v1.2` by default. Solution: [`https://github.com/square/okhttp/issues/2372#issuecomment-244807676`](https://github.com/square/okhttp/issues/2372#issuecomment-244807676)
 
-Based on this solution, the `exo` module provides an **`OkHttpUtil`**. Just use your `OkHttpClient.Builder` instance invoke the static method `OkHttpUtil.enableTls12OnPreLollipop()`.
+Based on this solution, the `exo` module provides an **`OkHttpUtil`**. Just use your `OkHttpClient.Builder` instance invoke the static method `OkHttpUtil.enableTls12OnPreLollipop(OkHttpClient.Builder builder)`.
 
 **Example:**
 
