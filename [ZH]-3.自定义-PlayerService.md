@@ -13,7 +13,7 @@
 
 ## 1. 自定义音乐播放器
 
-如果默认的 [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) 不能满足你的需求，则可以覆盖 [**`onCreateMusicPlayer(Context, MusicItem, Uri)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) 方法并提供一个其他的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现（例如：`ExoMusicPlayer`，参见：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/[ZH]%205.%E4%BD%BF%E7%94%A8-ExoPlayer)）。
+如果默认的 [`MediaMusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MediaMusicPlayer.html) 不能满足你的需求，则可以覆盖 [**`onCreateMusicPlayer(Context, MusicItem, Uri)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateMusicPlayer-android.content.Context-snow.player.audio.MusicItem-android.net.Uri-) 方法并提供一个其他的 [`MusicPlayer`](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicPlayer.html) 实现（例如：`ExoMusicPlayer`，参见：[**使用 ExoPlayer**](https://github.com/jrfeng/snow/wiki/[ZH]%205.%E4%BD%BF%E7%94%A8-ExoPlayer)）。
 
 **例：**
 
