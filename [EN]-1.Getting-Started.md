@@ -85,7 +85,7 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 });
 ```
 
-3. Create a Playlist.
+2. Create a Playlist.
 
 ```java
 private Playlist createPlaylist() {
@@ -129,7 +129,7 @@ private Playlist createPlaylist() {
 }
 ```
 
-4. Set playlist and start playing music.
+3. Set playlist and start playing music.
 
 ```java
 // create a Playlist instance.
