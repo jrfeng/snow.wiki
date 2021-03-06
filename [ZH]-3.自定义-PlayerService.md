@@ -4,10 +4,10 @@
 2. [自定义通知栏控制器](#2-自定义通知栏控制器)
 3. [自定义音频特效引擎](#3-自定义音频特效引擎)
 4. [记录播放历史](#4-记录播放历史)
-5. [音质/动态 URL](#5-音质/动态-URL)
-6. [仅 Wifi 网络播放](#6-仅-Wifi-网络播放)
+5. [音质/动态 URL](##5-音质动态-url)
+6. [仅 Wifi 网络播放](#6-仅-wifi-网络播放)
 7. [线控播放](#7-线控播放)
-8. [自定义 `MediaSessionCompat.Callback`](#8-自定义-MediaSessionCompat.Callback)
+8. [自定义 `MediaSessionCompat.Callback`](#8-自定义-MediaSessionCompatCallback)
 
 **注意！`PlayerService` 不是线程安全的，请不要在异步线程中调用它的方法，否则结果是未知的。**
 
