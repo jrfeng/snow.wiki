@@ -2,16 +2,16 @@ You can customize [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/playe
 
 The [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) is designed to be extensible. You can implement the following functions by overriding its corresponding methods:
 
-1. Custom MusicPlayer
-2. Custom Notification Controller
-3. Custom Audio Effect
-4. Record playback history
-5. Sound quality/dynamic URL
-6. Only WiFi network
-7. Headset clicks
-8. Custom MediaSessionCompat.Callback
+1. [Custom MusicPlayer](#1-Custom-MusicPlayer)
+2. [Custom Notification Controller](#2-Custom-Notification-Controller)
+3. [Custom Audio Effect](#3-Custom-Audio-Effect)
+4. [Record playback history](#4-Record-playback-history)
+5. [Sound quality/dynamic URL](#5-sound-qualitydynamic-url)
+6. [Only WiFi network](#6-only-wifi-network)
+7. [Headset clicks](#7-headset-clicks)
+8. [Custom MediaSessionCompat.Callback](#8-custom-mediasessioncompatcallback)
 
-[Other]()
+[Other](#other)
 
 **Note: `PlayerService` is not thread-safe, please do not call its methods in an asynchronous thread, otherwise the result will be unknown.**
 
@@ -249,4 +249,4 @@ controls.sendCustomAction(ACTION_HELLO, null);
 
 ---
 
-# End
+**End**
