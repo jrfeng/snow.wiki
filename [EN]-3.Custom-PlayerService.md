@@ -151,7 +151,7 @@ This asynchronous task may be cancelled, If you need to listen for its cancel ev
 
 ## 7. Headset clicks
 
-The [**`onHeadsetHookClicked(int clickCount)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) method will be called when the headset is clicked, the **`clickCount`** parameter of this method is the number of consecutive clicks. **By default, one click is "`play/pause`"; two clicks is "`skip to next`"; three clicks is "`skip to previous`"**. If you are not satisfied with the default behavior, you can override this method to customize the click behavior of the headset.
+The [**`onHeadsetHookClicked(int clickCount)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onHeadsetHookClicked-int-) will be called when the headset is clicked, the **`clickCount`** parameter of this method is the number of consecutive clicks. **By default, one click is "`play/pause`"; two clicks is "`skip to next`"; three clicks is "`skip to previous`"**. If you are not satisfied with the default behavior, you can override this method to customize the click behavior of the headset.
 
 **Example:**
 
