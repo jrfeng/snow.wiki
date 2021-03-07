@@ -103,7 +103,7 @@ public MyPlayerService extends PlayerService {
 
 ## 5. 音质/动态 URL
 
-默认情况下，[**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<android.net.Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法仅仅只是调用 `Uri.parse(String)` 方法将 `musicItem.getUri()` 方法的返回值转换成一个 `Uri` 对象。如果你的播放器需要支持不同的音质或者动态 `URL`，则可以覆盖 [**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<android.net.Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法来根据不同的 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
+默认情况下，[**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法仅仅只是调用 `Uri.parse(String)` 方法将 `musicItem.getUri()` 方法的返回值转换成一个 `Uri` 对象。如果你的播放器需要支持不同的音质或者动态 `URL`，则可以覆盖 [**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法来根据不同的 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
 
 **例：**
 
@@ -128,7 +128,7 @@ public MyPlayerService extends PlayerService {
 
 ## 6. 仅 Wifi 网络播放
 
-[**`isCached(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法用于判断具有特定 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 的 [**`MusicItem`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicItem.html) 是否已缓存，该方法默认情况返回 `false`。如果你打算播放来自网络的音乐，并且打算支持 **“仅 Wifi 网络播放”** 功能，那么请务必覆盖该方法，因为 **“仅 Wifi 网络播放”** 功能需要使用该方法来判断歌曲是否已缓存。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问本地数据库。
+[**`isCached(MusicItem, SoundQuality, AsyncResult<Boolean>)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法用于判断具有特定 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 的 [**`MusicItem`**](https://jrfeng.github.io/snow-doc/snow/player/audio/MusicItem.html) 是否已缓存，该方法的默认结果为 `false`。如果你打算播放来自网络的音乐，并且打算支持 **“仅 Wifi 网络播放”** 功能，那么请务必覆盖该方法，因为 **“仅 Wifi 网络播放”** 功能需要使用该方法来判断歌曲是否已缓存。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问本地数据库。
 
 **例：**
 
