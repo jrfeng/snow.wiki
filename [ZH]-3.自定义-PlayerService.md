@@ -103,7 +103,7 @@ public MyPlayerService extends PlayerService {
 
 ## 5. 音质/动态 URL
 
-默认情况下，[**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法仅仅只是调用 `Uri.parse(String)` 方法将 `musicItem.getUri()` 方法的返回值转换成一个 `Uri` 对象。如果你的播放器需要支持不同的音质或者动态 `URL`，则可以覆盖 [**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) 方法来根据不同的 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
+默认情况下，[**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<android.net.Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法仅仅只是调用 `Uri.parse(String)` 方法将 `musicItem.getUri()` 方法的返回值转换成一个 `Uri` 对象。如果你的播放器需要支持不同的音质或者动态 `URL`，则可以覆盖 [**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<android.net.Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) 方法来根据不同的 [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html) 枚举值返回歌曲对应音质的播放链接。该方法会在异步线程中执行，因此可以在该方法中执行耗时操作，例如访问网络或者本地数据库。
 
 **例：**
 
@@ -113,11 +113,18 @@ public MyPlayerService extends PlayerService {
     ...
 
     @Override
-    protected Uri onRetrieveMusicItemUri(@NonNull MusicItem musicItem, @NonNull SoundQuality soundQuality) throws Exception {
+    protected void onRetrieveMusicItemUri(@NonNull MusicItem musicItem, 
+                                     @NonNull SoundQuality soundQuality
+                                     @NonNull AsyncResult<Uri> result) throws Exception {
         // ...访问服务器获取 URL
+        // 需要调用 result 参数的 onSuccess(T) 方法来返回异步任务的执行结果
+        // 如果异步任务出错，则需要调用 result 参数的 onError(Throwable) 方法发出错误通知
+        result.onSuccess(uri);
     }
 }
 ```
+
+这个异步任务可能会被取消，如果你需要监听它的取消事件，可以调用 [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) 方法向 [**`AsyncResult<T>`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html) 注册一个 [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html) 监听器。
 
 ## 6. 仅 Wifi 网络播放
 
@@ -131,11 +138,16 @@ public MyPlayerService extends PlayerService {
     ...
     
     @Override
-    protected boolean isCached(MusicItem musicItem, SoundQuality soundQuality) {
+    protected void isCached(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<Boolean> result) {
         // ...查询具有指定 soundQuality 的 musicItem 是否已缓存
+        // 需要调用 result 参数的 onSuccess(T) 方法来返回异步任务的执行结果
+        // 如果异步任务出错，则需要调用 result 参数的 onError(Throwable) 方法发出错误通知
+        result.onSuccess(false);
     }
 }
 ```
+
+这个异步任务可能会被取消，如果你需要监听它的取消事件，可以调用 [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) 方法向 [**`AsyncResult<T>`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html) 注册一个 [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html) 监听器。
 
 ## 7. 线控播放
 
