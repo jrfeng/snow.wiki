@@ -101,7 +101,7 @@ public MyPlayerService extends PlayerService {
 
 ## 5. Sound quality/dynamic URL
 
-If your player want to support different sound quality or dynamic URL, you can override [**`onRetrieveMusicItemUri(MusicItem, SoundQuality)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.media.MusicItem-snow.player.SoundQuality-) to return the corresponding sound quality URL of the song according to different [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
+If your player want to support different sound quality or dynamic URL, you can override [**`onRetrieveMusicItemUri(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<Uri> result)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onRetrieveMusicItemUri-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) to return the corresponding sound quality URL of the song according to different [**`SoundQuality`**](https://jrfeng.github.io/snow-doc/snow/player/SoundQuality.html). This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access network or database.
 
 **Example:**
 
@@ -111,15 +111,23 @@ public MyPlayerService extends PlayerService {
     ...
 
     @Override
-    protected Uri onRetrieveMusicItemUri(@NonNull MusicItem musicItem, @NonNull SoundQuality soundQuality) throws Exception {
+    protected void onRetrieveMusicItemUri(@NonNull MusicItem musicItem, 
+                                     @NonNull SoundQuality soundQuality
+                                     @NonNull AsyncResult<Uri> result) throws Exception {
         // ...Access the server to get the URL
+        // The onSuccess(T) of the result parameter needs to be called to return the execution result of the asynchronous task
+        // If there is an error in the asynchronous task, the onError(Throwable) of the result parameter needs to be called 
+        // to send an error message
+        result.onSuccess(uri);
     }
 }
 ```
 
+This asynchronous task may be cancelled, If you need to listen for its cancel event, you can call [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html)。
+
 ## 6. Only WiFi network
 
-The [**`isCached()`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.media.MusicItem-snow.player.SoundQuality-) method is used to determine whether the `MusicItem` with a specific `SoundQuality` has been cached, this method return `false` by default. **If you plan to play music from the Internet and you want to support the "Only WiFi Network", then you must override this method, because the "Only WiFi Network" requires this method to determine whether the song is cached.** This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access database.
+The [**`isCached(MusicItem, SoundQuality, AsyncResult<Boolean>)`**](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#isCached-snow.player.audio.MusicItem-snow.player.SoundQuality-snow.player.util.AsyncResult-) is used to determine whether the `MusicItem` with a specific `SoundQuality` has been cached, this method return `false` by default. **If you plan to play music from the Internet and you want to support the "Only WiFi Network", then you must override this method, because the "Only WiFi Network" requires this method to determine whether the song is cached.** This method will be executed in a background thread, so you can perform some I/O operations in this method, such as access database.
 
 **Example:**
 
@@ -129,11 +137,17 @@ public MyPlayerService extends PlayerService {
     ...
     
     @Override
-    protected boolean isCached(MusicItem musicItem, SoundQuality soundQuality) {
+    protected void isCached(MusicItem musicItem, SoundQuality soundQuality, AsyncResult<Boolean> result) {
         // ...Queries whether musictItem with specified soundQuality is cached
+        // The onSuccess(T) of the result parameter needs to be called to return the execution result of the asynchronous task
+        // If there is an error in the asynchronous task, the onError(Throwable) of the result parameter needs to be called 
+        // to send an error message
+        result.onSuccess(false);
     }
 }
 ```
+
+This asynchronous task may be cancelled, If you need to listen for its cancel event, you can call [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html)。
 
 ## 7. Headset clicks
 
