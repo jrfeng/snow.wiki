@@ -15,7 +15,7 @@ allprojects {
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:player:1.0.8'
+    implementation 'com.github.jrfeng.snow:player:1.0.9'
 }
 ```
 
