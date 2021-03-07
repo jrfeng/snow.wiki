@@ -3,10 +3,6 @@
 * [**English**](#English)
 * [**中文**](#中文)
 
-**If you have any question about wiki, please let me know.**
-
-**如果 Wiki 有任何你看不懂的地方，请告诉我。**
-
 ---
 
 ## English
