@@ -123,7 +123,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-This asynchronous task may be cancelled, If you need to listen for its cancel event, you can call [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html).
+This asynchronous task may be cancelled, If you need to listen for its cancel event, you can use [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html).
 
 ## 6. Only WiFi network
 
@@ -147,7 +147,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-This asynchronous task may be cancelled, If you need to listen for its cancel event, you can call [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html).
+This asynchronous task may be cancelled, If you need to listen for its cancel event, you can use [**`AsyncResult#setOnCancelListener(AsyncResult.OnCancelListener listener)`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.html#setOnCancelListener-snow.player.util.AsyncResult.OnCancelListener-) set a [**`AsyncResult.OnCancelListener`**](https://jrfeng.github.io/snow-doc/snow/player/util/AsyncResult.OnCancelListener.html).
 
 ## 7. Headset clicks
 
