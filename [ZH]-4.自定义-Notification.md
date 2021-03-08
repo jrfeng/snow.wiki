@@ -170,8 +170,9 @@ public class MyBetterIconLoader implements PlayerService.NotificationView.Better
     @Override
     public void loadIcon(@NonNull MusicItem musicItem, int width, int height, @NonNull AsyncResult<Bitmap> result) {
         // ...加载图片
-        // 当图片加载成功时，可以调用 result 参数的 onSuccess(Bitmap) 方法返回它
-        // 如果图片加载过程中发生错误，则应该调用 result 参数的 onError(Throwable) 方法发出错误通知
+        // 该方法会在异步线程中执行
+        // 当图片加载成功时，应该调用 result 参数的 onSuccess(Bitmap) 方法返回它
+        // 当图片加载过程中发生错误，应该调用 result 参数的 onError(Throwable) 方法发出错误通知
     }
 }
 
