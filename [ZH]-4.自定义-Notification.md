@@ -188,7 +188,7 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 }
 ```
 
-图片加载失败时将使用默认图片。默认图片是使用 [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-) 方法设置的图片。
+图片加载失败时将使用默认图片。可以使用 [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-) 方法设置默认图片。
 
 ## 应用自定义通知栏控制器
 
