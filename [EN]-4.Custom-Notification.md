@@ -160,30 +160,17 @@ You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/
 
 ### Custom IconLoader
 
-You can override the [`NotificationView#onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) and return a [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) instance to implement your own Icon loading logic.
+You can override the [`onCreateBetterIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateBetterIconLoader-android.content.Context-) and return a [`BetterIconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.BetterIconLoader.html) instance to implement your own icon loading logic.
 
 ```java
 // Custom IconLoader
-public class MyIconLoader extends PlayerService.NotificationView.IconLoader {
-    
-    public MyIconLoader(@NonNull Bitmap defaultIcon) {
-        super(defaultIcon);
-    }
-
+public class MyBetterIconLoader implements PlayerService.NotificationView.BetterIconLoader {
     @Override
-    public void loadIcon(@NonNull MusicItem musicItem, @NonNull Callback callback) {
-        // load icon
-        
-        if (success) {
-            callback.onIconLoaded(loadedIcon);
-        } else {
-            callback.onIconLoaded(getDefaultIcon());
-        }
-    }
-
-    @Override
-    public void cancel() {
-        // cancel and release resources
+    public void loadIcon(@NonNull MusicItem musicItem, int width, int height, @NonNull AsyncResult<Bitmap> result) {
+        // ...loading icon
+        // This method is executed in an asynchronous thread
+        // When the icon is loaded successfully, the onSuccess(Bitmap) of the result parameter should be called to return it
+        // When an error occurs during image loading, the onError(Throwable) of the result parameter should be called
     }
 }
 
@@ -193,11 +180,13 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 
     @NonNull
     @Override
-    protected IconLoader onCreateIconLoader(@NonNull Context context) {
-        return new MyIconLoader(yourDefaultIcon);
+    protected BetterIconLoader onCreateBetterIconLoader(@NonNull Context context) {
+        return new MyBetterIconLoader();
     }
 }
 ```
+
+The default icon will be used when the icon fails to load. You can invoke the [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-) to set the default icon.
 
 ## Apply NotificationView
 
