@@ -158,12 +158,12 @@ You can use the following methods to configure icon loading function:
 
 You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) method, and configure Icon loading in this method.
 
-### Custom IconLoader
+### Custom Icon Loader
 
 You can override the [`onCreateBetterIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateBetterIconLoader-android.content.Context-) and return a [`BetterIconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.BetterIconLoader.html) instance to implement your own icon loading logic.
 
 ```java
-// Custom IconLoader
+// Create a custom icon loader
 public class MyBetterIconLoader implements PlayerService.NotificationView.BetterIconLoader {
     @Override
     public void loadIcon(@NonNull MusicItem musicItem, int width, int height, @NonNull AsyncResult<Bitmap> result) {
@@ -174,7 +174,7 @@ public class MyBetterIconLoader implements PlayerService.NotificationView.Better
     }
 }
 
-// Use custom IconLoader
+// Use custom icon loader
 public class MyNotificationView extends PlayerService.MediaNotificationView {
     ...
 
