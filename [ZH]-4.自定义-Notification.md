@@ -162,41 +162,27 @@ public static class MediaNotificationView extends NotificationView {
 
 ### 自定义 Icon 加载
 
-可以覆盖 `NotificationView` 的 [`onCreateIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateIconLoader-android.content.Context-) 方法并返回一个自定义的 [`IconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.IconLoader.html) 来自定义 Icon 加载。
+可以覆盖 `NotificationView` 的 [`onCreateBetterIconLoader(Context context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onCreateBetterIconLoader-android.content.Context-) 方法并返回一个自定义的 [`BetterIconLoader`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.BetterIconLoader.html) 来自定义 Icon 加载功能。
 
 ```java
-// 自定义 IconLoader
-public class MyIconLoader extends PlayerService.NotificationView.IconLoader {
-    
-    public MyIconLoader(@NonNull Bitmap defaultIcon) {
-        super(defaultIcon);
-    }
-
+// 自定义 BetterIconLoader
+public class MyBetterIconLoader implements PlayerService.NotificationView.BetterIconLoader {
     @Override
-    public void loadIcon(@NonNull MusicItem musicItem, @NonNull Callback callback) {
-        // load icon
-        
-        if (success) {
-            callback.onIconLoaded(loadedIcon);
-        } else {
-            callback.onIconLoaded(getDefaultIcon());
-        }
-    }
-
-    @Override
-    public void cancel() {
-        // cancel and release resources
+    public void loadIcon(@NonNull MusicItem musicItem, int width, int height, @NonNull AsyncResult<Bitmap> result) {
+        // ...加载图片
+        // 当图片加载成功时，可以调用 result 参数的 onSuccess(Bitmap) 方法返回它
+        // 如果图片加载过程中发生错误，则应该调用 result 参数的 onError(Throwable) 方法发出错误通知
     }
 }
 
-// 使用自定义 IconLoader
+// 使用自定义的 BetterIconLoader
 public class MyNotificationView extends PlayerService.MediaNotificationView {
     ...
 
     @NonNull
     @Override
     protected IconLoader onCreateIconLoader(@NonNull Context context) {
-        return new MyIconLoader(yourDefaultIcon);
+        return new MyBetterIconLoader();
     }
 }
 ```
