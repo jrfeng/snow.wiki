@@ -156,7 +156,7 @@ You can use the following methods to configure icon loading function:
 * [`setIconSize(int width, int height)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setIconSize-int-int-): Set the width and height of the Icon.
 * [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-): Set a default icon. The default icon will be displayed when icon loading fails.
 
-You can override the [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-) method, and configure Icon loading in this method.
+You can override [`onInit(Context)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#onInit-android.content.Context-), and configure these parameters in this method.
 
 ### Custom Icon Loader
 
