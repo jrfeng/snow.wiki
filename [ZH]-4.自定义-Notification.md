@@ -182,7 +182,7 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 
     @NonNull
     @Override
-    protected IconLoader onCreateIconLoader(@NonNull Context context) {
+    protected BetterIconLoader onCreateBetterIconLoader(@NonNull Context context) {
         return new MyBetterIconLoader();
     }
 }
