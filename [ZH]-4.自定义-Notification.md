@@ -148,6 +148,25 @@ public static class MediaNotificationView extends NotificationView {
 }
 ```
 
+## 应用自定义通知栏控制器
+
+通过覆盖 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法来应用自定义的通知栏控制器。
+
+**例：**
+
+```java
+@PersistenId("MyPlayerService")
+public MyPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    protected NotificationView onCreateNotificationView() {
+        return new MyCustomNotificationView();
+    }
+}
+```
+
 ## 加载 Icon 
 
 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) 实现了 Icon 加载功能。你可以对其进行配置，或者实现你自己的 Icon 加载逻辑。
@@ -189,25 +208,6 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 ```
 
 图片加载失败时将使用默认图片。可以使用 [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-) 方法设置默认图片。
-
-## 应用自定义通知栏控制器
-
-通过覆盖 [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) 的 [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) 方法来应用自定义的通知栏控制器。
-
-**例：**
-
-```java
-@PersistenId("MyPlayerService")
-public MyPlayerService extends PlayerService {
-    ...
-    
-    @Nullable
-    @Override
-    protected NotificationView onCreateNotificationView() {
-        return new MyCustomNotificationView();
-    }
-}
-```
 
 ## 隐藏通知栏控制器
 
