@@ -54,7 +54,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-**更多内容，请查看：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-2.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
+**更多内容，请查看：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
 
 ## 常见问题
 
