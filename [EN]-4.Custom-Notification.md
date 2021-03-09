@@ -84,7 +84,7 @@ public class MyCustomNotificationView extends PlayerService.NotificationView {
 NotificationCompat.Builder builder = new NotificationCompat.Builder(getContext(), PlayerService.NotificationView.CHANNEL_ID);
 ```
 
-## Add Notification Action
+### Add Notification Action
 
 You can use [`buildCustomAction(String actionName, PlayerService.CustomAction customAction)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#buildCustomAction-java.lang.String-snow.player.PlayerService.CustomAction-) to create a `PendingIntent` instance, and associate it to a `Notification` action.
 
