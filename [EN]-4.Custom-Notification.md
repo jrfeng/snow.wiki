@@ -146,6 +146,23 @@ public static class MediaNotificationView extends NotificationView {
 }
 ```
 
+## Apply NotificationView
+
+The custom `NotificationView` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) method.
+
+```java
+public class MyCustomPlayerService extends PlayerService {
+    ...
+    
+    @Nullable
+    @Override
+    public NotificationView onCreateNotificationView() {
+        // Return a instance of your custom NotificationView
+        return MyCustomNotificationView();
+    }
+}
+```
+
 ## Load Icon
 
 [`PlayerService.NotificationView`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html) support icon loading, and you can configure it or implement your own icon loading logic.
@@ -187,25 +204,6 @@ public class MyNotificationView extends PlayerService.MediaNotificationView {
 ```
 
 The default icon will be used when the icon fails to load. You can invoke the [`setDefaultIcon(Bitmap)`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.NotificationView.html#setDefaultIcon-android.graphics.Bitmap-) to set the default icon.
-
-## Apply NotificationView
-
-The custom `NotificationView` needs to be applied by inheriting [`PlayerService`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html) and overriding its [`onCreateNotificationView()`](https://jrfeng.github.io/snow-doc/snow/player/PlayerService.html#onCreateNotificationView--) method.
-
-```java
-public class MyCustomPlayerService extends PlayerService {
-    ...
-    
-    @Nullable
-    @Override
-    public NotificationView onCreateNotificationView() {
-        // Return a instance of your custom NotificationView
-        return MyCustomNotificationView();
-    }
-}
-```
-
-More details, see [**Custom PlayerService**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-3.Custom-PlayerService).
 
 ## Hide Notification
 
