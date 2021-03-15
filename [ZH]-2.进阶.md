@@ -170,7 +170,7 @@ playlistLiveData.observe(lifecycleOwner, new Observer<Playlist>() {
 
 **注意！“仅 WiFi 网络播放”、“播放器的首选音质” 与 “音频特效” 功能需要开发者配合 `PlayerService` 自行实现，具体请参考：[自定义 PlayerService](https://github.com/jrfeng/snow/wiki/%5BZH%5D-3.%E8%87%AA%E5%AE%9A%E4%B9%89-PlayerService)**
 
-关于音频特效，请查看 [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BZH%5D-5.EqualizerActivity)
+关于音频特效，请查看 [**EqualizerActivity**](https://github.com/jrfeng/snow/wiki/%5BZH%5D-6.EqualizerActivity)
 
 ## 监听播放器状态
 
