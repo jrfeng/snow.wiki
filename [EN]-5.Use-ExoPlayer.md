@@ -4,7 +4,7 @@ Add dependency: [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#
 
 ```java
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:1.0.1'
+    implementation 'com.github.jrfeng.snow:exo:1.1'
 }
 ```
 
