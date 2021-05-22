@@ -13,6 +13,7 @@
 * [**PlayerViewModel**](#PlayerViewModel)
 * [**Disconnect**](#Disconnect)
 * [**Shutdown PlayerService**](#Shutdown-PlayerService)
+* [**Downloading media & Cache**](#downloading-media--cache)
 * [**Others**](#Others)
     * [Sleep timer](#Sleep-timer)
     * [Max IDLE time](#Max-IDLE-time)
@@ -307,6 +308,12 @@ mPlayerClient.shutdown();
 // If you want restart PlayerService, you need call the connect() method again to connect.
 mPlayerClient.connect();
 ```
+
+## Downloading media & Cache
+
+The [**`ExoPlayer`**](https://github.com/google/ExoPlayer) has provided support for downloading media and caching. You can use ExoPlayer in this framework. If you plan to use ExoPlayer, see wiki [**Use ExoPlayer**](https://github.com/jrfeng/snow/wiki/%5BEN%5D-5.Use-ExoPlayer)
+
+**About downloading media and cache, see ExoPlayer document: [Downloading media](https://exoplayer.dev/downloading-media.html)**
 
 ## Others
 
