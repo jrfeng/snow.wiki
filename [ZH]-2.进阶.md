@@ -13,6 +13,7 @@
 * [**PlayerViewModel**](#PlayerViewModel)
 * [**断开连接**](#断开连接)
 * [**终止 PlayerService**](#终止-PlayerService)
+* [**下载与缓存**](#下载与缓存)
 * [**其他内容**](#其他内容)
     * [睡眠定时器](#睡眠定时器)
     * [最大空闲时间](#最大空闲时间)
@@ -306,6 +307,12 @@ mPlayerClient.shutdown();
 // 如需再次运行播放器，需要重新调用 connect() 方法连接并启动 PlayerService
 mPlayerClient.connect();
 ```
+
+## 下载与缓存
+
+[**`ExoPlayer`**](https://github.com/google/ExoPlayer) 提供了对下载与缓存的支持，此框架提供了对 `ExoPlayer` 的支持，因此你可以在此框架中快速集成 `ExoPlayer`。如果你打算此框架中使用 `ExoPlayer`，请参阅 Wiki：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/%5BZH%5D-5.%E4%BD%BF%E7%94%A8-ExoPlayer)
+
+**关于下载与缓存，请参考 `ExoPlayer` 文档：[Downloading media](https://exoplayer.dev/downloading-media.html)**
 
 ## 其他内容
 
