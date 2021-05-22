@@ -310,7 +310,7 @@ mPlayerClient.connect();
 
 ## 下载与缓存
 
-[**`ExoPlayer`**](https://github.com/google/ExoPlayer) 提供了对下载与缓存的支持，此框架提供了对 `ExoPlayer` 的支持，因此你可以在此框架中快速集成 `ExoPlayer`。如果你打算此框架中使用 `ExoPlayer`，请参阅 Wiki：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/%5BZH%5D-5.%E4%BD%BF%E7%94%A8-ExoPlayer)
+[**`ExoPlayer`**](https://github.com/google/ExoPlayer) 提供了对下载与缓存的支持，此框架提供了对 `ExoPlayer` 的支持，你可以在此框架中快速集成 `ExoPlayer`，详情请参阅 Wiki：[使用 ExoPlayer](https://github.com/jrfeng/snow/wiki/%5BZH%5D-5.%E4%BD%BF%E7%94%A8-ExoPlayer)
 
 **关于下载与缓存，请参考 `ExoPlayer` 文档：[Downloading media](https://exoplayer.dev/downloading-media.html)**
 
