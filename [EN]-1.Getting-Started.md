@@ -49,7 +49,7 @@ public MyPlayerService extends PlayerService {
 }
 ```
 
-The `@PersistenceId` annotation is used to set a persistent ID for the your `PlayerService`, which will be used for the persistence of the `PlayerService` state. If you do not use the `@PersistenceId` annotation to set the persistent ID, the persistent ID defaults to the full class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). It is recommended to set a persistent ID for your `PlayerService` so that even if the `PlayerService` is renamed, the state will not be lost.
+The `@PersistenceId` annotation is used to set a persistent ID for your `PlayerService`, which will be used for the persistence of the `PlayerService` state. If you do not use the `@PersistenceId` annotation to set the persistent ID, the persistent ID defaults to the full class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). It is recommended to set a persistent ID for your `PlayerService` so that even if the `PlayerService` is renamed, the state will not be lost.
 
 5. Register PlayerService on your `AndroidManifest.xml` file.
 
