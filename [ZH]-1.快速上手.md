@@ -89,6 +89,8 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 
 2. 创建一个播放列表
 
+> 提示：下例中的播放链接可能已失效，如果已失效，建议开发者自行从其他地方获取播放链接并构建对应的 MusicItem 对象。
+
 ```java
 private Playlist createPlaylist() {
     MusicItem song1 = new MusicItem.Builder()
