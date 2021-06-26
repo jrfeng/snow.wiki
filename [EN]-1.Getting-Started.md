@@ -87,6 +87,8 @@ playerClient.connect(new PlayerClient.OnConnectCallback() {
 
 2. Create a Playlist.
 
+> **Note**: The URL of the MusicItem in the following example may be invalid. It is recommended that developers get the URL from other places and build the corresponding MusicItem object.
+
 ```java
 private Playlist createPlaylist() {
     MusicItem song1 = new MusicItem.Builder()
