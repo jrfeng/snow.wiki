@@ -101,7 +101,7 @@ private Playlist createPlaylist() {
             .build();
 
     MusicItem song2 = new MusicItem.Builder()
-            .setTitle("钢铁洪流进行曲[auto duration]")
+            .setTitle("钢铁洪流进行曲")
             .setArtist("李旭昊")
             .setAlbum("国庆70周年阅兵BGM")
             .setDuration(186154)
