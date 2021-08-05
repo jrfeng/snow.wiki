@@ -104,7 +104,7 @@ private Playlist createPlaylist() {
             .setTitle("钢铁洪流进行曲[auto duration]")
             .setArtist("李旭昊")
             .setAlbum("国庆70周年阅兵BGM")
-            .autoDuration()
+            .setDuration(186154)
             .setUri("http://music.163.com/song/media/outer/url?id=1394369908")
             .setIconUri("http://p2.music.126.net/KnC_YJjnRTNvCF82_2leCg==/109951164930615683.jpg")
             .build();
