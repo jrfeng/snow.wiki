@@ -54,7 +54,9 @@ The `@PersistenceId` annotation is used to set a persistent ID for your `PlayerS
 5. Register PlayerService on your `AndroidManifest.xml` file.
 
 ```xml
-<service android:name="snow.demo.MyPlayerService">
+<service 
+    android:name="snow.demo.MyPlayerService"
+    android:foregroundServiceType="mediaPlayback">
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
     </intent-filter>
