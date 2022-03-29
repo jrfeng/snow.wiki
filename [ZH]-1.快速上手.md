@@ -58,7 +58,8 @@ public MyPlayerService extends PlayerService {
 ```xml
 <service 
     android:name="snow.demo.MyPlayerService"
-    android:foregroundServiceType="mediaPlayback" >
+    android:exported="true"
+    android:foregroundServiceType="mediaPlayback">
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
     </intent-filter>
