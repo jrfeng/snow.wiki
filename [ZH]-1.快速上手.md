@@ -56,7 +56,9 @@ public MyPlayerService extends PlayerService {
 5. 注册 PlayerService
 
 ```xml
-<service android:name="snow.demo.MyPlayerService">
+<service 
+    android:name="snow.demo.MyPlayerService"
+    android:foregroundServiceType="mediaPlayback" >
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
     </intent-filter>
