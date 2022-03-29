@@ -56,6 +56,7 @@ The `@PersistenceId` annotation is used to set a persistent ID for your `PlayerS
 ```xml
 <service 
     android:name="snow.demo.MyPlayerService"
+    android:exported="true"
     android:foregroundServiceType="mediaPlayback">
     <intent-filter>
         <action android:name="android.media.browse.MediaBrowserService" />
