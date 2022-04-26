@@ -42,7 +42,7 @@ public class MyMediaNotificationView extends PlayerService.MediaNotificationView
 
     @Override
     protected void onBuildNotification(androidx.core.app.NotificationCompat.Builder builder) {
-        // The following line is optional
+        // The following line is optional, if you don't want default notification buttons, please delete the following line.
         super.onBuildNotification(builder);
 
         // Config NotificationCompat.Builder
