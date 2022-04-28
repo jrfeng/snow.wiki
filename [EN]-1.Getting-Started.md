@@ -44,7 +44,7 @@ dependencies {
 Create a class and let it extends the `snow.player.PlayerService`, and annotate it with `@PersistenceId` annotation. You don't need to override any methods of this class.
 
 ```java
-@PersistenId("MyPlayerService")
+@PersistenceId("MyPlayerService")
 public MyPlayerService extends PlayerService {
 }
 ```
