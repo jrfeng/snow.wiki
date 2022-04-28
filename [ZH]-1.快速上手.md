@@ -46,7 +46,7 @@ dependencies {
 **例：**
 
 ```java
-@PersistenId("MyPlayerService")
+@PersistenceId("MyPlayerService")
 public MyPlayerService extends PlayerService {
 }
 ```
