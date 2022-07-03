@@ -6,7 +6,11 @@
 
 ```gradle
 dependencies {
-    implementation 'com.github.jrfeng.snow:exo:1.1'
+    // 最低支持到 API 21
+    implementation 'com.github.jrfeng.snow:exo:1.2'
+
+    // 如果你需要支持到 API 16，请添加以下依赖：
+    // implementation 'com.github.jrfeng.snow:exo-api16:1.2'
 }
 ```
 
