@@ -2,6 +2,8 @@ The `exo` module provides an implementation of [`MusicPlayer`](https://jrfeng.gi
 
 Add dependency: [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
+> **`Note`**: `exo` module require `minSdkVersion 21`, if you need to support `API 16`， please use `exo-api16` module instead.
+
 ```java
 dependencies {
     // require minSdkVersion 21
