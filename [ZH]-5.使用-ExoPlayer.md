@@ -4,12 +4,14 @@
 
 添加对 `exo` 模块的依赖：[![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#jrfeng/snow)
 
+> **提示**：`exo` 模块最低支持到 `API 21`，如果你需要支持到 `API 16`，请使用 `exo-api16` 模块代替它。
+
 ```gradle
 dependencies {
     // 最低支持到 API 21
     implementation 'com.github.jrfeng.snow:exo:1.2'
 
-    // 如果你需要支持到 API 16，请添加以下依赖：
+    // 如果你需要支持到 API 16，请使用 exo-api16 模块代替 exo 模块：
     // implementation 'com.github.jrfeng.snow:exo-api16:1.2'
 }
 ```
