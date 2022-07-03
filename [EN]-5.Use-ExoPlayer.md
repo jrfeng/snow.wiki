@@ -4,6 +4,7 @@ Add dependency: [![](https://jitpack.io/v/jrfeng/snow.svg)](https://jitpack.io/#
 
 ```java
 dependencies {
+    // require minSdkVersion 21
     implementation 'com.github.jrfeng.snow:exo:1.2'
 
     // For API 16:
