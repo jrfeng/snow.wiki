@@ -28,10 +28,12 @@ dependencies {
 <!-- 用于后台播放 -->
 <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-<!-- 用于播放本地音乐 -->
-<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<!-- 可选：用于播放本地音乐 -->
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+                 android:maxSdkVersion="32" />
 
-<!-- 用于播放网络音乐 -->
+<!-- 可选：用于播放网络音乐 -->
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
