@@ -28,10 +28,12 @@ dependencies {
 <!-- for play in the background -->
 <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-<!-- for play local music -->
-<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<!-- Optional: for play local music -->
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+                 android:maxSdkVersion="32" />
 
-<!-- for play network music -->
+<!-- Optional: for play network music -->
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
