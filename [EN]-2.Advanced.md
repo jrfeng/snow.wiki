@@ -428,7 +428,7 @@ If ignore audio focus, the music playback won't be paused by other audio apps.
 
 **Request permission at runtime:**
 
-```xml
+```java
 boolean noPermission = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED;
 
 if (noPermission) {
