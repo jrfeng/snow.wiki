@@ -418,7 +418,7 @@ If ignore audio focus, the music playback won't be paused by other audio apps.
 
 #### Warning!
 
-**Warning! After ignoring the audio focus, the player will not automatically pause playing during an incoming call! If you want to ignore the audio focus and automatically pause the playback during an incoming call, you need to request `android.permission.READ_PHONE_STATE` permission at runtime.**
+**Warning! If ignore audio focus, the player will not automatically pause playing during an incoming call! If you want to ignore the audio focus and automatically pause the playback during an incoming call, you need to request `android.permission.READ_PHONE_STATE` permission at runtime.**
 
 **Example：**
 
