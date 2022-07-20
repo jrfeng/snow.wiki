@@ -419,7 +419,7 @@ public void toggleIgnoreAudioFocus() {
 
 #### 警告！
 
-**警告！忽略音频焦点后，来电时播放器不会自动暂停播放！如果您想在来电时忽略音频焦点并自动暂停播放，则需要在运行时请求 `android.permission.READ_PHONE_STATE` 权限。**
+**警告！忽略音频焦点后，来电时播放器不会自动暂停播放！如果您想忽略音频焦点，并在来电时自动暂停播放，则需要在运行时请求 `android.permission.READ_PHONE_STATE` 权限。**
 
 **例：**
 
