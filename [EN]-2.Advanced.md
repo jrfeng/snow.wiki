@@ -416,6 +416,26 @@ public void toggleIgnoreAudioFocus() {
 
 If ignore audio focus, the music playback won't be paused by other audio apps.
 
+#### Warning!
+
+**Warning! After ignoring the audio focus, the player will not automatically pause playing during an incoming call! If you want to ignore the audio focus and automatically pause the playback during an incoming call, you need to request `android.permission.READ_PHONE_STATE` permission at runtime.**
+
+**Example：**
+
+```xml
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+```
+
+**Request permission at runtime:**
+
+```xml
+boolean noPermission = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED;
+
+if (noPermission) {
+    ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_PHONE_STATE}, requestCode);
+}
+```
+
 ### MediaSession
 
 This library is base on `MediaSession` framework, and provides compatibility with the `MediaSession` framework.
