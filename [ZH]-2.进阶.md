@@ -417,6 +417,26 @@ public void toggleIgnoreAudioFocus() {
 
 如果忽略了音频焦点，则在其他音频应用开始播放音频时不会自动暂停播放。
 
+#### 警告！
+
+**警告！忽略音频焦点后，来电时播放器不会自动暂停播放！如果您想在来电时忽略音频焦点并自动暂停播放，则需要在运行时请求 `android.permission.READ_PHONE_STATE` 权限。**
+
+**例：**
+
+```xml
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+```
+
+**在运行时申请权限：**
+
+```java
+boolean noPermission = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED;
+
+if (noPermission) {
+    ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_PHONE_STATE}, requestCode);
+}
+```
+
 ### MediaSession 框架
 
 本项目是基于 `MediaSession` 框架构建的，并提供了对 `MediaSession` 框架的兼容。
