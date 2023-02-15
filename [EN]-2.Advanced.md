@@ -454,14 +454,59 @@ When the player state changes, an [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng
 
 **Example:**
 
+First, declare and use the following permissions in your app's `AndroidManifest.xml`:
+
 ```xml
-<receiver android:name=".MyAppWidgetProvider">
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="snow.player.debug">
+
+    <!--声明并使用权限-->
+    <permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
+    <uses-permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
+
     ...
+
+</manifest>
+```
+
+Then, add a `<intent-filter>` element to your `AppWidgetProvider`:
+
+```xml
+<receiver
+    android:name=".ExampleAppWidgetProvider"
+    android:exported="true">
+
+    ...
+
+    <!--add a intent-filter element-->
     <intent-filter>
         <action android:name="snow.player.appwidget.action.PLAYER_STATE_CHANGED" />
-        <category android:name="snow.demo.MyPlayerService"/>
+        
+        <!-- The android:name of this category is the full class name of your PlayerService -->
+        <category android:name="snow.player.debug.MyPlayerService" />
     </intent-filter>
 </receiver>
+```
+
+Finally, update the AppWidget when the broadcast is received:
+
+```java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+
+        // Update AppWidget when receiving broadcast
+        if (AppWidgetPlayerState.ACTION_PLAYER_STATE_CHANGED.equals(intent.getAction())) {
+            AppWidgetManager am = AppWidgetManager.getInstance(context);
+            onUpdate(context, am, am.getAppWidgetIds(new ComponentName(context, ExampleAppWidgetProvider.class)));
+        }
+    }
+    
+    // ...
+    
+}
 ```
 
 You can use the static method [`AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) in the `onUpdate` method of `AppWidgetProvider` to get the latest player state.
