@@ -457,14 +457,59 @@ if (noPermission) {
 
 **例：**
 
+首先，在你的应用的 `AndroidManifest.xml` 声明并使用以下权限：
+
 ```xml
-<receiver android:name=".MyAppWidgetProvider">
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="snow.player.debug">
+
+    <!--声明并使用权限-->
+    <permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
+    <uses-permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
+
     ...
+
+</manifest>
+```
+
+然后，为你的 `AppWidgetProvider` 增加一个 `<intent-filter>` 元素：
+
+```xml
+<receiver
+    android:name=".ExampleAppWidgetProvider"
+    android:exported="true">
+
+    ...
+
+    <!--增加一个 intent-filter 元素-->
     <intent-filter>
         <action android:name="snow.player.appwidget.action.PLAYER_STATE_CHANGED" />
-        <category android:name="snow.demo.MyPlayerService"/>
+        
+        <!-- 该 category 的 android:name 是你的 PlayerService 的完整类名 -->
+        <category android:name="snow.player.debug.MyPlayerService" />
     </intent-filter>
 </receiver>
+```
+
+最后，在接收到广播时更新 `AppWidget`：
+
+```java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+
+        // 接收到广播时更新 AppWidget
+        if (AppWidgetPlayerState.ACTION_PLAYER_STATE_CHANGED.equals(intent.getAction())) {
+            AppWidgetManager am = AppWidgetManager.getInstance(context);
+            onUpdate(context, am, am.getAppWidgetIds(new ComponentName(context, ExampleAppWidgetProvider.class)));
+        }
+    }
+    
+    // ...
+    
+}
 ```
 
 可以在 `AppWidgetProvider` 的 `onUpdate` 方法中使用静态方法 [`AppWidgetPlayerState.getPlayerState(Context, Class<? extends PlayerService>)`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#getPlayerState-android.content.Context-java.lang.Class-) 获取到最新的播放器状态。
