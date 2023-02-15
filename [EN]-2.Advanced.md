@@ -461,7 +461,7 @@ First, declare and use the following permissions in your app's `AndroidManifest.
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="snow.player.debug">
 
-    <!--声明并使用权限-->
+    <!-- Declare and use permissions -->
     <permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
     <uses-permission android:name="snow.player.appwidget.permission.UPDATE_APPWIDGET" />
 
