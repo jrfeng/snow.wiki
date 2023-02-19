@@ -453,7 +453,7 @@ if (noPermission) {
 
 该项目提供了对 `AppWidget` 的支持，开发者可以在 `AppWidgetProvider` 中使用 [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) 类来获取播放器状态。
 
-**为了在播放器状态变换后可以刷新 `AppWidget`，请重载 `PlayerService` 的 `getAppWidget()` 方法，并在该方法中返回你的 `AppWidgetProvider` 的 `Class` 对象。**
+**为了在播放器状态变化后刷新 `AppWidget`，请重载 `PlayerService` 的 `getAppWidget()` 方法，并在该方法中返回你的 `AppWidgetProvider` 的 `Class` 对象。**
 
 **例：**
 
