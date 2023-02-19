@@ -491,6 +491,32 @@ public class MyPlayerService extends PlayerService {
 }
 ```
 
+**获取播放器状态：**
+
+```java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds);
+
+        for (int appWidgetId : appWidgetIds) {
+            updateAppWidget(context, appWidgetManager, appWidgetId);
+        }
+    }
+
+    private void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
+        // 获取播放器状态
+        AppWidgetPlayerState state = AppWidgetPlayerState.getPlayerState(context, MyPlayerService.class);
+        if (state == null) {
+            return;
+        }
+
+        // ...
+    }
+}
+```
+
 #### 通过 ACTION_PLAYER_STATE_CHANGED 更新 AppWidget
 
 当播放器状态改变时，会发送一个 [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) （`"snow.player.appwidget.action.PLAYER_STATE_CHANGED"`）广播，该广播的 `Category` 是你的 `PlayerService` 的完整类名（如 `snow.demo.MyPlayerService`）。可以为你的 `AppWidgetProvider` 添加一个监听该广播的 `<intent-filter>`，并在接收到该广播时更新你的 `AppWidget`。
@@ -571,6 +597,32 @@ public static AppWidgetPlayerState getPlayerState(
 **返回值类型：**
 
 * [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html)：该类型提供了一系列获取播放器状态的 `getter` 方法，通过该类型即可获取到最新的播放器状态。
+
+**例：**
+
+```java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds);
+
+        for (int appWidgetId : appWidgetIds) {
+            updateAppWidget(context, appWidgetManager, appWidgetId);
+        }
+    }
+
+    private void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
+        // 获取播放器状态
+        AppWidgetPlayerState state = AppWidgetPlayerState.getPlayerState(context, MyPlayerService.class);
+        if (state == null) {
+            return;
+        }
+
+        // ...
+    }
+}
+```
 
 ---
 
