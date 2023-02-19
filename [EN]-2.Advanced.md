@@ -450,7 +450,71 @@ More details, please check the [PlayerService Doc](https://jrfeng.github.io/snow
 
 This library provides support for AppWidget. You can use the [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) in `AppWidgetProvider` to get the player state.
 
+In order to update the `AppWidget` after the player state changes, please override the `getAppWidget()` of PlayerService and return the Class object of your `AppWidgetProvider` in this method.
+
+```java
+public class MyPlayerService extends PlayerService {
+    // ...
+
+    @Nullable
+    @Override
+    protected Class<? extends AppWidgetProvider> getAppWidget() {
+        return ExampleAppWidgetProvider.class;
+    }
+}
+```
+
+If there are multiple AppWidgets in your application that need to be updated, you can override the `getAppWidgets()`. If the `getAppWidgets()` is overloaded and returns a `non-null` value, the `getAppWidget()` will no longer work.
+
+```java
+public class MyPlayerService extends PlayerService {
+    // ...
+
+    @Nullable
+    @Override
+    protected List<Class<? extends AppWidgetProvider>> getAppWidgets() {
+        List<Class<? extends AppWidgetProvider>> appWidgets = new ArraysList<>();
+        
+        appWidgets.add(ExampleAppWidgetProviderA.class);
+        appWidgets.add(ExampleAppWidgetProviderB.class);
+        appWidgets.add(ExampleAppWidgetProviderC.class);
+    
+        return appWidgets;
+    }
+}
+```
+
+Get player state:
+
+```java
+public class ExampleAppWidgetProvider extends AppWidgetProvider {
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds);
+
+        for (int appWidgetId : appWidgetIds) {
+            updateAppWidget(context, appWidgetManager, appWidgetId);
+        }
+    }
+
+    private void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
+        // get player state
+        AppWidgetPlayerState state = AppWidgetPlayerState.getPlayerState(context, MyPlayerService.class);
+        if (state == null) {
+            return;
+        }
+
+        // ...
+    }
+}
+```
+
+#### Update AppWidget with ACTION_PLAYER_STATE_CHANGED
+
 When the player state changes, an [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) ("snow.player.appwidget.action.PLAYER_STATE_CHANGED") broadcast will be sent. The Category of the broadcast is the complete class name of your `PlayerService` (such as `snow.demo.MyPlayerService`). You can add an `<intent-filter>` for your `AppWidgetProvider`, and update your `AppWidget` when the broadcast is received.
+
+**Note: Android restricts the sending of implicit broadcasts, so this method may not be effective on high-version Android systems. It is recommended to use the method described above first.**
 
 **Example:**
 
