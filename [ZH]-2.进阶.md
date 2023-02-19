@@ -453,7 +453,49 @@ if (noPermission) {
 
 该项目提供了对 `AppWidget` 的支持，开发者可以在 `AppWidgetProvider` 中使用 [`AppWidgetPlayerState`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html) 类来获取播放器状态。
 
+**为了在播放器状态变换后可以刷新 `AppWidget`，请重载 `PlayerService` 的 `getAppWidget()` 方法，并在该方法中返回你的 `AppWidgetProvider` 的 `Class` 对象。**
+
+**例：**
+
+```java
+public class MyPlayerService extends PlayerService {
+    // ...
+
+    @Nullable
+    @Override
+    protected Class<? extends AppWidgetProvider> getAppWidget() {
+        return ExampleAppWidgetProvider.class;
+    }
+}
+```
+
+**如果你的应用中有多个 `AppWidget` 需要刷新，可以重载 `getAppWidgets()` 方法。如果重载了 `getAppWidgets()` 方法并且返回了一个非 `null` 值，则 `getAppWidget()` 方法将不再有效。**
+
+**例：**
+
+```java
+public class MyPlayerService extends PlayerService {
+    // ...
+
+    @Nullable
+    @Override
+    protected List<Class<? extends AppWidgetProvider>> getAppWidgets() {
+        List<Class<? extends AppWidgetProvider>> appWidgets = new ArraysList<>();
+        
+        appWidgets.add(ExampleAppWidgetProviderA.class);
+        appWidgets.add(ExampleAppWidgetProviderB.class);
+        appWidgets.add(ExampleAppWidgetProviderC.class);
+    
+        return appWidgets;
+    }
+}
+```
+
+#### 通过 ACTION_PLAYER_STATE_CHANGED 更新 AppWidget
+
 当播放器状态改变时，会发送一个 [`ACTION_PLAYER_STATE_CHANGED`](https://jrfeng.github.io/snow-doc/snow/player/appwidget/AppWidgetPlayerState.html#ACTION_PLAYER_STATE_CHANGED) （`"snow.player.appwidget.action.PLAYER_STATE_CHANGED"`）广播，该广播的 `Category` 是你的 `PlayerService` 的完整类名（如 `snow.demo.MyPlayerService`）。可以为你的 `AppWidgetProvider` 添加一个监听该广播的 `<intent-filter>`，并在接收到该广播时更新你的 `AppWidget`。
+
+**注意！由于 `Android` 限制了隐式广播的发送，因此该方法在高版本 `Android` 系统上不一定有效，建议优先使用上面介绍的第一种方法。**
 
 **例：**
 
