@@ -24,6 +24,8 @@ dependencies {
 ```xml
 <!-- 用于启动前台 Service -->
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<!-- Android 14(API Level 34) -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
 <!-- 用于后台播放 -->
 <uses-permission android:name="android.permission.WAKE_LOCK" />
