@@ -24,6 +24,8 @@ dependencies {
 ```xml
 <!-- for start foreground service -->
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<!-- Android 14(API Level 34) -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
 <!-- for play in the background -->
 <uses-permission android:name="android.permission.WAKE_LOCK" />
