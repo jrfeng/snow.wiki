@@ -85,6 +85,8 @@ DefaultDataSourceFactory dataSourceFactory =
 
 ### HTTPS 握手失败
 
+> 由于 `exo` 模块最低支持到 `API 21`，因此没有此问题。
+
 这是因为 `API level 20` 以下的 `Android` 版本默认没有启用 `TLS v1.2`。解决方案请参考：[`https://github.com/square/okhttp/issues/2372#issuecomment-244807676`](https://github.com/square/okhttp/issues/2372#issuecomment-244807676)
 
 本项目基于以上解决方案在 `exo-api16` 模块中提供了一个工具类：`OkHttpUtil`
