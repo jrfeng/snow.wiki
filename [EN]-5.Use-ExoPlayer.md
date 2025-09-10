@@ -83,6 +83,8 @@ DefaultDataSourceFactory dataSourceFactory =
 
 ### HTTPS handshake failed
 
+> The `exo` require `minSdkVersion 21`, So there’s no need to worry about this issue.
+
 This is because below API level 20 do not enable `TLS v1.2` by default. Solution: [`https://github.com/square/okhttp/issues/2372#issuecomment-244807676`](https://github.com/square/okhttp/issues/2372#issuecomment-244807676)
 
 Based on this solution, the `exo-api16` module provides an **`OkHttpUtil`**. Just use your `OkHttpClient.Builder` instance invoke the static method `OkHttpUtil.enableTls12OnPreLollipop(OkHttpClient.Builder builder)`.
