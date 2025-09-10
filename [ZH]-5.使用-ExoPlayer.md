@@ -87,7 +87,7 @@ DefaultDataSourceFactory dataSourceFactory =
 
 这是因为 `API level 20` 以下的 `Android` 版本默认没有启用 `TLS v1.2`。解决方案请参考：[`https://github.com/square/okhttp/issues/2372#issuecomment-244807676`](https://github.com/square/okhttp/issues/2372#issuecomment-244807676)
 
-本项目基于以上解决方案在 `exo` 模块中提供了一个工具类：`OkHttpUtil`
+本项目基于以上解决方案在 `exo-api16` 模块中提供了一个工具类：`OkHttpUtil`
 
 只需将你的 `OkHttpClient.Builder` 对象传递给静态方法 `OkHttpUtil.enableTls12OnPreLollipop(OkHttpClient.Builder builder)` 即可。
 
